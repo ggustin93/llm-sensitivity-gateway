@@ -1,5 +1,11 @@
 # Sensitivity-aware LLM gateway
 
+[![Status: design specification](https://img.shields.io/badge/status-design%20specification-blue)](docs/spec.md)
+[![Data: synthetic only](https://img.shields.io/badge/data-synthetic%20only-lightgrey)](bench/README.md)
+[![Checks](https://github.com/ggustin93/llm-sensitivity-gateway/actions/workflows/checks.yml/badge.svg)](https://github.com/ggustin93/llm-sensitivity-gateway/actions/workflows/checks.yml)
+[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-green)](LICENSE)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-green)](LICENSE-docs)
+
 LLM requests are pseudonymized, routed by data sensitivity to a local, EU-hosted or cloud model, then to the smallest model the task needs.
 
 > **Status: design specification. The gateway is not implemented yet.**
@@ -53,6 +59,22 @@ On a held-out set scored once, with the configuration committed beforehand (70 c
 
 The sample is too small to claim a rate below 1 %. Full tables and limits: [specification](docs/spec.md#blind-set-4-leaks-routing-and-classifier-v2-03112026) and [`bench/README.md`](bench/README.md).
 
+### Method
+
+- Each test set is written before any run, and the configuration to score is committed before scoring.
+- A set is scored once. It is then marked as spent and locked by hash in [`bench/check.py`](bench/check.py), and no new figure is quoted from it. Later re-readings of a spent set are labelled "diagnostic only".
+- Rates come with 95 % intervals: Wilson intervals on the first sets, a cluster bootstrap by conversation (10,000 resamples) on the fourth. The planned comparison between two configurations is paired (exact McNemar test).
+- Results are reported as they came out, including the negative ones: the planned comparison on the fourth set found no measurable difference between the two masking configurations, and a second version of the classifier leaked more and was not kept.
+
+### Threats to validity
+
+- The data is synthetic and comes from one family of language models, which also resembles the models under test.
+- The first three sets were written by the person who wrote the code. For the fourth, that person briefed separate authors, who did not see the code, the rules or earlier sets.
+- Mentions cluster by conversation: one staff export carries 16 % of the mentions of the fourth set.
+- Rules were added after reading the fourth set, so their effect is unknown until a fifth blind set is scored.
+- Routing by complexity, the answer quality of the local model, latency under load and energy use have not been measured. German was a smoke test only.
+- Everything ran on one laptop (Apple M1).
+
 ## Scope of v0.1
 
 As specified in [`docs/spec.md`](docs/spec.md#final-routing-grid-and-v01-scope-v23):
@@ -61,7 +83,7 @@ As specified in [`docs/spec.md`](docs/spec.md#final-routing-grid-and-v01-scope-v
 - Three routes: a local model (Ollama), an EU-hosted model and a cloud model.
 - Efficiency: inside a level's list, rules on the size and type of the task (simple, medium, complex) pick the smallest model. The sensitivity level always wins, so complexity never moves a request out of its list. v0.1 logs tokens per route. This routing has not been measured yet.
 - Levels set by auditable rules: Belgian national register number (NISS) with its checksum, e-mail, phone, IBAN, a health word list and secret patterns. A name alone matches no v0.1 rule.
-- Pseudonymization with [Microsoft Presidio](https://github.com/microsoft/presidio) from L2 up, restored in the response. An answer with a leftover placeholder is withheld.
+- Pseudonymization with [Presidio](https://github.com/data-privacy-stack/presidio) from L2 up, restored in the response. An answer with a leftover placeholder is withheld.
 - On any classifier, masking or provider failure the request is refused. No fallback, and no cache on routes that carry placeholders.
 - Logs of the decision (level, route, versions) without message content.
 - French only, chat completions with plain text.
@@ -76,13 +98,35 @@ Later versions: a small classifier model next to the rules, Dutch, buffered stre
 | [`docs/research/`](docs/research/) | Research notes behind the decisions (partly in French) |
 | [`bench/`](bench/) | Evaluation prototype, run on an Apple M1: synthetic test sets, classifier, Presidio setup, leak evaluation, results |
 
-This repository starts from a snapshot of a private working repository. The commit hashes cited in the specification and in `bench/README.md` refer to that earlier history.
+This repository starts from a snapshot of a private working repository. The commit hashes cited in the specification and in `bench/README.md` refer to that earlier history, so the order "configuration committed, then scored" cannot be checked here for the first four sets. The fifth set will be registered in this repository before it is scored.
+
+### Reproduce
+
+```sh
+python3 bench/check.py --light   # standard library only: spent-set hashes, data schema, self-checks of the rules
+```
+
+The full evaluation needs Python 3.12 and the pinned packages in `bench/requirements.txt`; see [`bench/README.md`](bench/README.md). It has only been run on an Apple M1.
+
+## Related work
+
+The gateway is specified on top of two existing projects and does not replace them.
+
+- [LiteLLM](https://github.com/BerriAI/litellm) provides the proxy, a [Presidio guardrail](https://docs.litellm.ai/docs/proxy/guardrails/pii_masking_v2) for masking, and a [sensitive data routing guardrail](https://docs.litellm.ai/docs/proxy/guardrails/sensitive_data_routing). As documented on 07/12/2026, that guardrail detects by regular expressions and keywords and reroutes to one on-premise model, without masking. This specification adds several levels with one list of allowed models each, pseudonymization, and refusal when no allowed model is reachable.
+- [Presidio](https://github.com/data-privacy-stack/presidio) provides detection and replacement of identifiers. The prototype adds a recognizer for the Belgian national register number and detectors for labelled identifiers.
+- [LLM Guard](https://github.com/protectai/llm-guard) scans prompts and answers. [RouteLLM](https://github.com/lm-sys/RouteLLM) routes between a stronger and a cheaper model on cost and quality, without a sensitivity constraint. [EcoLogits](https://github.com/mlco2/ecologits) estimates the energy use of LLM inference.
+
+A longer survey, in French, is in [`docs/research/2026-11-03-projets-similaires.md`](docs/research/2026-11-03-projets-similaires.md).
 
 ## Limits
 
-- Single-author design, not used on real data.
+- Single-author design, not peer reviewed and not used on real data.
 - The gateway reduces what a provider sees. It does not replace a legal basis, a data processing agreement with each external provider, the transfer rules for providers outside the EEA, or the assessment of whether a DPIA is required.
 - The regulatory reading in the specification is marked "to verify" against the official texts.
+
+## How to cite
+
+Use the "Cite this repository" button, which reads [`CITATION.cff`](CITATION.cff).
 
 ## License
 

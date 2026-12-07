@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite it as below."
+title: "Sensitivity-aware LLM gateway: design specification and evaluation prototype"
+type: software
+authors:
+  - family-names: Gustin
+    given-names: Guillaume
+repository-code: "https://github.com/ggustin93/llm-sensitivity-gateway"
+abstract: >-
+  Design specification of a local proxy that pseudonymizes LLM requests and
+  routes them by data sensitivity to a local, EU-hosted or cloud model, or
+  refuses them, with an evaluation prototype run on synthetic data only.
+  The gateway itself is not implemented.
+keywords:
+  - large language models
+  - pseudonymization
+  - data protection
+  - model routing
+license: Apache-2.0
+version: "spec draft v2.4"
+date-released: "2026-12-07"

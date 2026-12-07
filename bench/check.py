@@ -1,6 +1,7 @@
 """Pre-commit guardrail for the bench: spent test data unchanged, data schema valid, rules/person self-checks green.
 
 Usage: bench/.venv/bin/python bench/check.py   (run by .githooks/pre-commit)
+       python3 bench/check.py --light         (standard library only: hashes, schema, rules/ids/mapping/harness; run by CI)
 """
 import hashlib, json, os, subprocess, sys
 
@@ -40,7 +41,8 @@ for f, want in SPENT.items():
         groups.setdefault(r.get("group"), set()).add(f)
 errors += [f"group {g} appears in {sorted(fs)}" for g, fs in groups.items() if len(fs) > 1]
 
-for script in ("rules.py", "ids.py", "person.py", "mapping.py", "presidio_setup.py", "harness.py", "eval_leak.py selfcheck"):
+LIGHT = ("rules.py", "ids.py", "mapping.py", "harness.py")  # no spaCy, Presidio or ONNX needed
+for script in LIGHT if "--light" in sys.argv else ("rules.py", "ids.py", "person.py", "mapping.py", "presidio_setup.py", "harness.py", "eval_leak.py selfcheck"):
     p = subprocess.run([sys.executable, *script.split()], cwd=HERE, capture_output=True, text=True)
     if p.returncode:
         errors.append(f"{script} self-check failed:\n{p.stderr.strip()[-800:]}")
