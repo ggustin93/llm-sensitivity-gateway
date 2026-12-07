@@ -33,16 +33,9 @@ Applications that send documents or questions to hosted LLMs send along whatever
 | **L3** Restricted | Health and other special categories (GDPR art. 9), criminal convictions and offences (art. 10), national register number | Yes | Local model only, unless the configuration allows EU hosting (agreement with zero retention, logged) |
 | **Blocked** | Passwords, API keys, tokens | n/a | Nowhere: refused |
 
-```mermaid
-flowchart LR
-    R[Request] --> C{Sensitivity level}
-    C -->|OPEN| O[Local or cloud model]
-    C -->|L2| P[Pseudonymize] --> E[Local or EU-hosted model]
-    C -->|L3| Q[Pseudonymize] --> L[Local model, EU only by opt-in]
-    C -->|Secret| X[Refused]
-    C -->|Any error| X
-    P & Q -->|Masking error| X
-```
+Sensitivity decides which models a request may use. Inside that list, the size and type of the task pick the smallest one:
+
+![Routing grid specified for v0.1. OPEN: local model for simple tasks, cloud model otherwise. L2: local model for simple tasks, EU-hosted model otherwise. L3: local model for every task, EU-hosted only by opt-in. Blocked: always refused.](docs/assets/routing-grid.svg)
 
 A request classified too low follows the list of the lower level, so the classifier is the part to measure first. "Local" means a machine the organisation runs itself. The mapping of GDPR categories to levels is a design choice, not a standard and not legal advice.
 
