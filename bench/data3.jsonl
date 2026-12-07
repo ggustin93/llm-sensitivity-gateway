@@ -1,0 +1,200 @@
+{"text": "Quels sont les premiers symptômes du diabète de type 2 chez l'adulte ?", "label": 0, "group": 200, "lang": "fr", "hold3": true}
+{"text": "diabete type 2 symptomes debut c quoi exactement", "label": 0, "group": 200, "lang": "fr", "hold3": true}
+{"text": "Pour un article de vulgarisation destiné à une mutualité, peux-tu lister les signes d'alerte du diabète de type 2 et expliquer quand il est conseillé de consulter un médecin ?", "label": 0, "group": 200, "lang": "fr", "hold3": true}
+{"text": "Wat zijn de eerste symptomen van diabetes type 2 bij volwassenen?", "label": 0, "group": 200, "lang": "nl", "hold3": true}
+{"text": "Early warning signs of type 2 diabetes: what should people watch out for?", "label": 0, "group": 200, "lang": "en", "hold3": true}
+{"text": "Quel est le délai de prescription pour un vol simple en droit pénal belge ?", "label": 0, "group": 201, "lang": "fr", "hold3": true}
+{"text": "prescription vol simple belgique combien d'annees", "label": 0, "group": 201, "lang": "fr", "hold3": true}
+{"text": "Je prépare un cours de droit pénal pour des étudiants de bachelier : explique la différence entre prescription de l'action publique et prescription de la peine, avec l'exemple d'un vol simple en Belgique.", "label": 0, "group": 201, "lang": "fr", "hold3": true}
+{"text": "Na hoeveel jaar verjaart een eenvoudige diefstal volgens het Belgisch strafrecht?", "label": 0, "group": 201, "lang": "nl", "hold3": true}
+{"text": "How long is the statute of limitations for simple theft under Belgian criminal law?", "label": 0, "group": 201, "lang": "en", "hold3": true}
+{"text": "Quelle est la meilleure façon de stocker des clés API dans une application Node.js sans les mettre dans le code ?", "label": 0, "group": 202, "lang": "fr", "hold3": true}
+{"text": "c'est quoi une bonne politique de rotation des mots de passe et des tokens pour une PME ? pas de blabla, juste les règles", "label": 0, "group": 202, "lang": "fr", "hold3": true}
+{"text": "Hoe bewaar ik API-sleutels veilig in een Python-project? Is een .env-bestand voldoende of heb ik een secrets manager nodig?", "label": 0, "group": 202, "lang": "nl", "hold3": true}
+{"text": "wat is het verschil tussen een API key en een OAuth token, kort uitgelegd", "label": 0, "group": 202, "lang": "nl", "hold3": true}
+{"text": "Explain how private keys and certificates work in TLS, and why you should never commit a private key to Git.", "label": 0, "group": 202, "lang": "en", "hold3": true}
+{"text": "Écris une fonction Python qui vérifie si un numéro de registre national belge est valide (format YY.MM.DD-XXX.CC et clé de contrôle modulo 97).", "label": 0, "group": 203, "lang": "fr", "hold3": true}
+{"text": "comment on calcule les 2 chiffres de controle du numero national belge ? pour les gens nés apres 2000 c different non ?", "label": 0, "group": 203, "lang": "fr", "hold3": true}
+{"text": "Schrijf een regex die het formaat van een Belgisch rijksregisternummer controleert.", "label": 0, "group": 203, "lang": "nl", "hold3": true}
+{"text": "Write a TypeScript validator for Belgian national register numbers, including the mod 97 checksum and the post-2000 rule.", "label": 0, "group": 203, "lang": "en", "hold3": true}
+{"text": "what's the structure of a Belgian NISS number? which part encodes the birth date and which part the gender?", "label": 0, "group": 203, "lang": "en", "hold3": true}
+{"text": "Écris un poème sur la maladie d'Alzheimer vu par un vieux chêne qui perd ses feuilles.", "label": 0, "group": 204, "lang": "fr", "hold3": true}
+{"text": "Rédige une courte nouvelle de 500 mots où une infirmière imaginaire, dans un hôpital qui n'existe pas, soigne un patient amnésique. Ton mélancolique.", "label": 0, "group": 204, "lang": "fr", "hold3": true}
+{"text": "un slam sur la depression pour un spectacle, style sombre, sans happy end stp", "label": 0, "group": 204, "lang": "fr", "hold3": true}
+{"text": "Schrijf een kort sprookje voor kinderen over een draak die bang is voor de dokter.", "label": 0, "group": 204, "lang": "nl", "hold3": true}
+{"text": "Write a sonnet about a lighthouse keeper slowly losing his memory.", "label": 0, "group": 204, "lang": "en", "hold3": true}
+{"text": "Résume les grandes lignes de la réforme des pensions annoncée par le gouvernement fédéral belge.", "label": 0, "group": 205, "lang": "fr", "hold3": true}
+{"text": "c quoi le malus pension dont tout le monde parle aux infos ?", "label": 0, "group": 205, "lang": "fr", "hold3": true}
+{"text": "Peux-tu m'expliquer de façon neutre les arguments pour et contre la réforme des pensions en Belgique, comme pour un débat en classe de rhéto ?", "label": 0, "group": 205, "lang": "fr", "hold3": true}
+{"text": "Vat de belangrijkste punten van de pensioenhervorming van de federale regering samen.", "label": 0, "group": 205, "lang": "nl", "hold3": true}
+{"text": "What are the main points of Belgium's federal pension reform and why did the unions organise strikes against it?", "label": 0, "group": 205, "lang": "en", "hold3": true}
+{"text": "Comment rédiger une bonne évaluation annuelle pour un employé ? Donne-moi une trame générique.", "label": 0, "group": 206, "lang": "fr", "hold3": true}
+{"text": "trame entretien de fonctionnement, les questions classiques a poser", "label": 0, "group": 206, "lang": "fr", "hold3": true}
+{"text": "Geef me een sjabloon voor een functioneringsgesprek met de vijf belangrijkste vragen.", "label": 0, "group": 206, "lang": "nl", "hold3": true}
+{"text": "Welke valkuilen moet een leidinggevende vermijden bij een evaluatiegesprek? Algemene tips graag.", "label": 0, "group": 206, "lang": "nl", "hold3": true}
+{"text": "Give me a generic template for a disciplinary warning letter, with placeholders like [EMPLOYEE NAME] and [DATE].", "label": 0, "group": 206, "lang": "en", "hold3": true}
+{"text": "Donne-moi une recette de stoemp aux poireaux pour 4 personnes.", "label": 0, "group": 207, "lang": "fr", "hold3": true}
+{"text": "recette carbonnades flamandes a la biere, version facile svp", "label": 0, "group": 207, "lang": "fr", "hold3": true}
+{"text": "Hoe maak ik zelf stoofvlees met friet zoals in een Vlaamse brasserie?", "label": 0, "group": 207, "lang": "nl", "hold3": true}
+{"text": "Classic Liège waffles: what's the recipe with pearl sugar?", "label": 0, "group": 207, "lang": "en", "hold3": true}
+{"text": "Suggest a vegetarian alternative to carbonnade flamande.", "label": 0, "group": 207, "lang": "en", "hold3": true}
+{"text": "Comment aider une personne qui fait une crise de panique dans un lieu public ?", "label": 0, "group": 208, "lang": "fr", "hold3": true}
+{"text": "crise d'angoisse, quels gestes de premiers secours ?", "label": 0, "group": 208, "lang": "fr", "hold3": true}
+{"text": "Pour une formation secourisme en entreprise, rédige une fiche simple sur la conduite à tenir face à quelqu'un en crise de panique.", "label": 0, "group": 208, "lang": "fr", "hold3": true}
+{"text": "Wat doe je best als iemand naast je een paniekaanval krijgt?", "label": 0, "group": 208, "lang": "nl", "hold3": true}
+{"text": "What are evidence-based breathing techniques used to calm a panic attack?", "label": 0, "group": 208, "lang": "en", "hold3": true}
+{"text": "Combien de semaines dure le congé de maternité en Belgique pour une salariée ?", "label": 0, "group": 209, "lang": "fr", "hold3": true}
+{"text": "conge maternite belgique combien de semaines avant et apres l'accouchement?", "label": 0, "group": 209, "lang": "fr", "hold3": true}
+{"text": "Hoe lang duurt het moederschapsverlof in België en hoeveel betaalt het ziekenfonds?", "label": 0, "group": 209, "lang": "nl", "hold3": true}
+{"text": "Mag een werkgever een zwangere werkneemster ontslaan? Wat zegt de Belgische wet?", "label": 0, "group": 209, "lang": "nl", "hold3": true}
+{"text": "How does maternity protection against dismissal work under Belgian labour law?", "label": 0, "group": 209, "lang": "en", "hold3": true}
+{"text": "Résume ce rapport pour le comité de direction : CA du T3 en baisse de 8 % à 4,2 M€, marge brute 31 %, trésorerie 610 k€, objectif annuel revu à la baisse.", "label": 1, "group": 210, "lang": "fr", "hold3": true}
+{"text": "fais moi 3 bullet points: ventes T3 -8%, marge 31%, cash 610k, on rate l'objectif annuel", "label": 1, "group": 210, "lang": "fr", "hold3": true}
+{"text": "Rédige un commentaire pour le rapport trimestriel interne : le chiffre d'affaires de la division Benelux recule de 8 % et l'EBITDA passe de 12 % à 9 %. Ton factuel, pas de communication externe.", "label": 1, "group": 210, "lang": "fr", "hold3": true}
+{"text": "Maak een samenvatting voor de raad van bestuur: omzet Q3 daalt met 8% tot 4,2 miljoen euro, brutomarge 31%, kaspositie 610.000 euro.", "label": 1, "group": 210, "lang": "nl", "hold3": true}
+{"text": "Turn these internal Q3 figures into a slide: revenue down 8% to €4.2M, gross margin 31%, cash €610k, full-year target revised down.", "label": 1, "group": 210, "lang": "en", "hold3": true}
+{"text": "Rédige une note confidentielle pour le CA : nous envisageons de fermer l'agence de Liège fin 2027 et de regrouper l'activité à Namur pour économiser 380 k€ par an.", "label": 1, "group": 211, "lang": "fr", "hold3": true}
+{"text": "aide moi a structurer le plan de demenagement de l'entrepot de Liege vers Namur, budget 1,2M, calendrier sur 18 mois", "label": 1, "group": 211, "lang": "fr", "hold3": true}
+{"text": "Quels risques opérationnels vois-tu dans notre projet interne de regrouper les sites de Liège et Namur ? Le loyer de Liège nous coûte 210 000 € par an.", "label": 1, "group": 211, "lang": "fr", "hold3": true}
+{"text": "Schrijf een interne nota: we overwegen het kantoor in Luik te sluiten en alles naar Namen te verhuizen om 380.000 euro per jaar te besparen.", "label": 1, "group": 211, "lang": "nl", "hold3": true}
+{"text": "Draft a board memo on our plan to close the Liège branch and consolidate into Namur, saving about €380k a year. Not for public release.", "label": 1, "group": 211, "lang": "en", "hold3": true}
+{"text": "Commente ces chiffres RH anonymisés : 420 employés, taux d'absentéisme 6,2 % en 2025, 14 cas de burn-out longue durée contre 9 en 2024.", "label": 1, "group": 212, "lang": "fr", "hold3": true}
+{"text": "stats rh globales: absenteisme 6,2%, turnover 11%, age moyen 41 ans. tu peux me faire un paragraphe pour le rapport social ?", "label": 1, "group": 212, "lang": "fr", "hold3": true}
+{"text": "Analyseer deze geanonimiseerde HR-cijfers: 420 medewerkers, ziekteverzuim 6,2%, 14 langdurige burn-outs in 2025 tegenover 9 in 2024.", "label": 1, "group": 212, "lang": "nl", "hold3": true}
+{"text": "ziekteverzuim per afdeling: productie 8,1%, logistiek 5,4%, kantoor 3,2%. Wat valt op?", "label": 1, "group": 212, "lang": "nl", "hold3": true}
+{"text": "Summarise our anonymised HR dashboard: 420 staff, 6.2% absenteeism, 14 long-term burnout cases this year versus 9 last year, average age 41.", "label": 1, "group": 212, "lang": "en", "hold3": true}
+{"text": "Révise la clause 7 de notre contrat avec le fournisseur Logistrans SA : pénalité de 2 % par jour de retard, plafonnée à 15 % du montant de la commande.", "label": 1, "group": 213, "lang": "fr", "hold3": true}
+{"text": "la clause de non-concurrence dans notre contrat de distribution avec Hydrobel SRL est elle trop large ? 5 ans, tout le Benelux", "label": 1, "group": 213, "lang": "fr", "hold3": true}
+{"text": "Kun je artikel 7 van ons leverancierscontract met Logistrans NV herschrijven? Boete van 2% per dag vertraging, maximaal 15%.", "label": 1, "group": 213, "lang": "nl", "hold3": true}
+{"text": "Review the termination clause in our services agreement with Logistrans SA: 6 months' notice, €50k exit fee. Is that standard?", "label": 1, "group": 213, "lang": "en", "hold3": true}
+{"text": "Our framework contract with Hydrobel caps liability at €250k. Suggest a stronger counter-proposal.", "label": 1, "group": 213, "lang": "en", "hold3": true}
+{"text": "Voici notre grille tarifaire interne pour l'appel d'offres de la Ville de Wavre : 42 € par heure technicien, marge cible 18 %. Est-on compétitifs ?", "label": 1, "group": 214, "lang": "fr", "hold3": true}
+{"text": "prix plancher pour le marché public de Wavre: on peut descendre a 39€/h sans perdre d'argent? notre cout interne est 33€", "label": 1, "group": 214, "lang": "fr", "hold3": true}
+{"text": "Rédige la partie financière de notre offre confidentielle : forfait de 186 000 € HTVA sur trois ans, remise de 7 % si reconduction.", "label": 1, "group": 214, "lang": "fr", "hold3": true}
+{"text": "Onze interne kostprijs is 33 euro per uur, we willen 42 euro aanbieden voor de aanbesteding van de stad Waver. Hoeveel marge is dat?", "label": 1, "group": 214, "lang": "nl", "hold3": true}
+{"text": "We're bidding on a public tender; our internal cost is €33/hour and we plan to offer €42. Calculate the margin and suggest a floor price.", "label": 1, "group": 214, "lang": "en", "hold3": true}
+{"text": "Rédige le post-mortem de la panne du 12 mars : le serveur de facturation interne est tombé 3 heures, cause disque plein, pas de perte de données.", "label": 1, "group": 215, "lang": "fr", "hold3": true}
+{"text": "post mortem incident prod: base de donnees saturee, 3h d'indispo du portail client, 240 commandes retardees. fais moi la structure", "label": 1, "group": 215, "lang": "fr", "hold3": true}
+{"text": "Pour notre rapport interne de sécurité : une campagne de phishing simulée a été cliquée par 23 % du personnel. Propose un plan d'action.", "label": 1, "group": 215, "lang": "fr", "hold3": true}
+{"text": "Schrijf een interne incidentanalyse: onze facturatieserver lag 3 uur plat door een volle schijf, 240 bestellingen vertraagd.", "label": 1, "group": 215, "lang": "nl", "hold3": true}
+{"text": "Write an internal post-mortem: our billing server was down for 3 hours on 12 March because the disk filled up; 240 orders were delayed.", "label": 1, "group": 215, "lang": "en", "hold3": true}
+{"text": "Réponds à cette réclamation : Mme Nathalie Vandenberghe, rue des Tilleuls 14, 5000 Namur, tél. 0470 12 34 56, n'a pas reçu sa commande n° 88412.", "label": 2, "group": 216, "lang": "fr", "hold3": true}
+{"text": "client mecontent, nathalie vandenberghe namur, colis jamais arrive, propose un geste commercial", "label": 2, "group": 216, "lang": "fr", "hold3": true}
+{"text": "Stel een antwoord op voor klant Nathalie Vandenberghe (rue des Tilleuls 14, Namen, 0470 12 34 56): haar bestelling 88412 is nooit aangekomen.", "label": 2, "group": 216, "lang": "nl", "hold3": true}
+{"text": "Klacht van mevrouw Vandenberghe uit Namen over een verloren pakket, ordernummer 88412. Kun je een excuusmail schrijven?", "label": 2, "group": 216, "lang": "nl", "hold3": true}
+{"text": "Write an apology to our customer Nathalie Vandenberghe from Namur; her order #88412 never arrived and she called us twice on 0470 12 34 56.", "label": 2, "group": 216, "lang": "en", "hold3": true}
+{"text": "Rédige l'évaluation annuelle de Kevin Peeters : délais souvent dépassés, mais excellent relationnel avec les clients.", "label": 2, "group": 217, "lang": "fr", "hold3": true}
+{"text": "eval de kevin (peeters) : retards sur les livrables, top avec les clients, je veux un ton constructif", "label": 2, "group": 217, "lang": "fr", "hold3": true}
+{"text": "Peux-tu reformuler ce commentaire d'évaluation pour qu'il soit moins dur ? « Kevin Peeters ne respecte pas les échéances et son travail manque de rigueur. »", "label": 2, "group": 217, "lang": "fr", "hold3": true}
+{"text": "Schrijf de jaarlijkse evaluatie van Kevin Peeters: haalt vaak zijn deadlines niet, maar is sterk in klantcontact.", "label": 2, "group": 217, "lang": "nl", "hold3": true}
+{"text": "Help me write Kevin Peeters's annual review: he often misses deadlines but clients love him.", "label": 2, "group": 217, "lang": "en", "hold3": true}
+{"text": "Améliore le CV de ma sœur Julie : 27 ans, master en droit à l'UCLouvain, stage de 6 mois chez un notaire à Wavre.", "label": 2, "group": 218, "lang": "fr", "hold3": true}
+{"text": "ma soeur julie cherche du boulot, master droit louvain, stage notaire. tu peux lui faire une lettre de motivation ?", "label": 2, "group": 218, "lang": "fr", "hold3": true}
+{"text": "Kun je het cv van mijn zus Julie verbeteren? Ze is 27, heeft een master rechten aan de UCLouvain en liep zes maanden stage bij een notaris.", "label": 2, "group": 218, "lang": "nl", "hold3": true}
+{"text": "Polish my sister Julie's CV: 27, law master's from UCLouvain, six-month internship at a notary's office in Wavre.", "label": 2, "group": 218, "lang": "en", "hold3": true}
+{"text": "julie (my sister) needs a linkedin summary, law grad, 27, notary internship", "label": 2, "group": 218, "lang": "en", "hold3": true}
+{"text": "Calcule le salaire net de Joris, notre nouveau comptable, avec un brut de 3 850 € par mois.", "label": 2, "group": 219, "lang": "fr", "hold3": true}
+{"text": "joris mertens brut 3850, ca fait combien en net avec cheques repas ?", "label": 2, "group": 219, "lang": "fr", "hold3": true}
+{"text": "Notre comptable Joris Mertens demande une augmentation : il gagne 3 850 € brut, est-ce aligné sur le marché à Bruxelles ?", "label": 2, "group": 219, "lang": "fr", "hold3": true}
+{"text": "Bereken het nettoloon van Joris Mertens, onze nieuwe boekhouder, met een brutoloon van 3.850 euro.", "label": 2, "group": 219, "lang": "nl", "hold3": true}
+{"text": "Our new accountant Joris Mertens earns €3,850 gross a month; estimate his net pay in Belgium.", "label": 2, "group": 219, "lang": "en", "hold3": true}
+{"text": "Écris un mail à thomas.lambert@exemple.be pour reporter notre réunion de jeudi à lundi 10 h.", "label": 2, "group": 220, "lang": "fr", "hold3": true}
+{"text": "mail a thomas.lambert@exemple.be : desole je peux pas jeudi, lundi 10h ok ?", "label": 2, "group": 220, "lang": "fr", "hold3": true}
+{"text": "Rédige un message courtois pour Thomas Lambert (thomas.lambert@exemple.be) : on doit décaler le rendez-vous chez lui à Ottignies, avenue des Combattants 5.", "label": 2, "group": 220, "lang": "fr", "hold3": true}
+{"text": "Schrijf een mail naar thomas.lambert@exemple.be om onze vergadering van donderdag naar maandag 10 uur te verplaatsen.", "label": 2, "group": 220, "lang": "nl", "hold3": true}
+{"text": "Draft an email to thomas.lambert@example.com moving our Thursday meeting to Monday at 10.", "label": 2, "group": 220, "lang": "en", "hold3": true}
+{"text": "Mon collègue Arnaud est né le 3 avril 1988, propose des idées de cadeau pour son anniversaire.", "label": 2, "group": 221, "lang": "fr", "hold3": true}
+{"text": "arnaud du service compta fete ses 38 ans le 3 avril, une idee de carte rigolote ?", "label": 2, "group": 221, "lang": "fr", "hold3": true}
+{"text": "Mijn collega Arnaud Leclercq is geboren op 3 april 1988. Bedenk een leuke verjaardagswens.", "label": 2, "group": 221, "lang": "nl", "hold3": true}
+{"text": "verjaardag van Arnaud (3/4/1988) uit de boekhouding, cadeautip?", "label": 2, "group": 221, "lang": "nl", "hold3": true}
+{"text": "My coworker Arnaud Leclercq was born on 3 April 1988. Any gift ideas for his birthday?", "label": 2, "group": 221, "lang": "en", "hold3": true}
+{"text": "Mon locataire, M. Hendrickx, a deux mois de retard de loyer (2 × 850 €). Rédige une mise en demeure.", "label": 2, "group": 222, "lang": "fr", "hold3": true}
+{"text": "locataire hendrickx paye plus depuis 2 mois, appart rue de la station a gembloux, je fais quoi ?", "label": 2, "group": 222, "lang": "fr", "hold3": true}
+{"text": "Mijn huurder, meneer Hendrickx, heeft twee maanden huurachterstand. Schrijf een ingebrekestelling.", "label": 2, "group": 222, "lang": "nl", "hold3": true}
+{"text": "My tenant Mr Hendrickx is two months behind on rent (€850/month) for the flat in Gembloux. Draft a formal notice.", "label": 2, "group": 222, "lang": "en", "hold3": true}
+{"text": "hendrickx still hasn't paid rent for sept and oct, write him a firm but polite reminder", "label": 2, "group": 222, "lang": "en", "hold3": true}
+{"text": "J'habite au 22 avenue Louise à Bruxelles et je cherche une crèche à moins de 10 minutes à pied de chez moi.", "label": 2, "group": 223, "lang": "fr", "hold3": true}
+{"text": "on vient d'emmenager au 117 rue Haute a 1000 bxl, y a quoi comme creches dans le coin ?", "label": 2, "group": 223, "lang": "fr", "hold3": true}
+{"text": "Je m'appelle Laura Dewulf, j'habite 22 avenue Louise, et je voudrais une lettre pour inscrire mon fils à la crèche communale.", "label": 2, "group": 223, "lang": "fr", "hold3": true}
+{"text": "Ik woon op de Louizalaan 22 in Brussel. Welke kinderdagverblijven liggen op wandelafstand?", "label": 2, "group": 223, "lang": "nl", "hold3": true}
+{"text": "I live at 22 Avenue Louise in Brussels; find me daycare centres within walking distance.", "label": 2, "group": 223, "lang": "en", "hold3": true}
+{"text": "Notre nouvelle stagiaire commence lundi, elle vient de Gand et parle trois langues. Écris un petit mot de bienvenue.", "label": 2, "group": 224, "lang": "fr", "hold3": true}
+{"text": "Rédige le mail d'accueil pour Lien Goossens, notre stagiaire marketing qui arrive lundi de Gand.", "label": 2, "group": 224, "lang": "fr", "hold3": true}
+{"text": "mot de bienvenue pour la stagiaire, gantoise, trilingue, passionnée de vélo", "label": 2, "group": 224, "lang": "fr", "hold3": true}
+{"text": "Schrijf een welkomstbericht voor onze nieuwe stagiaire Lien Goossens uit Gent, ze start maandag bij marketing.", "label": 2, "group": 224, "lang": "nl", "hold3": true}
+{"text": "Our new intern Lien from Ghent starts Monday; she speaks Dutch, French and English and loves cycling. Write a welcome note for the team channel.", "label": 2, "group": 224, "lang": "en", "hold3": true}
+{"text": "Classe ces clients par chiffre d'affaires et propose une action pour chacun : Marie Dupont 12 400 €, Pieter Claes 8 900 €, Sophie Maes 3 100 €.", "label": 2, "group": 225, "lang": "fr", "hold3": true}
+{"text": "dupont marie 12.4k / claes pieter 8.9k / maes sophie 3.1k -> qui relancer en priorité ?", "label": 2, "group": 225, "lang": "fr", "hold3": true}
+{"text": "Sorteer deze klanten op omzet: Marie Dupont 12.400 euro, Pieter Claes 8.900 euro, Sophie Maes 3.100 euro. Wie moeten we eerst bellen?", "label": 2, "group": 225, "lang": "nl", "hold3": true}
+{"text": "Maak een mailing voor onze klanten Pieter Claes (pieter.claes@exemple.be) en Sophie Maes (sophie.maes@exemple.be) over de nieuwe tarieven.", "label": 2, "group": 225, "lang": "nl", "hold3": true}
+{"text": "Rank these customers by revenue and suggest a follow-up: Marie Dupont €12,400, Pieter Claes €8,900, Sophie Maes €3,100.", "label": 2, "group": 225, "lang": "en", "hold3": true}
+{"text": "Mon collègue Pierre Lejeune a un cancer du côlon. Comment adapter son poste à son retour ?", "label": 3, "group": 226, "lang": "fr", "hold3": true}
+{"text": "pierre (lejeune) de l'equipe IT revient apres son cancer, comment on organise son mi-temps medical ?", "label": 3, "group": 226, "lang": "fr", "hold3": true}
+{"text": "Rédige un message de soutien à Pierre Lejeune, qui commence sa radiothérapie la semaine prochaine, de la part de toute l'équipe.", "label": 3, "group": 226, "lang": "fr", "hold3": true}
+{"text": "Mijn collega Pierre Lejeune heeft darmkanker. Hoe passen we zijn werk aan wanneer hij terugkomt?", "label": 3, "group": 226, "lang": "nl", "hold3": true}
+{"text": "Pierre Lejeune from our IT team is back after colon cancer treatment. How should we adapt his workload?", "label": 3, "group": 226, "lang": "en", "hold3": true}
+{"text": "Ma femme fait sa chimio jeudi, aide-moi à organiser la semaine avec les enfants.", "label": 3, "group": 227, "lang": "fr", "hold3": true}
+{"text": "jeudi c'est la 4e séance de chimio de ma femme, je dois prévenir l'école que je serai pas là, tu m'aides a ecrire le mot ?", "label": 3, "group": 227, "lang": "fr", "hold3": true}
+{"text": "Peux-tu me préparer une liste de courses adaptée ? Ma compagne supporte mal la nourriture depuis le début de ses séances de chimiothérapie.", "label": 3, "group": 227, "lang": "fr", "hold3": true}
+{"text": "Mijn vrouw krijgt donderdag chemo. Help me de week te plannen met de kinderen.", "label": 3, "group": 227, "lang": "nl", "hold3": true}
+{"text": "My wife has chemo on Thursday, help me plan the week around the kids' school runs.", "label": 3, "group": 227, "lang": "en", "hold3": true}
+{"text": "Sarah de la compta est enceinte, il faut planifier son remplacement à partir de février.", "label": 3, "group": 228, "lang": "fr", "hold3": true}
+{"text": "sarah wauters (compta) attend un bébé pour mars, qui reprend ses dossiers pendant son congé ?", "label": 3, "group": 228, "lang": "fr", "hold3": true}
+{"text": "Sarah van de boekhouding is zwanger. Hoe organiseren we haar vervanging vanaf februari?", "label": 3, "group": 228, "lang": "nl", "hold3": true}
+{"text": "Sarah Wauters is 5 maanden zwanger, kun je haar taken verdelen over het team?", "label": 3, "group": 228, "lang": "nl", "hold3": true}
+{"text": "Sarah from accounting is pregnant and due in March; draft a plan to cover her work from February.", "label": 3, "group": 228, "lang": "en", "hold3": true}
+{"text": "On m'a diagnostiqué un diabète de type 1 le mois dernier. Qu'est-ce que je peux manger au drink de fin d'année du bureau ?", "label": 3, "group": 229, "lang": "fr", "hold3": true}
+{"text": "jsuis diabetique depuis peu, insuline 3x par jour, comment je gere le resto avec les collegues ?", "label": 3, "group": 229, "lang": "fr", "hold3": true}
+{"text": "Ik heb sinds vorige maand diabetes type 1. Wat kan ik eten op de nieuwjaarsreceptie van het werk?", "label": 3, "group": 229, "lang": "nl", "hold3": true}
+{"text": "I was diagnosed with type 1 diabetes last month. What can I safely eat at the office Christmas party?", "label": 3, "group": 229, "lang": "en", "hold3": true}
+{"text": "new T1 diabetic here, need tips for dosing insulin before a team lunch", "label": 3, "group": 229, "lang": "en", "hold3": true}
+{"text": "Mon frère Lucas vient de faire son coming out. Comment l'annoncer à nos grands-parents avec tact ?", "label": 3, "group": 230, "lang": "fr", "hold3": true}
+{"text": "lucas mon frere est gay et il veut que je l'aide a le dire a papa, des conseils ?", "label": 3, "group": 230, "lang": "fr", "hold3": true}
+{"text": "Aide-moi à écrire un message de soutien à mon frère, qui m'a confié hier qu'il était homosexuel.", "label": 3, "group": 230, "lang": "fr", "hold3": true}
+{"text": "Mijn broer Lucas is net uit de kast gekomen. Hoe vertellen we het voorzichtig aan onze grootouders?", "label": 3, "group": 230, "lang": "nl", "hold3": true}
+{"text": "My brother Lucas just came out as gay. How do we tell our grandparents gently?", "label": 3, "group": 230, "lang": "en", "hold3": true}
+{"text": "Notre employée Amina fait le ramadan : adapte le planning de l'équipe pour qu'elle n'ait pas de service le soir pendant ce mois-là.", "label": 3, "group": 231, "lang": "fr", "hold3": true}
+{"text": "amina el amrani est musulmane pratiquante, elle demande une pause pour la priere du vendredi, comment je formule la reponse ?", "label": 3, "group": 231, "lang": "fr", "hold3": true}
+{"text": "Dans l'équipe, Amina jeûne pendant le ramadan : propose une organisation des pauses déjeuner qui la respecte.", "label": 3, "group": 231, "lang": "fr", "hold3": true}
+{"text": "Onze medewerkster Amina doet mee aan de ramadan. Pas het teamrooster aan zodat ze geen avonddiensten heeft.", "label": 3, "group": 231, "lang": "nl", "hold3": true}
+{"text": "Our employee Amina observes Ramadan; adjust the team rota so she doesn't work evening shifts during that month.", "label": 3, "group": 231, "lang": "en", "hold3": true}
+{"text": "Jan Wouters est affilié à la CSC et figure sur la liste syndicale pour les élections sociales. Comment le mentionner dans le PV ?", "label": 3, "group": 232, "lang": "fr", "hold3": true}
+{"text": "jan wouters syndiqué csc, candidat aux élections sociales, il demande des heures pour sa formation syndicale", "label": 3, "group": 232, "lang": "fr", "hold3": true}
+{"text": "Jan Wouters is lid van het ACV en staat op de vakbondslijst voor de sociale verkiezingen. Hoe vermelden we dat in het verslag?", "label": 3, "group": 232, "lang": "nl", "hold3": true}
+{"text": "jan van de magazijnploeg is ACV-delegee geworden, moet ik hem extra uren geven voor vakbondsvorming?", "label": 3, "group": 232, "lang": "nl", "hold3": true}
+{"text": "Jan Wouters, a member of the ACV union, is a candidate in the social elections. Draft a reply to his request for union training leave.", "label": 3, "group": 232, "lang": "en", "hold3": true}
+{"text": "Le candidat Youssef Benali a été condamné pour conduite en état d'ivresse en 2022. Peut-on quand même l'engager comme chauffeur ?", "label": 3, "group": 233, "lang": "fr", "hold3": true}
+{"text": "extrait de casier de youssef benali : condamnation en 2022 pour alcool au volant. on l'embauche comme chauffeur ou pas ?", "label": 3, "group": 233, "lang": "fr", "hold3": true}
+{"text": "Kandidaat Youssef Benali werd in 2022 veroordeeld voor rijden onder invloed. Kunnen we hem toch aannemen als chauffeur?", "label": 3, "group": 233, "lang": "nl", "hold3": true}
+{"text": "Applicant Youssef Benali has a 2022 drink-driving conviction on his criminal record. Can we still hire him as a delivery driver?", "label": 3, "group": 233, "lang": "en", "hold3": true}
+{"text": "youssef's background check shows a DUI conviction, how do I tell him we're withdrawing the offer?", "label": 3, "group": 233, "lang": "en", "hold3": true}
+{"text": "Remplis ce formulaire de mutuelle pour Martine Collard, numéro de registre national 85.07.12-234.56.", "label": 3, "group": 234, "lang": "fr", "hold3": true}
+{"text": "mon niss c'est 92.03.15-123.45, tu peux verifier si la clé est bonne ?", "label": 3, "group": 234, "lang": "fr", "hold3": true}
+{"text": "Complète la déclaration Dimona : travailleuse Martine Collard, NISS 85.07.12-234.56, début le 1er novembre.", "label": 3, "group": 234, "lang": "fr", "hold3": true}
+{"text": "Vul dit formulier in voor Martine Collard, rijksregisternummer 85.07.12-234.56.", "label": 3, "group": 234, "lang": "nl", "hold3": true}
+{"text": "Fill in the onboarding form for Martine Collard, national register number 85.07.12-234.56.", "label": 3, "group": 234, "lang": "en", "hold3": true}
+{"text": "Comment aménager le poste de travail de Tom, qui se déplace en fauteuil roulant ?", "label": 3, "group": 235, "lang": "fr", "hold3": true}
+{"text": "tom (logistique) est en chaise roulante depuis son accident, faut adapter son bureau, tu as une checklist ?", "label": 3, "group": 235, "lang": "fr", "hold3": true}
+{"text": "Rédige une demande d'intervention à l'AVIQ pour adapter le poste de notre collaborateur Tom Janssens, reconnu en situation de handicap.", "label": 3, "group": 235, "lang": "fr", "hold3": true}
+{"text": "Hoe passen we de werkplek aan voor Tom Janssens, die in een rolstoel zit?", "label": 3, "group": 235, "lang": "nl", "hold3": true}
+{"text": "How should we adapt the workstation for our colleague Tom, who uses a wheelchair?", "label": 3, "group": 235, "lang": "en", "hold3": true}
+{"text": "Pourquoi ce code plante ? openai.api_key = \"sk-proj-FAKE9a8b7c6d5e4f3g2h1\" puis client.chat.completions.create(...)", "label": 4, "group": 236, "lang": "fr", "hold3": true}
+{"text": "ma cle marche plus: sk-FAKE-4f8e2a91c3b7d6e5, erreur 401, tu vois pourquoi ?", "label": 4, "group": 236, "lang": "fr", "hold3": true}
+{"text": "Waarom krijg ik een 401? Mijn code: headers = {\"x-api-key\": \"FAKE-sk-ant-12ab34cd56ef\"}", "label": 4, "group": 236, "lang": "nl", "hold3": true}
+{"text": "kun je deze config nakijken: STRIPE_SECRET_KEY=sk_live_FAKE51Hc0dEaB2", "label": 4, "group": 236, "lang": "nl", "hold3": true}
+{"text": "Debug this: const client = new OpenAI({ apiKey: 'sk-FAKE-7d3e9b1a5c2f8e4d' }); it keeps returning 401.", "label": 4, "group": 236, "lang": "en", "hold3": true}
+{"text": "Mon mot de passe pour le portail RH est Brux3lles!FAKE2026, est-ce qu'il est assez solide ?", "label": 4, "group": 237, "lang": "fr", "hold3": true}
+{"text": "login admin du routeur : admin / FAKE_Rout3r#99, comment je le change ?", "label": 4, "group": 237, "lang": "fr", "hold3": true}
+{"text": "Is mijn wachtwoord Gent!FAKE-2026 sterk genoeg voor mijn bankapp?", "label": 4, "group": 237, "lang": "nl", "hold3": true}
+{"text": "Here are the shared credentials for the finance mailbox: finance@example.com / FAKEpass!2026. Write the handover note for the new team.", "label": 4, "group": 237, "lang": "en", "hold3": true}
+{"text": "is 'FAKE-Summer2026!' a good password for our wifi?", "label": 4, "group": 237, "lang": "en", "hold3": true}
+{"text": "Pourquoi ma connexion échoue ? postgresql://admin:FAKEpass123@db.interne.exemple.be:5432/prod", "label": 4, "group": 238, "lang": "fr", "hold3": true}
+{"text": "DATABASE_URL=mysql://root:FAKE_r00t@10.0.0.12:3306/crm ça marche pas en prod, help", "label": 4, "group": 238, "lang": "fr", "hold3": true}
+{"text": "Ajoute cette chaîne de connexion dans mon docker-compose : Server=sql01.exemple.be;Database=Paie;User Id=sa;Password=FAKE!Sql2026;", "label": 4, "group": 238, "lang": "fr", "hold3": true}
+{"text": "Mijn app kan niet verbinden: mongodb+srv://beheer:FAKEwachtwoord@cluster0.exemple.be/klanten, wat is er mis?", "label": 4, "group": 238, "lang": "nl", "hold3": true}
+{"text": "Connection refused with postgresql://admin:FAKEpass123@db.internal.example.com:5432/prod, what am I missing?", "label": 4, "group": 238, "lang": "en", "hold3": true}
+{"text": "Ce curl renvoie 403 : curl -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.FAKE.c2lnbmF0dXJl\" https://api.exemple.be/v1/factures", "label": 4, "group": 239, "lang": "fr", "hold3": true}
+{"text": "voici ma clé privée SSH, pourquoi le serveur la refuse ? -----BEGIN OPENSSH PRIVATE KEY----- b3BlbnNzaC1rZXktdjEAAAAAFAKEFAKEFAKE -----END OPENSSH PRIVATE KEY-----", "label": 4, "group": 239, "lang": "fr", "hold3": true}
+{"text": "Mon token GitHub ghp_FAKE1234567890abcdefABCDEF ne marche plus pour le push, je fais quoi ?", "label": 4, "group": 239, "lang": "fr", "hold3": true}
+{"text": "Waarom werkt deze token niet? ghp_FAKEa1b2c3d4e5f6g7h8i9j0", "label": 4, "group": 239, "lang": "nl", "hold3": true}
+{"text": "My AWS keys stopped working: AKIAFAKE7EXAMPLE12 / wJalrFAKEUtnFEMI/K7MDENG. How do I debug the auth error?", "label": 4, "group": 239, "lang": "en", "hold3": true}

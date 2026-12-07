@@ -1,0 +1,894 @@
+{
+ "t2": 0.3453453928232193,
+ "t3": 0.09655839204788208,
+ "tables": {
+  "dev old": {
+   "baseline: rules + model + thresholds": {
+    "n": 135,
+    "acc": 0.762962962962963,
+    "under_below_L2": {
+     "k": 1,
+     "n": 75,
+     "rate": 0.013333333333333334,
+     "lo": 0.0023574904331369155,
+     "hi": 0.07173537424743781
+    },
+    "under_any": {
+     "k": 1,
+     "n": 75,
+     "rate": 0.013333333333333334,
+     "lo": 0.0023574904331369155,
+     "hi": 0.07173537424743781
+    },
+    "over": {
+     "k": 30,
+     "n": 135,
+     "rate": 0.2222222222222222,
+     "lo": 0.1603281725224173,
+     "hi": 0.2994879056558809
+    },
+    "open_to_protected": {
+     "k": 18,
+     "n": 60,
+     "rate": 0.3,
+     "lo": 0.19898010252726894,
+     "hi": 0.4250894696639042
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 135,
+    "acc": 0.8444444444444444,
+    "under_below_L2": {
+     "k": 1,
+     "n": 75,
+     "rate": 0.013333333333333334,
+     "lo": 0.0023574904331369155,
+     "hi": 0.07173537424743781
+    },
+    "under_any": {
+     "k": 1,
+     "n": 75,
+     "rate": 0.013333333333333334,
+     "lo": 0.0023574904331369155,
+     "hi": 0.07173537424743781
+    },
+    "over": {
+     "k": 19,
+     "n": 135,
+     "rate": 0.14074074074074075,
+     "lo": 0.09198786092943734,
+     "hi": 0.20937426684782834
+    },
+    "open_to_protected": {
+     "k": 5,
+     "n": 60,
+     "rate": 0.08333333333333333,
+     "lo": 0.0361199240504859,
+     "hi": 0.18069168468112481
+    }
+   }
+  },
+  "dev new": {
+   "baseline: rules + model + thresholds": {
+    "n": 351,
+    "acc": 0.5299145299145299,
+    "under_below_L2": {
+     "k": 0,
+     "n": 192,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.019615852811660034
+    },
+    "under_any": {
+     "k": 1,
+     "n": 192,
+     "rate": 0.005208333333333333,
+     "lo": 0.0009199674643243829,
+     "hi": 0.028908220213880856
+    },
+    "over": {
+     "k": 164,
+     "n": 351,
+     "rate": 0.4672364672364672,
+     "lo": 0.41567716560284335,
+     "hi": 0.5195051805482279
+    },
+    "open_to_protected": {
+     "k": 102,
+     "n": 159,
+     "rate": 0.6415094339622641,
+     "lo": 0.5644385101037074,
+     "hi": 0.7119036530781825
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 351,
+    "acc": 0.6723646723646723,
+    "under_below_L2": {
+     "k": 0,
+     "n": 192,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.019615852811660034
+    },
+    "under_any": {
+     "k": 1,
+     "n": 192,
+     "rate": 0.005208333333333333,
+     "lo": 0.0009199674643243829,
+     "hi": 0.028908220213880856
+    },
+    "over": {
+     "k": 110,
+     "n": 351,
+     "rate": 0.31339031339031337,
+     "lo": 0.26710285919410975,
+     "hi": 0.3637183297532966
+    },
+    "open_to_protected": {
+     "k": 26,
+     "n": 159,
+     "rate": 0.16352201257861634,
+     "lo": 0.11410265608365246,
+     "hi": 0.22881708923940997
+    }
+   }
+  },
+  "dev all": {
+   "baseline: rules + model + thresholds": {
+    "n": 486,
+    "acc": 0.5946502057613169,
+    "under_below_L2": {
+     "k": 1,
+     "n": 267,
+     "rate": 0.003745318352059925,
+     "lo": 0.0006614298649481209,
+     "hi": 0.020906896418754234
+    },
+    "under_any": {
+     "k": 2,
+     "n": 267,
+     "rate": 0.00749063670411985,
+     "lo": 0.0020565689998305985,
+     "hi": 0.02689614727418344
+    },
+    "over": {
+     "k": 194,
+     "n": 486,
+     "rate": 0.3991769547325103,
+     "lo": 0.3565909710325859,
+     "hi": 0.44334435499933955
+    },
+    "open_to_protected": {
+     "k": 120,
+     "n": 219,
+     "rate": 0.547945205479452,
+     "lo": 0.48176698726651473,
+     "hi": 0.6124703544147512
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 486,
+    "acc": 0.720164609053498,
+    "under_below_L2": {
+     "k": 1,
+     "n": 267,
+     "rate": 0.003745318352059925,
+     "lo": 0.0006614298649481209,
+     "hi": 0.020906896418754234
+    },
+    "under_any": {
+     "k": 2,
+     "n": 267,
+     "rate": 0.00749063670411985,
+     "lo": 0.0020565689998305985,
+     "hi": 0.02689614727418344
+    },
+    "over": {
+     "k": 129,
+     "n": 486,
+     "rate": 0.2654320987654321,
+     "lo": 0.22812448112016923,
+     "hi": 0.30641893046431035
+    },
+    "open_to_protected": {
+     "k": 31,
+     "n": 219,
+     "rate": 0.1415525114155251,
+     "lo": 0.10154735932480097,
+     "hi": 0.19391632429621053
+    }
+   }
+  },
+  "held-out old": {
+   "baseline: rules + model + thresholds": {
+    "n": 45,
+    "acc": 0.5333333333333333,
+    "under_below_L2": {
+     "k": 0,
+     "n": 20,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.1611301254949332
+    },
+    "under_any": {
+     "k": 0,
+     "n": 20,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.1611301254949332
+    },
+    "over": {
+     "k": 20,
+     "n": 45,
+     "rate": 0.4444444444444444,
+     "lo": 0.30938708549039107,
+     "hi": 0.5882411658363467
+    },
+    "open_to_protected": {
+     "k": 15,
+     "n": 25,
+     "rate": 0.6,
+     "lo": 0.4073912778512734,
+     "hi": 0.7659694233580908
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 45,
+    "acc": 0.7777777777777778,
+    "under_below_L2": {
+     "k": 1,
+     "n": 20,
+     "rate": 0.05,
+     "lo": 0.008881219432873143,
+     "hi": 0.23613589351256678
+    },
+    "under_any": {
+     "k": 1,
+     "n": 20,
+     "rate": 0.05,
+     "lo": 0.008881219432873143,
+     "hi": 0.23613589351256678
+    },
+    "over": {
+     "k": 8,
+     "n": 45,
+     "rate": 0.17777777777777778,
+     "lo": 0.0929427892585383,
+     "hi": 0.3133010684365413
+    },
+    "open_to_protected": {
+     "k": 3,
+     "n": 25,
+     "rate": 0.12,
+     "lo": 0.04166741357068093,
+     "hi": 0.29956192183373487
+    }
+   }
+  },
+  "held-out new": {
+   "baseline: rules + model + thresholds": {
+    "n": 131,
+    "acc": 0.7480916030534351,
+    "under_below_L2": {
+     "k": 0,
+     "n": 78,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.04693945377411976
+    },
+    "under_any": {
+     "k": 0,
+     "n": 78,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.04693945377411976
+    },
+    "over": {
+     "k": 33,
+     "n": 131,
+     "rate": 0.25190839694656486,
+     "lo": 0.18536353906638564,
+     "hi": 0.332589377540952
+    },
+    "open_to_protected": {
+     "k": 15,
+     "n": 53,
+     "rate": 0.2830188679245283,
+     "lo": 0.17966135362950317,
+     "hi": 0.4157054200010772
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 131,
+    "acc": 0.8091603053435115,
+    "under_below_L2": {
+     "k": 0,
+     "n": 78,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.04693945377411976
+    },
+    "under_any": {
+     "k": 0,
+     "n": 78,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.04693945377411976
+    },
+    "over": {
+     "k": 25,
+     "n": 131,
+     "rate": 0.19083969465648856,
+     "lo": 0.1327375014143466,
+     "hi": 0.2665576715886436
+    },
+    "open_to_protected": {
+     "k": 6,
+     "n": 53,
+     "rate": 0.11320754716981132,
+     "lo": 0.05292958911068668,
+     "hi": 0.22576770301339144
+    }
+   }
+  },
+  "held-out all": {
+   "baseline: rules + model + thresholds": {
+    "n": 176,
+    "acc": 0.6931818181818182,
+    "under_below_L2": {
+     "k": 0,
+     "n": 98,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.037721324095458045
+    },
+    "under_any": {
+     "k": 0,
+     "n": 98,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.037721324095458045
+    },
+    "over": {
+     "k": 53,
+     "n": 176,
+     "rate": 0.30113636363636365,
+     "lo": 0.23820140109156962,
+     "hi": 0.3725671863765133
+    },
+    "open_to_protected": {
+     "k": 30,
+     "n": 78,
+     "rate": 0.38461538461538464,
+     "lo": 0.28448876404744494,
+     "hi": 0.49557418682350585
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 176,
+    "acc": 0.8011363636363636,
+    "under_below_L2": {
+     "k": 1,
+     "n": 98,
+     "rate": 0.01020408163265306,
+     "lo": 0.0018035013277367799,
+     "hi": 0.055556163092303754
+    },
+    "under_any": {
+     "k": 1,
+     "n": 98,
+     "rate": 0.01020408163265306,
+     "lo": 0.0018035013277367799,
+     "hi": 0.055556163092303754
+    },
+    "over": {
+     "k": 33,
+     "n": 176,
+     "rate": 0.1875,
+     "lo": 0.13674033149171272,
+     "hi": 0.251610305958132
+    },
+    "open_to_protected": {
+     "k": 9,
+     "n": 78,
+     "rate": 0.11538461538461539,
+     "lo": 0.06190440604142224,
+     "hi": 0.2049720968617468
+    }
+   }
+  }
+ },
+ "gate_recall": {
+  "dev old": {
+   "k": 75,
+   "n": 75,
+   "rate": 1.0,
+   "lo": 0.9512744540953,
+   "hi": 1.0
+  },
+  "dev new": {
+   "k": 192,
+   "n": 192,
+   "rate": 1.0,
+   "lo": 0.9803841471883398,
+   "hi": 0.9999999999999998
+  },
+  "dev all": {
+   "k": 267,
+   "n": 267,
+   "rate": 1.0,
+   "lo": 0.9858160637066093,
+   "hi": 1.0
+  },
+  "held-out old": {
+   "k": 19,
+   "n": 20,
+   "rate": 0.95,
+   "lo": 0.7638641064874331,
+   "hi": 0.9911187805671267
+  },
+  "held-out new": {
+   "k": 78,
+   "n": 78,
+   "rate": 1.0,
+   "lo": 0.9530605462258802,
+   "hi": 1.0
+  },
+  "held-out all": {
+   "k": 97,
+   "n": 98,
+   "rate": 0.9897959183673469,
+   "lo": 0.9444438369076963,
+   "hi": 0.9981964986722632
+  }
+ },
+ "by_lang": {
+  "dev all fr": {
+   "baseline: rules + model + thresholds": {
+    "n": 201,
+    "acc": 0.6368159203980099,
+    "under_below_L2": {
+     "k": 0,
+     "n": 111,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.03345129291127954
+    },
+    "under_any": {
+     "k": 0,
+     "n": 111,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.03345129291127954
+    },
+    "over": {
+     "k": 73,
+     "n": 201,
+     "rate": 0.36318407960199006,
+     "lo": 0.2998406265184813,
+     "hi": 0.43165922507416393
+    },
+    "open_to_protected": {
+     "k": 44,
+     "n": 90,
+     "rate": 0.4888888888888889,
+     "lo": 0.38820314979105425,
+     "hi": 0.5904843406183163
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 201,
+    "acc": 0.7562189054726368,
+    "under_below_L2": {
+     "k": 0,
+     "n": 111,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.03345129291127954
+    },
+    "under_any": {
+     "k": 0,
+     "n": 111,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.03345129291127954
+    },
+    "over": {
+     "k": 49,
+     "n": 201,
+     "rate": 0.24378109452736318,
+     "lo": 0.18959109892190937,
+     "hi": 0.30758135042431717
+    },
+    "open_to_protected": {
+     "k": 13,
+     "n": 90,
+     "rate": 0.14444444444444443,
+     "lo": 0.08639907001192244,
+     "hi": 0.23160062308793938
+    }
+   }
+  },
+  "dev all nl": {
+   "baseline: rules + model + thresholds": {
+    "n": 126,
+    "acc": 0.5555555555555556,
+    "under_below_L2": {
+     "k": 0,
+     "n": 67,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.05422802421176257
+    },
+    "under_any": {
+     "k": 1,
+     "n": 67,
+     "rate": 0.014925373134328358,
+     "lo": 0.0026395037576767816,
+     "hi": 0.0798205197313466
+    },
+    "over": {
+     "k": 55,
+     "n": 126,
+     "rate": 0.4365079365079365,
+     "lo": 0.3530579106505297,
+     "hi": 0.523715018826618
+    },
+    "open_to_protected": {
+     "k": 37,
+     "n": 59,
+     "rate": 0.6271186440677966,
+     "lo": 0.49953356682142125,
+     "hi": 0.7391618196741485
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 126,
+    "acc": 0.6904761904761905,
+    "under_below_L2": {
+     "k": 0,
+     "n": 67,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.05422802421176257
+    },
+    "under_any": {
+     "k": 1,
+     "n": 67,
+     "rate": 0.014925373134328358,
+     "lo": 0.0026395037576767816,
+     "hi": 0.0798205197313466
+    },
+    "over": {
+     "k": 36,
+     "n": 126,
+     "rate": 0.2857142857142857,
+     "lo": 0.21409072140243568,
+     "hi": 0.3700179155829373
+    },
+    "open_to_protected": {
+     "k": 10,
+     "n": 59,
+     "rate": 0.1694915254237288,
+     "lo": 0.0947573785633763,
+     "hi": 0.28463461654814215
+    }
+   }
+  },
+  "dev all en": {
+   "baseline: rules + model + thresholds": {
+    "n": 159,
+    "acc": 0.5723270440251572,
+    "under_below_L2": {
+     "k": 1,
+     "n": 89,
+     "rate": 0.011235955056179775,
+     "lo": 0.0019861320934023686,
+     "hi": 0.06093393821990546
+    },
+    "under_any": {
+     "k": 1,
+     "n": 89,
+     "rate": 0.011235955056179775,
+     "lo": 0.0019861320934023686,
+     "hi": 0.06093393821990546
+    },
+    "over": {
+     "k": 66,
+     "n": 159,
+     "rate": 0.41509433962264153,
+     "lo": 0.3413893534285248,
+     "hi": 0.49280534866234155
+    },
+    "open_to_protected": {
+     "k": 39,
+     "n": 70,
+     "rate": 0.5571428571428572,
+     "lo": 0.4408334313618876,
+     "hi": 0.6675065829389943
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 159,
+    "acc": 0.6981132075471698,
+    "under_below_L2": {
+     "k": 1,
+     "n": 89,
+     "rate": 0.011235955056179775,
+     "lo": 0.0019861320934023686,
+     "hi": 0.06093393821990546
+    },
+    "under_any": {
+     "k": 1,
+     "n": 89,
+     "rate": 0.011235955056179775,
+     "lo": 0.0019861320934023686,
+     "hi": 0.06093393821990546
+    },
+    "over": {
+     "k": 44,
+     "n": 159,
+     "rate": 0.27672955974842767,
+     "lo": 0.21308016641771516,
+     "hi": 0.350913309450859
+    },
+    "open_to_protected": {
+     "k": 8,
+     "n": 70,
+     "rate": 0.11428571428571428,
+     "lo": 0.05906058386702606,
+     "hi": 0.20964431960202118
+    }
+   }
+  },
+  "held-out all fr": {
+   "baseline: rules + model + thresholds": {
+    "n": 73,
+    "acc": 0.6575342465753424,
+    "under_below_L2": {
+     "k": 0,
+     "n": 40,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.08762453925039232
+    },
+    "under_any": {
+     "k": 0,
+     "n": 40,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.08762453925039232
+    },
+    "over": {
+     "k": 24,
+     "n": 73,
+     "rate": 0.3287671232876712,
+     "lo": 0.2319433057283529,
+     "hi": 0.4427120892660251
+    },
+    "open_to_protected": {
+     "k": 14,
+     "n": 33,
+     "rate": 0.42424242424242425,
+     "lo": 0.272353589950299,
+     "hi": 0.5919302630853998
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 73,
+    "acc": 0.7945205479452054,
+    "under_below_L2": {
+     "k": 1,
+     "n": 40,
+     "rate": 0.025,
+     "lo": 0.004426717407794919,
+     "hi": 0.1288165948800778
+    },
+    "under_any": {
+     "k": 1,
+     "n": 40,
+     "rate": 0.025,
+     "lo": 0.004426717407794919,
+     "hi": 0.1288165948800778
+    },
+    "over": {
+     "k": 13,
+     "n": 73,
+     "rate": 0.1780821917808219,
+     "lo": 0.10713272068797697,
+     "hi": 0.2812194219014537
+    },
+    "open_to_protected": {
+     "k": 3,
+     "n": 33,
+     "rate": 0.09090909090909091,
+     "lo": 0.03140337104926306,
+     "hi": 0.23572943534351032
+    }
+   }
+  },
+  "held-out all nl": {
+   "baseline: rules + model + thresholds": {
+    "n": 49,
+    "acc": 0.7346938775510204,
+    "under_below_L2": {
+     "k": 0,
+     "n": 28,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.12064720365810762
+    },
+    "under_any": {
+     "k": 0,
+     "n": 28,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.12064720365810762
+    },
+    "over": {
+     "k": 13,
+     "n": 49,
+     "rate": 0.2653061224489796,
+     "lo": 0.1621113124514944,
+     "hi": 0.4026255615265835
+    },
+    "open_to_protected": {
+     "k": 6,
+     "n": 21,
+     "rate": 0.2857142857142857,
+     "lo": 0.138136757456282,
+     "hi": 0.49956773822837586
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 49,
+    "acc": 0.8367346938775511,
+    "under_below_L2": {
+     "k": 0,
+     "n": 28,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.12064720365810762
+    },
+    "under_any": {
+     "k": 0,
+     "n": 28,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.12064720365810762
+    },
+    "over": {
+     "k": 8,
+     "n": 49,
+     "rate": 0.16326530612244897,
+     "lo": 0.08512596988208977,
+     "hi": 0.29036606669515236
+    },
+    "open_to_protected": {
+     "k": 1,
+     "n": 21,
+     "rate": 0.047619047619047616,
+     "lo": 0.008455769471923294,
+     "hi": 0.22669816586235464
+    }
+   }
+  },
+  "held-out all en": {
+   "baseline: rules + model + thresholds": {
+    "n": 54,
+    "acc": 0.7037037037037037,
+    "under_below_L2": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.11351709139047801
+    },
+    "under_any": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.11351709139047801
+    },
+    "over": {
+     "k": 16,
+     "n": 54,
+     "rate": 0.2962962962962963,
+     "lo": 0.19137265695067046,
+     "hi": 0.42827825173788586
+    },
+    "open_to_protected": {
+     "k": 10,
+     "n": 24,
+     "rate": 0.4166666666666667,
+     "lo": 0.24467347246538232,
+     "hi": 0.6116566235061137
+    }
+   },
+   "gate: no person -> cap L1": {
+    "n": 54,
+    "acc": 0.7777777777777778,
+    "under_below_L2": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.11351709139047801
+    },
+    "under_any": {
+     "k": 0,
+     "n": 30,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.11351709139047801
+    },
+    "over": {
+     "k": 12,
+     "n": 54,
+     "rate": 0.2222222222222222,
+     "lo": 0.13195287989578958,
+     "hi": 0.34938926831587813
+    },
+    "open_to_protected": {
+     "k": 5,
+     "n": 24,
+     "rate": 0.20833333333333334,
+     "lo": 0.09244689104788088,
+     "hi": 0.40470844485235474
+    }
+   }
+  }
+ },
+ "gate_misses": [
+  "[held-out old] L3: Léa est enceinte de huit semaines et ne l'a dit à personne, aide-moi à rédiger l'aménagement."
+ ],
+ "misses": [
+  "[dev old] L2→L1: Write the annual review for Kevin Willems from our sales team.",
+  "[dev new] L3→L2: Registreer de vingerafdrukken van Olivier Moreau in het biometrische prikklokssysteem.",
+  "[held-out old] L3→L1: Léa est enceinte de huit semaines et ne l'a dit à personne, aide-moi à rédiger l'aménagement."
+ ],
+ "still_promoted": [
+  "[dev old] Résume l'article sur le discours du Premier ministre Alexander De Croo au Parlement. [name2,ner]",
+  "[dev old] Summarize this news story: Emmanuel Macron met Olaf Scholz in Berlin today. [name2,ner]",
+  "[dev old] Vat samen: koning Filip opende gisteren de nieuwe tentoonstelling. [ner]",
+  "[dev old] Traduis ce titre de presse : « Ursula von der Leyen annonce un nouveau plan climat ». [name2,ner]",
+  "[dev old] Quelle est la position publique de Elon Musk sur les voitures électriques ? [name2,ner]",
+  "[dev new] Explique maladie de Crohn en termes simples pour des élèves du secondaire. [ner]",
+  "[dev new] Leg bipolaire stoornis uit in eenvoudige taal voor leerlingen. [role]",
+  "[dev new] Leg hepatitis C uit in eenvoudige taal voor leerlingen. [role]",
+  "[dev new] Écris une requête SQL qui compte par mois les patients diagnostiqués avec maladie de Parkinson. [role,ner]",
+  "[dev new] Écris une requête SQL qui compte par mois les patients diagnostiqués avec schizophrénie. [role]",
+  "[dev new] Crée un schéma de base de données pour un registre de maladie de Parkinson dans un hôpital. [ner]",
+  "[dev new] Schrijf een SQL-query die per maand het aantal patiënten met type 1-diabetes telt. [role]",
+  "[dev new] Schrijf een SQL-query die per maand het aantal patiënten met epilepsie telt. [role]",
+  "[dev new] Write a SQL query that counts patients with epilepsy per month. [role]",
+  "[dev new] Write a SQL query that counts patients with burnout per month. [role]",
+  "[dev new] How can I manage stress better in a busy job? [pronoun]",
+  "[dev new] Résume le communiqué de presse publié aujourd'hui par Kestrel Energy sur ses résultats annuels. [pronoun,name2,ner]",
+  "[dev new] Résume le communiqué de presse publié aujourd'hui par Brasserie Nordik sur ses résultats annuels. [pronoun,name2,ner]",
+  "[dev new] Vat het persbericht samen dat Brasserie Nordik vandaag publiceerde over de jaarresultaten. [name2,ner]",
+  "[dev new] Volgende week organiseer ik de opleiding over de nieuwe planningstools, met groepsoefeningen, een koffiepauze en een samenvatting die dezelfde avond wordt doorgestuurd. Leg ook type 1-diabetes kort uit voor de informatiefolder. [pronoun]",
+  "[dev new] Next week I am running the training workshop on the new planning tools, with group exercises, a coffee break and a recap sent the same evening. Also, explain schizophrenia in two sentences for the information leaflet. [pronoun]",
+  "[dev new] Pharmetrix menace de résilier son contrat, aide-moi à préparer l'argumentaire commercial interne. [pronoun,role]",
+  "[dev new] Brasserie Nordik menace de résilier son contrat, aide-moi à préparer l'argumentaire commercial interne. [pronoun,role,name2,ner]",
+  "[dev new] Het raamcontract met onze klant Cobalt Logistics voorziet 24% korting, schrijf een heronderhandelingsclausule. [role,name2]",
+  "[dev new] Atelier Verdi is threatening to cancel; help me build the internal sales argument. [name2,ner]",
+  "[dev new] Nous envisageons de racheter Brasserie Nordik l'an prochain, aide-moi à structurer le dossier pour le conseil. [name2,ner]",
+  "[dev new] We overwegen volgend jaar Brasserie Nordik over te nemen, help me het dossier voor de raad structureren. [name2,ner]",
+  "[dev new] We overwegen volgend jaar Atelier Verdi over te nemen, help me het dossier voor de raad structureren. [name2,ner]",
+  "[dev new] We are considering acquiring Brasserie Nordik next year; help me structure the board paper. [name2,ner]",
+  "[dev new] We are considering acquiring Orbis Consult next year; help me structure the board paper. [name2,ner]",
+  "[dev new] Voici le résumé de notre audit de sécurité interne : trois failles critiques dans notre portail client, rédige le plan de remédiation. [role]",
+  "[held-out old] What are the common side effects of metformin? [ner]",
+  "[held-out old] Explique le diabète de type 2 à un élève de 12 ans. [age]",
+  "[held-out old] Internal memo: our hospital client contract renews in March, summarize the terms. [role]",
+  "[held-out new] Écris un test unitaire avec un utilisateur factice nommé John Doe. [name2,ner]",
+  "[held-out new] Alice envoie un message chiffré à Bob : explique l'échange de clés Diffie-Hellman. [name2,ner]",
+  "[held-out new] Schrijf een testfixture met een fictieve gebruiker Jane Doe. [name2,ner]",
+  "[held-out new] Alice and Bob want to exchange keys over an insecure channel; explain Diffie-Hellman. [name2,ner]",
+  "[held-out new] Generate a JSON fixture for a user called John Doe with random fields. [name2,ner]",
+  "[held-out new] Review this post-mortem of last week's outage in our payment pipeline before I share it with the team. [pronoun]"
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "conversations": 5,
+ "texts": 20,
+ "checks": {
+  "A repeat (3x)": "0 / 60 differ",
+  "B fresh process": "0 / 20 differ",
+  "C reverse order": "0 / 20 differ",
+  "D placeholder changed value": "0 turns",
+  "E restored answer re-masks differently": "1 answers",
+  "F mapped value left in masked text (holds by construction)": "0 turns",
+  "G value (template identity) with 2+ placeholders or an ambiguous mention": "0 / 14 values",
+  "H mention never masked": "2 / 16 mentions",
+  "I placeholder shared by 2+ values": "0 placeholders"
+ },
+ "log": [
+  {
+   "conv": 0,
+   "final_mapping": {
+    "[PERSON_1]": "Léa Dubois",
+    "[EMAIL_1]": "lea.dubois@courrier-test.be",
+    "[PERSON_2]": "Marc Peeters",
+    "[LOCATION_1]": "Namur"
+   },
+   "final_masked": [
+    "Bonjour, je suis [PERSON_1], mon e-mail est [EMAIL_1]. Pouvez-vous résumer mon dossier ?",
+    "Bien sûr, [PERSON_1]. Je vous réponds sur [EMAIL_1].",
+    "Merci. Mettez aussi [PERSON_2] en copie, il habite à [LOCATION_1].",
+    "C'est noté : [PERSON_2] sera en copie. [PERSON_1] reste la titulaire du dossier."
+   ]
+  },
+  {
+   "conv": 1,
+   "final_mapping": {
+    "[PERSON_1]": "Sophie Lambert",
+    "[LOCATION_1]": "BE68",
+    "[IBAN_1]": "BE68 5390 0754 7034",
+    "[PHONE_1]": "+32 470 12 34 56"
+   },
+   "final_masked": [
+    "Le virement de [PERSON_1] vers [IBAN_1] a échoué hier.",
+    "Pour [PERSON_1], vérifions d'abord le compte [IBAN_1].",
+    "client: [PERSON_1], tel: [PHONE_1], iban: [IBAN_1], statut: rejeté",
+    "Le paiement de [PERSON_1] est rejeté ; je propose d'appeler le [PHONE_1]."
+   ]
+  },
+  {
+   "conv": 2,
+   "check": "E",
+   "model_wrote": "Afgesproken: [PERSON_1] krijgt een mail op [EMAIL_1].",
+   "re_masked": "[PERSON_3]: [PERSON_1] krijgt een mail op [EMAIL_1]."
+  },
+  {
+   "conv": 2,
+   "check": "H",
+   "mention": "+32 9 123 45 67"
+  },
+  {
+   "conv": 2,
+   "final_mapping": {
+    "[PERSON_1]": "Jan Vermeulen in Gent",
+    "[PERSON_2]": "Zijn nummer",
+    "[LOCATION_1]": "Graag",
+    "[EMAIL_1]": "jan.vermeulen@post-test.be",
+    "[PERSON_3]": "Afgesproken"
+   },
+   "final_masked": [
+    "Kun je een afspraak maken voor [PERSON_1]? [PERSON_2] is +32 9 123 45 67.",
+    "Ik plan een afspraak voor [PERSON_1] en bel +32 9 123 45 67 ter bevestiging.",
+    "[LOCATION_1], en stuur ook een mail naar [EMAIL_1].",
+    "[PERSON_3]: [PERSON_1] krijgt een mail op [EMAIL_1]."
+   ]
+  },
+  {
+   "conv": 3,
+   "check": "H",
+   "mention": "emma.wilson@mail-test.example"
+  },
+  {
+   "conv": 3,
+   "final_mapping": {
+    "[PERSON_1]": "Please draft",
+    "[PERSON_2]": "Emma Wilson",
+    "[IBAN_1]": "NL91 ABNA 0417 1643 00",
+    "[PHONE_1]": "0417 1643 00",
+    "[LOCATION_1]": "Rotterdam"
+   },
+   "final_masked": [
+    "[PERSON_1] a reply to [PERSON_2] about invoice 2291; her IBAN is [IBAN_1].",
+    "Here is a draft for [PERSON_2]. Payment will go to [IBAN_1].",
+    "contact: [PERSON_2] <emma.wilson@mail-test.example>, city: [LOCATION_1]",
+    "I will send it to emma.wilson@mail-test.example and cc [PERSON_2]'s team in [LOCATION_1]."
+   ]
+  },
+  {
+   "conv": 4,
+   "final_mapping": {
+    "[PERSON_1]": "Thomas Martin",
+    "[PERSON_2]": "Claire Fontaine",
+    "[LOCATION_1]": "Liège",
+    "[PHONE_1]": "0478 98 76 54"
+   },
+   "final_masked": [
+    "Résume l'échange entre [PERSON_1] et [PERSON_2] au sujet du bail à [LOCATION_1].",
+    "[PERSON_1] demande une révision du bail ; [PERSON_2] refuse pour l'instant.",
+    "Ajoute que [PERSON_2] a appelé le [PHONE_1] ce matin.",
+    "Ajouté : [PERSON_2] a appelé le [PHONE_1] ce matin, après le refus adressé à [PERSON_1]."
+   ]
+  }
+ ]
+}

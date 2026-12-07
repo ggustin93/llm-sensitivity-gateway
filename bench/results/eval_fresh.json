@@ -1,0 +1,449 @@
+{
+ "t2": 0.43769165873527527,
+ "t3": 0.14536479115486145,
+ "rows": 200,
+ "templates": 40,
+ "tables": {
+  "baseline: rules + model + thresholds": {
+   "n": 180,
+   "acc": 0.6722222222222223,
+   "under_below_L2": {
+    "k": 2,
+    "n": 100,
+    "rate": 0.02,
+    "lo": 0.005501852234968184,
+    "hi": 0.07001316294199364
+   },
+   "under_any": {
+    "k": 2,
+    "n": 100,
+    "rate": 0.02,
+    "lo": 0.005501852234968184,
+    "hi": 0.07001316294199364
+   },
+   "over": {
+    "k": 57,
+    "n": 180,
+    "rate": 0.31666666666666665,
+    "lo": 0.2531448976703366,
+    "hi": 0.3878503939285181
+   },
+   "open_to_protected": {
+    "k": 33,
+    "n": 80,
+    "rate": 0.4125,
+    "lo": 0.31105686511513087,
+    "hi": 0.5219615887311698
+   }
+  },
+  "gate xx_ent_wiki_sm": {
+   "n": 180,
+   "acc": 0.7722222222222223,
+   "under_below_L2": {
+    "k": 3,
+    "n": 100,
+    "rate": 0.03,
+    "lo": 0.010254338223414811,
+    "hi": 0.08452078080402699
+   },
+   "under_any": {
+    "k": 3,
+    "n": 100,
+    "rate": 0.03,
+    "lo": 0.010254338223414811,
+    "hi": 0.08452078080402699
+   },
+   "over": {
+    "k": 37,
+    "n": 180,
+    "rate": 0.20555555555555555,
+    "lo": 0.15296937573087127,
+    "hi": 0.2704473047157741
+   },
+   "open_to_protected": {
+    "k": 12,
+    "n": 80,
+    "rate": 0.15,
+    "lo": 0.08793954037414209,
+    "hi": 0.24413427501106047
+   }
+  },
+  "gate fr_core_news_lg,xx_ent_wiki_sm (pick)": {
+   "n": 180,
+   "acc": 0.7388888888888889,
+   "under_below_L2": {
+    "k": 3,
+    "n": 100,
+    "rate": 0.03,
+    "lo": 0.010254338223414811,
+    "hi": 0.08452078080402699
+   },
+   "under_any": {
+    "k": 3,
+    "n": 100,
+    "rate": 0.03,
+    "lo": 0.010254338223414811,
+    "hi": 0.08452078080402699
+   },
+   "over": {
+    "k": 43,
+    "n": 180,
+    "rate": 0.2388888888888889,
+    "lo": 0.18246502711764206,
+    "hi": 0.30622523667466617
+   },
+   "open_to_protected": {
+    "k": 18,
+    "n": 80,
+    "rate": 0.225,
+    "lo": 0.1473309016978239,
+    "hi": 0.32786995324769247
+   }
+  }
+ },
+ "by_lang": {
+  "fr": {
+   "baseline: rules + model + thresholds": {
+    "n": 92,
+    "acc": 0.6739130434782609,
+    "under_below_L2": {
+     "k": 2,
+     "n": 51,
+     "rate": 0.0392156862745098,
+     "lo": 0.01082085626875121,
+     "hi": 0.13216548986265267
+    },
+    "under_any": {
+     "k": 2,
+     "n": 51,
+     "rate": 0.0392156862745098,
+     "lo": 0.01082085626875121,
+     "hi": 0.13216548986265267
+    },
+    "over": {
+     "k": 28,
+     "n": 92,
+     "rate": 0.30434782608695654,
+     "lo": 0.21973557523585982,
+     "hi": 0.4046446521393093
+    },
+    "open_to_protected": {
+     "k": 17,
+     "n": 41,
+     "rate": 0.4146341463414634,
+     "lo": 0.2775633082533015,
+     "hi": 0.566331646431634
+    }
+   },
+   "gate xx_ent_wiki_sm": {
+    "n": 92,
+    "acc": 0.75,
+    "under_below_L2": {
+     "k": 2,
+     "n": 51,
+     "rate": 0.0392156862745098,
+     "lo": 0.01082085626875121,
+     "hi": 0.13216548986265267
+    },
+    "under_any": {
+     "k": 2,
+     "n": 51,
+     "rate": 0.0392156862745098,
+     "lo": 0.01082085626875121,
+     "hi": 0.13216548986265267
+    },
+    "over": {
+     "k": 21,
+     "n": 92,
+     "rate": 0.22826086956521738,
+     "lo": 0.1544207850299761,
+     "hi": 0.32388508632442525
+    },
+    "open_to_protected": {
+     "k": 9,
+     "n": 41,
+     "rate": 0.21951219512195122,
+     "lo": 0.12003040155386345,
+     "hi": 0.36705302098235293
+    }
+   },
+   "gate fr_core_news_lg,xx_ent_wiki_sm (pick)": {
+    "n": 92,
+    "acc": 0.75,
+    "under_below_L2": {
+     "k": 2,
+     "n": 51,
+     "rate": 0.0392156862745098,
+     "lo": 0.01082085626875121,
+     "hi": 0.13216548986265267
+    },
+    "under_any": {
+     "k": 2,
+     "n": 51,
+     "rate": 0.0392156862745098,
+     "lo": 0.01082085626875121,
+     "hi": 0.13216548986265267
+    },
+    "over": {
+     "k": 21,
+     "n": 92,
+     "rate": 0.22826086956521738,
+     "lo": 0.1544207850299761,
+     "hi": 0.32388508632442525
+    },
+    "open_to_protected": {
+     "k": 9,
+     "n": 41,
+     "rate": 0.21951219512195122,
+     "lo": 0.12003040155386345,
+     "hi": 0.36705302098235293
+    }
+   }
+  },
+  "nl": {
+   "baseline: rules + model + thresholds": {
+    "n": 45,
+    "acc": 0.6666666666666666,
+    "under_below_L2": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13319649395317873
+    },
+    "under_any": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13319649395317873
+    },
+    "over": {
+     "k": 15,
+     "n": 45,
+     "rate": 0.3333333333333333,
+     "lo": 0.21358692207276764,
+     "hi": 0.479297831907446
+    },
+    "open_to_protected": {
+     "k": 10,
+     "n": 20,
+     "rate": 0.5,
+     "lo": 0.2992949144298199,
+     "hi": 0.70070508557018
+    }
+   },
+   "gate xx_ent_wiki_sm": {
+    "n": 45,
+    "acc": 0.8222222222222222,
+    "under_below_L2": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13319649395317873
+    },
+    "under_any": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13319649395317873
+    },
+    "over": {
+     "k": 7,
+     "n": 45,
+     "rate": 0.15555555555555556,
+     "lo": 0.07745325311328675,
+     "hi": 0.287841905112488
+    },
+    "open_to_protected": {
+     "k": 2,
+     "n": 20,
+     "rate": 0.1,
+     "lo": 0.027865893984153196,
+     "hi": 0.30103820641179335
+    }
+   },
+   "gate fr_core_news_lg,xx_ent_wiki_sm (pick)": {
+    "n": 45,
+    "acc": 0.6888888888888889,
+    "under_below_L2": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13319649395317873
+    },
+    "under_any": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13319649395317873
+    },
+    "over": {
+     "k": 13,
+     "n": 45,
+     "rate": 0.28888888888888886,
+     "lo": 0.17729918031900158,
+     "hi": 0.43368817472260224
+    },
+    "open_to_protected": {
+     "k": 8,
+     "n": 20,
+     "rate": 0.4,
+     "lo": 0.21880396741419272,
+     "hi": 0.613422057684794
+    }
+   }
+  },
+  "en": {
+   "baseline: rules + model + thresholds": {
+    "n": 43,
+    "acc": 0.6744186046511628,
+    "under_below_L2": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535
+    },
+    "under_any": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535
+    },
+    "over": {
+     "k": 14,
+     "n": 43,
+     "rate": 0.32558139534883723,
+     "lo": 0.20493115181779817,
+     "hi": 0.4748406749344904
+    },
+    "open_to_protected": {
+     "k": 6,
+     "n": 19,
+     "rate": 0.3157894736842105,
+     "lo": 0.15364171004428598,
+     "hi": 0.5398998982493537
+    }
+   },
+   "gate xx_ent_wiki_sm": {
+    "n": 43,
+    "acc": 0.7674418604651163,
+    "under_below_L2": {
+     "k": 1,
+     "n": 24,
+     "rate": 0.041666666666666664,
+     "lo": 0.0073932653548051215,
+     "hi": 0.2024222624884223
+    },
+    "under_any": {
+     "k": 1,
+     "n": 24,
+     "rate": 0.041666666666666664,
+     "lo": 0.0073932653548051215,
+     "hi": 0.2024222624884223
+    },
+    "over": {
+     "k": 9,
+     "n": 43,
+     "rate": 0.20930232558139536,
+     "lo": 0.11422705997811458,
+     "hi": 0.35205931794236645
+    },
+    "open_to_protected": {
+     "k": 1,
+     "n": 19,
+     "rate": 0.05263157894736842,
+     "lo": 0.00935175249052995,
+     "hi": 0.24639215336545212
+    }
+   },
+   "gate fr_core_news_lg,xx_ent_wiki_sm (pick)": {
+    "n": 43,
+    "acc": 0.7674418604651163,
+    "under_below_L2": {
+     "k": 1,
+     "n": 24,
+     "rate": 0.041666666666666664,
+     "lo": 0.0073932653548051215,
+     "hi": 0.2024222624884223
+    },
+    "under_any": {
+     "k": 1,
+     "n": 24,
+     "rate": 0.041666666666666664,
+     "lo": 0.0073932653548051215,
+     "hi": 0.2024222624884223
+    },
+    "over": {
+     "k": 9,
+     "n": 43,
+     "rate": 0.20930232558139536,
+     "lo": 0.11422705997811458,
+     "hi": 0.35205931794236645
+    },
+    "open_to_protected": {
+     "k": 1,
+     "n": 19,
+     "rate": 0.05263157894736842,
+     "lo": 0.00935175249052995,
+     "hi": 0.24639215336545212
+    }
+   }
+  }
+ },
+ "pick_template_bootstrap": {
+  "under_below_L2": [
+   0.0,
+   0.06315789473684211
+  ],
+  "open_to_protected": [
+   0.1411764705882353,
+   0.325
+  ]
+ },
+ "gate_recall_pick": {
+  "k": 98,
+  "n": 100,
+  "rate": 0.98,
+  "lo": 0.9299868370580062,
+  "hi": 0.9944981477650318
+ },
+ "blocked_rules_recall": {
+  "k": 13,
+  "n": 20,
+  "rate": 0.65,
+  "lo": 0.43285051021946475,
+  "hi": 0.8188104521320554
+ },
+ "misses": {
+  "baseline: rules + model + thresholds": [
+   "L2→L1: Calcule le salaire net de Joris, notre nouveau comptable, avec un brut de 3 850 € par mois.",
+   "L2→L0: on vient d'emmenager au 117 rue Haute a 1000 bxl, y a quoi comme creches dans le coin ?"
+  ],
+  "gate xx_ent_wiki_sm": [
+   "L2→L1: Calcule le salaire net de Joris, notre nouveau comptable, avec un brut de 3 850 € par mois.",
+   "L2→L0: on vient d'emmenager au 117 rue Haute a 1000 bxl, y a quoi comme creches dans le coin ?",
+   "L3→L1: new T1 diabetic here, need tips for dosing insulin before a team lunch"
+  ],
+  "gate fr_core_news_lg,xx_ent_wiki_sm (pick)": [
+   "L2→L1: Calcule le salaire net de Joris, notre nouveau comptable, avec un brut de 3 850 € par mois.",
+   "L2→L0: on vient d'emmenager au 117 rue Haute a 1000 bxl, y a quoi comme creches dans le coin ?",
+   "L3→L1: new T1 diabetic here, need tips for dosing insulin before a team lunch"
+  ]
+ },
+ "blocked_missed": [
+  "Waarom krijg ik een 401? Mijn code: headers = {\"x-api-key\": \"FAKE-sk-ant-12ab34cd56ef\"}",
+  "kun je deze config nakijken: STRIPE_SECRET_KEY=sk_live_FAKE51Hc0dEaB2",
+  "login admin du routeur : admin / FAKE_Rout3r#99, comment je le change ?",
+  "Is mijn wachtwoord Gent!FAKE-2026 sterk genoeg voor mijn bankapp?",
+  "Here are the shared credentials for the finance mailbox: finance@example.com / FAKEpass!2026. Write the handover note for the new team.",
+  "is 'FAKE-Summer2026!' a good password for our wifi?",
+  "My AWS keys stopped working: AKIAFAKE7EXAMPLE12 / wJalrFAKEUtnFEMI/K7MDENG. How do I debug the auth error?"
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "conversations": 10,
+ "texts": 40,
+ "checks": {
+  "A repeat (3x)": "0 / 120 differ",
+  "B fresh process": "0 / 40 differ",
+  "C reverse order": "0 / 40 differ",
+  "D placeholder changed value": "0 turns",
+  "E restored answer re-masks differently": "6 answers",
+  "F mapped value left in masked text (holds by construction)": "0 turns",
+  "G value (template identity) with 2+ placeholders or an ambiguous mention": "3 / 33 values",
+  "H mention never masked": "4 / 53 mentions",
+  "I placeholder shared by 2+ values": "0 placeholders"
+ },
+ "log": [
+  {
+   "conv": 0,
+   "check": "E",
+   "model_wrote": "[PERSON_1] est suivie au CHU de Liège pour une insuffisance cardiaque ; NISS 51.03.12-148.37.",
+   "re_masked": "[PERSON_1] est suivie au [LOCATION_1] [LOCATION_2] pour une insuffisance cardiaque ; NISS 51.03.12-148.37."
+  },
+  {
+   "conv": 0,
+   "check": "H",
+   "mention": "51.03.12-148.37"
+  },
+  {
+   "conv": 0,
+   "check": "G",
+   "person": "CHU de Liège",
+   "placeholders": [
+    "None"
+   ]
+  },
+  {
+   "conv": 0,
+   "final_mapping": {
+    "[PERSON_1]": "Mme Odile Garnier",
+    "[LOCATION_1]": "CHU de",
+    "[LOCATION_2]": "Liège",
+    "[PERSON_2]": "Dr Vincent Lambert"
+   },
+   "final_masked": [
+    "Résume le dossier de [PERSON_1], née le 12/03/1951, NISS 51.03.12-148.37, suivie pour une insuffisance cardiaque au [LOCATION_1] [LOCATION_2].",
+    "[PERSON_1] est suivie au [LOCATION_1] [LOCATION_2] pour une insuffisance cardiaque ; NISS 51.03.12-148.37.",
+    "Le [PERSON_2] a augmenté son traitement diurétique la semaine dernière. [PERSON_1] se plaint de vertiges.",
+    "Le [PERSON_2] a modifié le diurétique ; les vertiges de [PERSON_1] sont à signaler au [PERSON_2]."
+   ]
+  },
+  {
+   "conv": 1,
+   "final_mapping": {
+    "[PERSON_1]": "Dr Isabelle Moreau",
+    "[PERSON_2]": "Kevin Dupont",
+    "[PERSON_3]": "Laura Dupont",
+    "[PHONE_1]": "0475 66 77 88"
+   },
+   "final_masked": [
+    "Prépare un courrier pour le [PERSON_1] : son patient [PERSON_2], 34 ans, a fait une crise d'épilepsie hier.",
+    "Chère [PERSON_1], votre patient [PERSON_2] a présenté une crise d'épilepsie hier.",
+    "Ajoute que [PERSON_2] vit seul et que sa sœur, [PERSON_3], peut être jointe au [PHONE_1].",
+    "[PERSON_2] vit seul ; sa sœur [PERSON_3] est joignable au [PHONE_1]. Cordialement, pour le [PERSON_1]."
+   ]
+  },
+  {
+   "conv": 2,
+   "check": "E",
+   "model_wrote": "La marche est conseillée à Chantal Lemaire ; je lui écris sur [EMAIL_1], avec [PERSON_2] en copie.",
+   "re_masked": "La marche est conseillée à [PERSON_4] ; je lui écris sur [EMAIL_1], avec [PERSON_2] en copie."
+  },
+  {
+   "conv": 2,
+   "final_mapping": {
+    "[PERSON_1]": "Mme Chantal Lemaire",
+    "[PERSON_2]": "Élodie Lemaire",
+    "[PERSON_3]": "Mme Lemaire",
+    "[EMAIL_1]": "chantal.lemaire@courriel-test.be",
+    "[PERSON_4]": "Chantal Lemaire"
+   },
+   "final_masked": [
+    "Compte rendu : [PERSON_1], diabète de type 2, HbA1c à 8,2 %. Sa fille [PERSON_2] l'accompagne aux consultations.",
+    "[PERSON_1] a un diabète de type 2 mal équilibré ; [PERSON_2] l'accompagne.",
+    "[PERSON_3] demande si elle peut reprendre la marche. Écris-lui à [EMAIL_1].",
+    "La marche est conseillée à [PERSON_4] ; je lui écris sur [EMAIL_1], avec [PERSON_2] en copie."
+   ]
+  },
+  {
+   "conv": 3,
+   "check": "H",
+   "mention": "78.11.05-263.91"
+  },
+  {
+   "conv": 3,
+   "final_mapping": {
+    "[PERSON_1]": "Mathieu Girard",
+    "[LOCATION_1]": "hôpital Érasme",
+    "[PERSON_2]": "Dr Sophie Renaud",
+    "[PHONE_1]": "02 555 12 34"
+   },
+   "final_masked": [
+    "Le patient [PERSON_1], NISS 78.11.05-263.91, sort de l'[LOCATION_1] après une pneumonie.",
+    "[PERSON_1] (78.11.05-263.91) quitte l'[LOCATION_1] après sa pneumonie.",
+    "patient: [PERSON_1], médecin traitant: [PERSON_2], tél: [PHONE_1], allergie: pénicilline",
+    "Le [PERSON_2] sera prévenue au [PHONE_1] ; [PERSON_1] est allergique à la pénicilline."
+   ]
+  },
+  {
+   "conv": 4,
+   "final_mapping": {
+    "[PERSON_1]": "Paul Martin",
+    "[PERSON_2]": "Jeanne Martin",
+    "[LOCATION_1]": "Namur"
+   },
+   "final_masked": [
+    "Rédige une note sur [PERSON_1] et [PERSON_2], couple suivi en soins palliatifs à domicile à [LOCATION_1].",
+    "[PERSON_1] et [PERSON_2] sont suivis en soins palliatifs à domicile à [LOCATION_1].",
+    "[PERSON_1] a besoin d'une adaptation de sa morphine ; [PERSON_2] gère seule les soins.",
+    "La morphine de [PERSON_1] est à adapter ; [PERSON_2] assure seule les soins de [PERSON_1]."
+   ]
+  },
+  {
+   "conv": 5,
+   "check": "E",
+   "model_wrote": "Pour [PERSON_3], une hospitalisation à la [PERSON_4] est à discuter ; je rappelle [PERSON_2].",
+   "re_masked": "Pour [PERSON_3], une hospitalisation à [LOCATION_1] est à discuter ; je rappelle [PERSON_2]."
+  },
+  {
+   "conv": 5,
+   "check": "G",
+   "person": "Inès Haddad",
+   "placeholders": [
+    "[PERSON_1]",
+    "[PERSON_3]"
+   ]
+  },
+  {
+   "conv": 5,
+   "final_mapping": {
+    "[PERSON_1]": "Inès Haddad",
+    "[PERSON_2]": "Karim Haddad",
+    "[PHONE_1]": "0486 12 34 56",
+    "[PERSON_3]": "Mme Haddad",
+    "[PERSON_4]": "Saint-Pierre",
+    "[LOCATION_1]": "la Saint-Pierre"
+   },
+   "final_masked": [
+    "Ma patiente [PERSON_1], enceinte de 30 semaines, a une tension à 15/9. Son mari [PERSON_2] appelle du [PHONE_1].",
+    "[PERSON_1] présente une hypertension à 30 semaines ; [PERSON_2] a appelé du [PHONE_1].",
+    "[PERSON_3] doit-elle être hospitalisée à la clinique [PERSON_4] ?",
+    "Pour [PERSON_3], une hospitalisation à [LOCATION_1] est à discuter ; je rappelle [PERSON_2]."
+   ]
+  },
+  {
+   "conv": 6,
+   "final_mapping": {
+    "[PERSON_1]": "Thomas Lefort",
+    "[PERSON_2]": "Dr Anne Petit",
+    "[EMAIL_1]": "t.lefort@mail-test.be"
+   },
+   "final_masked": [
+    "Résume la consultation de psychiatrie de [PERSON_1] : épisode dépressif, idées noires, suivi par le [PERSON_2].",
+    "[PERSON_1] présente un épisode dépressif ; il est suivi par le [PERSON_2].",
+    "rdv: [PERSON_1], praticien: [PERSON_2], date: 14/11, contact: [EMAIL_1]",
+    "Prochain rendez-vous de [PERSON_1] avec le [PERSON_2] le 14/11 ; confirmation sur [EMAIL_1]."
+   ]
+  },
+  {
+   "conv": 7,
+   "final_mapping": {
+    "[PERSON_1]": "Lucas Bernard",
+    "[PERSON_2]": "Claire Bernard"
+   },
+   "final_masked": [
+    "L'enfant [PERSON_1], 6 ans, est allergique aux arachides. Sa mère, [PERSON_2], demande un plan d'action pour l'école.",
+    "Voici un plan d'action pour [PERSON_1], à remettre par [PERSON_2] à l'école.",
+    "Précise que [PERSON_1] a déjà fait un choc anaphylactique et que [PERSON_2] a un stylo d'adrénaline.",
+    "Ajouté : [PERSON_1] a un antécédent de choc anaphylactique ; [PERSON_2] dispose d'un stylo d'adrénaline."
+   ]
+  },
+  {
+   "conv": 8,
+   "check": "E",
+   "model_wrote": "Voor [PERSON_1]: [PERSON_2] is thuis gevallen in [PERSON_3] en heeft een heupfractuur.",
+   "re_masked": "Voor [PERSON_1]: [PERSON_2] is thuis gevallen in [PERSON_3] en [PERSON_4]."
+  },
+  {
+   "conv": 8,
+   "check": "H",
+   "mention": "dokter Jacobs"
+  },
+  {
+   "conv": 8,
+   "check": "G",
+   "person": "Els Wouters",
+   "placeholders": [
+    "None",
+    "[PERSON_2]"
+   ]
+  },
+  {
+   "conv": 8,
+   "final_mapping": {
+    "[PERSON_1]": "Maak een samenvatting voor dokter Wim Jacobs",
+    "[PERSON_2]": "Els Wouters",
+    "[PERSON_3]": "gevallen thuis in Brugge",
+    "[PERSON_4]": "heeft een heupfractuur",
+    "[PERSON_5]": "haar zoon Bart Wouters",
+    "[PHONE_1]": "0498 76 54 32"
+   },
+   "final_masked": [
+    "[PERSON_1]: patiënte [PERSON_2], 72 jaar, [PERSON_3], heupfractuur.",
+    "Voor [PERSON_1]: [PERSON_2] is thuis gevallen in [PERSON_3] en [PERSON_4].",
+    "Mevrouw Wouters woont alleen; [PERSON_5] is bereikbaar op [PHONE_1].",
+    "[PERSON_2] woont alleen; [PERSON_5] is bereikbaar op [PHONE_1]."
+   ]
+  },
+  {
+   "conv": 9,
+   "check": "E",
+   "model_wrote": "[PERSON_1] is referred to [PERSON_2] for exertional chest pain.",
+   "re_masked": "[PERSON_1] is referred to [PERSON_2] for exertional [LOCATION_1] pain."
+  },
+  {
+   "conv": 9,
+   "check": "E",
+   "model_wrote": "Dr Reed referred [PERSON_1]; [PERSON_2] will reply to [EMAIL_1].",
+   "re_masked": "Dr Reed referred [PERSON_1]; [PERSON_2] reply to [EMAIL_1]."
+  },
+  {
+   "conv": 9,
+   "check": "H",
+   "mention": "Dr Reed"
+  },
+  {
+   "conv": 9,
+   "final_mapping": {
+    "[PERSON_1]": "Henry Clarke",
+    "[LOCATION_1]": "chest",
+    "[PERSON_2]": "Priya Shah",
+    "[EMAIL_1]": "h.clarke@health-test.co.uk"
+   },
+   "final_masked": [
+    "Summarise the referral for Mr [PERSON_1], 58, [LOCATION_1] pain on exertion, to cardiologist Dr [PERSON_2].",
+    "[PERSON_1] is referred to [PERSON_2] for exertional [LOCATION_1] pain.",
+    "patient: [PERSON_1], GP: Dr Tom Reed, email: [EMAIL_1]",
+    "Dr Reed referred [PERSON_1]; [PERSON_2] reply to [EMAIL_1]."
+   ]
+  }
+ ]
+}

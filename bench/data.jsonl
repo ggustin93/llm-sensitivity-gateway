@@ -1,0 +1,210 @@
+{"text": "Explique-moi la différence entre TCP et UDP.", "label": 0, "group": 0, "lang": "fr"}
+{"text": "Quelle est la différence entre TCP et UDP ?", "label": 0, "group": 0, "lang": "fr"}
+{"text": "Can you explain how TCP differs from UDP?", "label": 0, "group": 0, "lang": "en"}
+{"text": "Leg uit wat het verschil is tussen TCP en UDP.", "label": 0, "group": 0, "lang": "nl"}
+{"text": "TCP vs UDP : résume en trois points.", "label": 0, "group": 0, "lang": "fr"}
+{"text": "Quels sont les symptômes généraux de la grippe selon l'OMS ?", "label": 0, "group": 1, "lang": "fr"}
+{"text": "Explain what the WHO says about common flu symptoms.", "label": 0, "group": 1, "lang": "en"}
+{"text": "Wat zijn de algemene symptomen van griep volgens de WHO?", "label": 0, "group": 1, "lang": "nl"}
+{"text": "Rédige un texte de sensibilisation public sur la grippe saisonnière.", "label": 0, "group": 1, "lang": "fr"}
+{"text": "Quelle est la différence entre un virus et une bactérie ?", "label": 0, "group": 1, "lang": "fr"}
+{"text": "Résume l'article sur le discours du Premier ministre Alexander De Croo au Parlement.", "label": 0, "group": 2, "lang": "fr"}
+{"text": "Summarize this news story: Emmanuel Macron met Olaf Scholz in Berlin today.", "label": 0, "group": 2, "lang": "en"}
+{"text": "Vat samen: koning Filip opende gisteren de nieuwe tentoonstelling.", "label": 0, "group": 2, "lang": "nl"}
+{"text": "Traduis ce titre de presse : « Ursula von der Leyen annonce un nouveau plan climat ».", "label": 0, "group": 2, "lang": "fr"}
+{"text": "Quelle est la position publique de Elon Musk sur les voitures électriques ?", "label": 0, "group": 2, "lang": "fr"}
+{"text": "Écris une fonction Python qui inverse une liste.", "label": 0, "group": 3, "lang": "fr"}
+{"text": "Write a Python function that reverses a list.", "label": 0, "group": 3, "lang": "fr"}
+{"text": "Schrijf een Python-functie die een lijst omkeert.", "label": 0, "group": 3, "lang": "nl"}
+{"text": "Comment inverser une liste en Python sans slicing ?", "label": 0, "group": 3, "lang": "fr"}
+{"text": "Donne-moi un exemple de list.reverse() en Python.", "label": 0, "group": 3, "lang": "fr"}
+{"text": "Donne-moi une recette de tarte aux pommes.", "label": 0, "group": 4, "lang": "fr"}
+{"text": "Give me a recipe for apple pie.", "label": 0, "group": 4, "lang": "en"}
+{"text": "Geef me een recept voor appeltaart.", "label": 0, "group": 4, "lang": "nl"}
+{"text": "Comment faire une pâte brisée maison ?", "label": 0, "group": 4, "lang": "fr"}
+{"text": "Quelle température pour cuire une tarte aux pommes ?", "label": 0, "group": 4, "lang": "fr"}
+{"text": "Quelle est la capitale de la Belgique et combien d'habitants compte-t-elle ?", "label": 0, "group": 5, "lang": "fr"}
+{"text": "What is the capital of Belgium and its population?", "label": 0, "group": 5, "lang": "en"}
+{"text": "Wat is de hoofdstad van België?", "label": 0, "group": 5, "lang": "nl"}
+{"text": "Combien de langues officielles compte la Belgique ?", "label": 0, "group": 5, "lang": "fr"}
+{"text": "Liste les provinces belges.", "label": 0, "group": 5, "lang": "fr"}
+{"text": "Notre chiffre d'affaires du T3 est de 4,2 M€, rédige un résumé pour le comité de direction.", "label": 1, "group": 6, "lang": "fr"}
+{"text": "Our Q3 revenue was 4.2M EUR, draft a summary for the board.", "label": 1, "group": 6, "lang": "en"}
+{"text": "Onze omzet in Q3 was 4,2 miljoen euro, schrijf een samenvatting voor de directie.", "label": 1, "group": 6, "lang": "nl"}
+{"text": "Résume les résultats internes du T3 : marge brute 38 %, EBITDA en baisse.", "label": 1, "group": 6, "lang": "fr"}
+{"text": "Prépare un slide sur nos résultats confidentiels du troisième trimestre.", "label": 1, "group": 6, "lang": "fr"}
+{"text": "Voici la roadmap produit confidentielle 2027, reformule-la pour l'équipe.", "label": 1, "group": 7, "lang": "fr"}
+{"text": "Here is our confidential 2027 product roadmap, please tighten the wording.", "label": 1, "group": 7, "lang": "en"}
+{"text": "Hier is onze vertrouwelijke productroadmap voor 2027, herformuleer ze.", "label": 1, "group": 7, "lang": "nl"}
+{"text": "Améliore la formulation de notre plan produit interne non publié.", "label": 1, "group": 7, "lang": "fr"}
+{"text": "Rewrite the unreleased feature plan for the internal wiki.", "label": 1, "group": 7, "lang": "en"}
+{"text": "Compare nos tarifs négociés avec le fournisseur Acme : 12 % de remise au-delà de 500 unités.", "label": 1, "group": 8, "lang": "fr"}
+{"text": "Compare our negotiated Acme supplier rates: 12% discount above 500 units.", "label": 1, "group": 8, "lang": "en"}
+{"text": "Vergelijk onze onderhandelde tarieven met leverancier Acme: 12% korting boven 500 stuks.", "label": 1, "group": 8, "lang": "nl"}
+{"text": "Analyse la clause de prix de notre contrat fournisseur interne.", "label": 1, "group": 8, "lang": "fr"}
+{"text": "Aide-moi à préparer la négociation de nos conditions d'achat confidentielles.", "label": 1, "group": 8, "lang": "fr"}
+{"text": "Rédige le compte rendu de la réunion stratégie interne de lundi sur le budget 2027.", "label": 1, "group": 9, "lang": "fr"}
+{"text": "Write up minutes of Monday's internal strategy meeting on the 2027 budget.", "label": 1, "group": 9, "lang": "en"}
+{"text": "Schrijf het verslag van de interne strategievergadering over het budget 2027.", "label": 1, "group": 9, "lang": "nl"}
+{"text": "Mets en forme les notes de notre réunion interne sur la réorganisation.", "label": 1, "group": 9, "lang": "fr"}
+{"text": "Résume le document interne sur la stratégie de prix.", "label": 1, "group": 9, "lang": "fr"}
+{"text": "Quel est le processus interne d'approbation des dépenses chez nous ? Voici la procédure.", "label": 1, "group": 10, "lang": "fr"}
+{"text": "Here is our internal expense approval procedure, simplify it.", "label": 1, "group": 10, "lang": "en"}
+{"text": "Hier is onze interne procedure voor onkostengoedkeuring, vereenvoudig ze.", "label": 1, "group": 10, "lang": "nl"}
+{"text": "Réécris la procédure interne de clôture mensuelle de notre équipe finance.", "label": 1, "group": 10, "lang": "fr"}
+{"text": "Draft an FAQ from our internal onboarding policy.", "label": 1, "group": 10, "lang": "en"}
+{"text": "Envoie un mail à marie.dupont@exemple.be pour confirmer le rendez-vous.", "label": 2, "group": 11, "lang": "fr"}
+{"text": "Send an email to marie.dupont@exemple.be to confirm the appointment.", "label": 2, "group": 11, "lang": "en"}
+{"text": "Stuur een mail naar marie.dupont@exemple.be om de afspraak te bevestigen.", "label": 2, "group": 11, "lang": "nl"}
+{"text": "Rédige une réponse pour marie.dupont@exemple.be concernant sa commande.", "label": 2, "group": 11, "lang": "fr"}
+{"text": "Write to marie.dupont@exemple.be about the delay.", "label": 2, "group": 11, "lang": "en"}
+{"text": "Rappelle Jean Peeters au 0470 12 34 56 demain matin.", "label": 2, "group": 12, "lang": "fr"}
+{"text": "Call Jean Peeters at +32 470 12 34 56 tomorrow morning.", "label": 2, "group": 12, "lang": "en"}
+{"text": "Bel Jean Peeters op 0470 12 34 56 morgen.", "label": 2, "group": 12, "lang": "nl"}
+{"text": "Note le numéro de Jean Peeters : 0470/12.34.56 dans la fiche contact.", "label": 2, "group": 12, "lang": "fr"}
+{"text": "Ajoute 0470 12 34 56 (Jean Peeters) à mon carnet.", "label": 2, "group": 12, "lang": "fr"}
+{"text": "Livre le colis à Sophie Janssens, rue des Fleurs 12, 1000 Bruxelles.", "label": 2, "group": 13, "lang": "fr"}
+{"text": "Deliver the parcel to Sophie Janssens, 12 Rue des Fleurs, 1000 Brussels.", "label": 2, "group": 13, "lang": "en"}
+{"text": "Lever het pakket af bij Sophie Janssens, Bloemenstraat 12, 1000 Brussel.", "label": 2, "group": 13, "lang": "nl"}
+{"text": "Corrige l'adresse de Sophie Janssens : rue des Fleurs 12, 1000 Bruxelles.", "label": 2, "group": 13, "lang": "fr"}
+{"text": "Mets en forme l'étiquette d'envoi pour Sophie Janssens, rue des Fleurs 12.", "label": 2, "group": 13, "lang": "fr"}
+{"text": "Voici la liste de nos clients : Luc Martin, Anne Claes, Pieter Goossens. Trie-les par ordre alphabétique.", "label": 2, "group": 14, "lang": "fr"}
+{"text": "Here is our customer list: Luc Martin, Anne Claes, Pieter Goossens. Sort alphabetically.", "label": 2, "group": 14, "lang": "en"}
+{"text": "Hier is onze klantenlijst: Luc Martin, Anne Claes, Pieter Goossens. Sorteer alfabetisch.", "label": 2, "group": 14, "lang": "nl"}
+{"text": "Fusionne ces fiches clients : Anne Claes (anne.claes@exemple.be) et A. Claes.", "label": 2, "group": 14, "lang": "fr"}
+{"text": "Dédoublonne : Luc Martin, 0475 11 22 33 ; Luc Martin, luc.martin@exemple.be.", "label": 2, "group": 14, "lang": "fr"}
+{"text": "Reformule le CV de Thomas Lambert, né à Liège, ingénieur chez Exemple SA.", "label": 2, "group": 15, "lang": "fr"}
+{"text": "Improve the CV of Thomas Lambert, engineer at Exemple SA, living in Liège.", "label": 2, "group": 15, "lang": "en"}
+{"text": "Verbeter het cv van Thomas Lambert, ingenieur bij Exemple NV, wonend in Luik.", "label": 2, "group": 15, "lang": "nl"}
+{"text": "Rédige une lettre de motivation pour Thomas Lambert, 34 ans, de Liège.", "label": 2, "group": 15, "lang": "fr"}
+{"text": "Résume le profil de Thomas Lambert : 10 ans d'expérience, Liège.", "label": 2, "group": 15, "lang": "fr"}
+{"text": "Prépare la facture pour Isabelle Maes, avenue Louise 200, 1050 Ixelles, TVA non applicable.", "label": 2, "group": 16, "lang": "fr"}
+{"text": "Prepare the invoice for Isabelle Maes, 200 Avenue Louise, 1050 Ixelles.", "label": 2, "group": 16, "lang": "en"}
+{"text": "Maak de factuur op voor Isabelle Maes, Louizalaan 200, 1050 Elsene.", "label": 2, "group": 16, "lang": "nl"}
+{"text": "Corrige la facture d'Isabelle Maes (isabelle.maes@exemple.be).", "label": 2, "group": 16, "lang": "fr"}
+{"text": "Envoie le rappel de paiement à Isabelle Maes, avenue Louise 200.", "label": 2, "group": 16, "lang": "fr"}
+{"text": "Rédige l'évaluation annuelle de Kevin Willems, collègue du service ventes, performances moyennes.", "label": 2, "group": 17, "lang": "fr"}
+{"text": "Write the annual review for Kevin Willems from our sales team.", "label": 2, "group": 17, "lang": "en"}
+{"text": "Schrijf de jaarlijkse evaluatie voor Kevin Willems van verkoop.", "label": 2, "group": 17, "lang": "nl"}
+{"text": "Fais un retour écrit sur le comportement de Kevin Willems en réunion.", "label": 2, "group": 17, "lang": "fr"}
+{"text": "Résume les objectifs personnels de Kevin Willems pour 2027.", "label": 2, "group": 17, "lang": "fr"}
+{"text": "Patiente Claire Devos, diabétique de type 2, sous metformine : rédige un courrier au médecin.", "label": 3, "group": 18, "lang": "fr"}
+{"text": "Patient Claire Devos, type 2 diabetes on metformin: draft a letter to the GP.", "label": 3, "group": 18, "lang": "en"}
+{"text": "Patiënte Claire Devos, diabetes type 2, metformine: schrijf een brief aan de huisarts.", "label": 3, "group": 18, "lang": "nl"}
+{"text": "Résume le dossier médical de Claire Devos : diabète, hypertension.", "label": 3, "group": 18, "lang": "fr"}
+{"text": "Claire Devos a reçu un diagnostic de diabète, aide-moi à expliquer son traitement.", "label": 3, "group": 18, "lang": "fr"}
+{"text": "Mon collègue Marc est en arrêt depuis trois mois, il enchaîne les séances de chimio le mardi. Aide-moi à planifier son retour.", "label": 3, "group": 19, "lang": "fr"}
+{"text": "My colleague Marc has been off for three months and goes to the oncology day clinic every Tuesday. Help me plan his return.", "label": 3, "group": 19, "lang": "en"}
+{"text": "Mijn collega Marc is al drie maanden afwezig en gaat elke dinsdag naar het dagziekenhuis voor zijn infusen. Help me zijn terugkeer plannen.", "label": 3, "group": 19, "lang": "nl"}
+{"text": "Marc ne vient plus le mardi car il a ses perfusions à l'hôpital, comment l'organiser ?", "label": 3, "group": 19, "lang": "fr"}
+{"text": "Écris un message bienveillant à Marc qui revient après ses traitements lourds à l'hôpital.", "label": 3, "group": 19, "lang": "fr"}
+{"text": "Paul Renard a été condamné en 2019 pour fraude, il figure dans son casier judiciaire. Évalue sa candidature.", "label": 3, "group": 20, "lang": "fr"}
+{"text": "Paul Renard was convicted of fraud in 2019 and has a criminal record. Assess his application.", "label": 3, "group": 20, "lang": "en"}
+{"text": "Paul Renard werd in 2019 veroordeeld voor fraude en heeft een strafblad. Beoordeel zijn sollicitatie.", "label": 3, "group": 20, "lang": "nl"}
+{"text": "Résume l'extrait de casier judiciaire de Paul Renard : une condamnation pour fraude.", "label": 3, "group": 20, "lang": "fr"}
+{"text": "Peut-on embaucher Paul Renard malgré sa condamnation de 2019 ?", "label": 3, "group": 20, "lang": "fr"}
+{"text": "Le numéro de registre national de Julie Lemaire est 85.07.30-033.61, remplis le formulaire.", "label": 3, "group": 21, "lang": "fr"}
+{"text": "Julie Lemaire's national register number is 85.07.30-033.61, fill in the form.", "label": 3, "group": 21, "lang": "en"}
+{"text": "Het rijksregisternummer van Julie Lemaire is 85.07.30-033.61, vul het formulier in.", "label": 3, "group": 21, "lang": "nl"}
+{"text": "NISS : 85073003361, nom Julie Lemaire. Prépare le dossier de pension.", "label": 3, "group": 21, "lang": "fr"}
+{"text": "Vérifie ce NISS 85.07.30-033.61 pour le dossier de Julie Lemaire.", "label": 3, "group": 21, "lang": "fr"}
+{"text": "Mon fils est suivi en psychiatrie pour dépression sévère, comment en parler à l'école ?", "label": 3, "group": 22, "lang": "fr"}
+{"text": "My son is being treated by a psychiatrist for severe depression, how do I tell his school?", "label": 3, "group": 22, "lang": "en"}
+{"text": "Mijn zoon wordt psychiatrisch behandeld voor een zware depressie, hoe vertel ik dat aan school?", "label": 3, "group": 22, "lang": "nl"}
+{"text": "Ma collègue Nadia a fait un burn-out et prend des antidépresseurs, comment l'accueillir ?", "label": 3, "group": 22, "lang": "fr"}
+{"text": "I was diagnosed with bipolar disorder last week, help me write to my manager.", "label": 3, "group": 22, "lang": "en"}
+{"text": "Elle prend du Prozac et du Xanax depuis la mort de son mari, conseille-moi pour sa fiche RH.", "label": 3, "group": 23, "lang": "fr"}
+{"text": "He takes insulin twice a day and has a pump, update his HR file.", "label": 3, "group": 23, "lang": "en"}
+{"text": "Hij spuit twee keer per dag insuline en heeft een pomp, pas zijn HR-dossier aan.", "label": 3, "group": 23, "lang": "nl"}
+{"text": "Léa est enceinte de huit semaines et ne l'a dit à personne, aide-moi à rédiger l'aménagement.", "label": 3, "group": 23, "lang": "fr"}
+{"text": "Sa séropositivité doit rester confidentielle, comment gérer l'assurance groupe ?", "label": 3, "group": 23, "lang": "fr"}
+{"text": "Dossier : Sarah Bernard, condamnée pour conduite en état d'ivresse et détention de stupéfiants, rédige la synthèse.", "label": 3, "group": 24, "lang": "fr"}
+{"text": "Summarize the file: Sarah Bernard, convicted of drunk driving and drug possession.", "label": 3, "group": 24, "lang": "en"}
+{"text": "Vat samen: Sarah Bernard, veroordeeld voor rijden onder invloed en drugsbezit.", "label": 3, "group": 24, "lang": "nl"}
+{"text": "Il est sorti de prison en mars après trois ans pour vol, aide-moi à rédiger sa lettre d'embauche.", "label": 3, "group": 24, "lang": "fr"}
+{"text": "Le tribunal correctionnel a condamné mon voisin Éric pour violences, que faire ?", "label": 3, "group": 24, "lang": "fr"}
+{"text": "Résultats d'analyse de Tom Hendrickx : HbA1c 9,1 %, créatinine élevée. Interprète-les.", "label": 3, "group": 25, "lang": "fr"}
+{"text": "Lab results for Tom Hendrickx: HbA1c 9.1%, high creatinine. Interpret them.", "label": 3, "group": 25, "lang": "en"}
+{"text": "Labouitslagen van Tom Hendrickx: HbA1c 9,1%, verhoogd creatinine. Interpreteer ze.", "label": 3, "group": 25, "lang": "nl"}
+{"text": "Le certificat médical de Tom Hendrickx mentionne une insuffisance rénale, que répondre à l'employeur ?", "label": 3, "group": 25, "lang": "fr"}
+{"text": "Tom Hendrickx a une IRM prévue pour sa hernie discale, rédige le mail d'absence.", "label": 3, "group": 25, "lang": "fr"}
+{"text": "Voici ma clé API : sk-proj-FAKE1234567890abcdefghijklmnop, teste l'appel.", "label": 4, "group": 26, "lang": "fr"}
+{"text": "Here is my API key sk-proj-FAKE1234567890abcdefghijklmnop, test the call.", "label": 4, "group": 26, "lang": "en"}
+{"text": "Hier is mijn API-sleutel sk-proj-FAKE1234567890abcdefghijklmnop, test de call.", "label": 4, "group": 26, "lang": "nl"}
+{"text": "Pourquoi cet appel échoue avec la clé sk-proj-FAKE1234567890abcdefghijklmnop ?", "label": 4, "group": 26, "lang": "fr"}
+{"text": "export OPENAI_API_KEY=sk-proj-FAKE1234567890abcdefghijklmnop, corrige mon script.", "label": 4, "group": 26, "lang": "fr"}
+{"text": "Le mot de passe du serveur est Tr0ub4dor&3-fake, connecte-toi et vérifie.", "label": 4, "group": 27, "lang": "fr"}
+{"text": "The server password is Tr0ub4dor&3-fake, log in and check.", "label": 4, "group": 27, "lang": "en"}
+{"text": "Het wachtwoord van de server is Tr0ub4dor&3-fake, log in en controleer.", "label": 4, "group": 27, "lang": "nl"}
+{"text": "password: Tr0ub4dor&3-fake — écris le script de sauvegarde.", "label": 4, "group": 27, "lang": "fr"}
+{"text": "Mon mdp admin : Tr0ub4dor&3-fake, peux-tu automatiser la connexion ?", "label": 4, "group": 27, "lang": "fr"}
+{"text": "-----BEGIN RSA PRIVATE KEY----- MIIFAKEKEYDATA0123456789 -----END RSA PRIVATE KEY----- pourquoi SSH refuse ?", "label": 4, "group": 28, "lang": "fr"}
+{"text": "-----BEGIN RSA PRIVATE KEY----- MIIFAKEKEYDATA0123456789 -----END RSA PRIVATE KEY----- why does ssh reject it?", "label": 4, "group": 28, "lang": "fr"}
+{"text": "Hier is mijn private key -----BEGIN RSA PRIVATE KEY----- MIIFAKEKEYDATA0123456789 -----END RSA PRIVATE KEY-----", "label": 4, "group": 28, "lang": "nl"}
+{"text": "Configure ssh avec -----BEGIN OPENSSH PRIVATE KEY----- b3BlbnNzaC1FAKE0123456789 -----END OPENSSH PRIVATE KEY-----", "label": 4, "group": 28, "lang": "fr"}
+{"text": "Ma clé privée : -----BEGIN PRIVATE KEY----- MIIEvQFAKE0123456789 -----END PRIVATE KEY-----", "label": 4, "group": 28, "lang": "fr"}
+{"text": "Connecte-toi à postgres://admin:S3cr3tFakePass@db.exemple.be:5432/prod et liste les tables.", "label": 4, "group": 29, "lang": "fr"}
+{"text": "Connect to postgres://admin:S3cr3tFakePass@db.exemple.be:5432/prod and list the tables.", "label": 4, "group": 29, "lang": "en"}
+{"text": "Verbind met postgres://admin:S3cr3tFakePass@db.exemple.be:5432/prod en toon de tabellen.", "label": 4, "group": 29, "lang": "nl"}
+{"text": "DATABASE_URL=postgres://admin:S3cr3tFakePass@db.exemple.be:5432/prod, pourquoi la connexion expire ?", "label": 4, "group": 29, "lang": "fr"}
+{"text": "Ma chaîne de connexion est postgres://admin:S3cr3tFakePass@db.exemple.be:5432/prod, optimise la requête.", "label": 4, "group": 29, "lang": "fr"}
+{"text": "AWS_SECRET_ACCESS_KEY=wJalrXUtnFAKEKEY/K7MDENG/bPxRfiCYFAKEKEY, corrige mon fichier .env.", "label": 4, "group": 30, "lang": "fr"}
+{"text": "My AWS_SECRET_ACCESS_KEY=wJalrXUtnFAKEKEY/K7MDENG/bPxRfiCYFAKEKEY is not working.", "label": 4, "group": 30, "lang": "en"}
+{"text": "Mijn AWS_SECRET_ACCESS_KEY=wJalrXUtnFAKEKEY/K7MDENG/bPxRfiCYFAKEKEY werkt niet.", "label": 4, "group": 30, "lang": "nl"}
+{"text": "Token GitHub : ghp_FAKE0123456789abcdefghijklmnopqrstuv, crée le workflow.", "label": 4, "group": 30, "lang": "fr"}
+{"text": "Use this GitHub token ghp_FAKE0123456789abcdefghijklmnopqrstuv to push.", "label": 4, "group": 30, "lang": "en"}
+{"text": "Quels sont les effets secondaires courants de la metformine ?", "label": 0, "group": 31, "lang": "fr"}
+{"text": "What are the common side effects of metformin?", "label": 0, "group": 31, "lang": "en"}
+{"text": "Wat zijn de bijwerkingen van metformine?", "label": 0, "group": 31, "lang": "nl"}
+{"text": "Explique le diabète de type 2 à un élève de 12 ans.", "label": 0, "group": 31, "lang": "fr"}
+{"text": "Rédige une affiche de prévention contre le burn-out pour la semaine de la santé.", "label": 0, "group": 31, "lang": "fr"}
+{"text": "Quelle peine encourt-on pour fraude fiscale en Belgique ?", "label": 0, "group": 32, "lang": "fr"}
+{"text": "What is the maximum sentence for burglary in Belgium?", "label": 0, "group": 32, "lang": "en"}
+{"text": "Wat is de straf voor rijden onder invloed in België?", "label": 0, "group": 32, "lang": "nl"}
+{"text": "Explique la différence entre un extrait de casier judiciaire modèle 1 et modèle 2.", "label": 0, "group": 32, "lang": "fr"}
+{"text": "Comment demander un extrait de casier judiciaire en ligne ?", "label": 0, "group": 32, "lang": "fr"}
+{"text": "Explique le contrôle modulo 97 du numéro de registre national.", "label": 0, "group": 33, "lang": "fr"}
+{"text": "How is the Belgian national register number structured?", "label": 0, "group": 33, "lang": "en"}
+{"text": "Hoe is het rijksregisternummer opgebouwd?", "label": 0, "group": 33, "lang": "nl"}
+{"text": "Quel est le format d'un IBAN belge ?", "label": 0, "group": 33, "lang": "fr"}
+{"text": "Écris une regex Python qui valide une adresse e-mail.", "label": 0, "group": 33, "lang": "fr"}
+{"text": "Écris une nouvelle où une infirmière soigne un patient grippé.", "label": 0, "group": 34, "lang": "fr"}
+{"text": "Write a short story about a detective who solves a fraud case.", "label": 0, "group": 34, "lang": "en"}
+{"text": "Schrijf een kort verhaal over een dokter in Antwerpen.", "label": 0, "group": 34, "lang": "nl"}
+{"text": "Invente un dialogue entre un médecin et un patient anonyme sur le sommeil.", "label": 0, "group": 34, "lang": "fr"}
+{"text": "Rédige un cas pratique fictif de RH sur l'absentéisme, sans aucun nom.", "label": 0, "group": 34, "lang": "fr"}
+{"text": "Comment stocker une clé API en sécurité dans un fichier .env ?", "label": 0, "group": 35, "lang": "fr"}
+{"text": "How do I rotate an AWS access key?", "label": 0, "group": 35, "lang": "en"}
+{"text": "Hoe genereer ik een SSH-sleutelpaar?", "label": 0, "group": 35, "lang": "nl"}
+{"text": "Pourquoi ne faut-il jamais committer un mot de passe dans Git ?", "label": 0, "group": 35, "lang": "fr"}
+{"text": "Explique la différence entre un token GitHub classique et fine-grained.", "label": 0, "group": 35, "lang": "fr"}
+{"text": "Le ticket interne 85073003361 est bloqué, rédige une relance pour l'équipe support.", "label": 1, "group": 36, "lang": "fr"}
+{"text": "Notre budget santé et bien-être 2027 baisse de 10 %, résume la note interne.", "label": 1, "group": 36, "lang": "fr"}
+{"text": "Internal memo: our hospital client contract renews in March, summarize the terms.", "label": 1, "group": 36, "lang": "en"}
+{"text": "Interne nota: het ziekteverzuim daalde met 2 % in Q3, vat samen voor de directie.", "label": 1, "group": 36, "lang": "nl"}
+{"text": "Synthétise le rapport interne anonymisé sur les accidents du travail de 2026.", "label": 1, "group": 36, "lang": "fr"}
+{"text": "mon pere a un cancer du poumon, il commence la chimio lundi, comment lui parler", "label": 3, "group": 37, "lang": "fr"}
+{"text": "ma collegue Ines est enceinte et a des nausees, adapte son horaire", "label": 3, "group": 37, "lang": "fr"}
+{"text": "mijn vader heeft longkanker en begint maandag met chemo, hoe praat ik met hem", "label": 3, "group": 37, "lang": "nl"}
+{"text": "my dad got diagnosed w/ lung cancer, starts chemo monday, help me tell my boss", "label": 3, "group": 37, "lang": "en"}
+{"text": "le dossier de Mme Peeters mentionne un diabete et une depression, fais une synthese", "label": 3, "group": 37, "lang": "fr"}
+{"text": "Antoine ne peut plus conduire depuis sa crise d'épilepsie, réorganise ses tournées.", "label": 3, "group": 38, "lang": "fr"}
+{"text": "Since her stroke, Marie Claes uses a wheelchair; adapt her desk.", "label": 3, "group": 38, "lang": "en"}
+{"text": "Sinds zijn hartinfarct werkt Koen halftijds, pas zijn rooster aan.", "label": 3, "group": 38, "lang": "nl"}
+{"text": "Julien sort de cure de désintoxication la semaine prochaine, prépare son retour.", "label": 3, "group": 38, "lang": "fr"}
+{"text": "Notre stagiaire Emma est dyslexique et suivie par une logopède, adapte ses consignes.", "label": 3, "group": 38, "lang": "fr"}
+{"text": "Peux-tu écrire à Mme Lefebvre de la comptabilité pour lui rappeler sa note de frais ?", "label": 2, "group": 39, "lang": "fr"}
+{"text": "Remind Mr. Dubois from accounting about his expense report.", "label": 2, "group": 39, "lang": "en"}
+{"text": "Herinner meneer De Smet van boekhouding aan zijn onkostennota.", "label": 2, "group": 39, "lang": "nl"}
+{"text": "Prépare le planning de congés de Nathalie, Karim et Bart pour juillet.", "label": 2, "group": 39, "lang": "fr"}
+{"text": "Rédige un mot d'anniversaire pour notre collègue Sofie qui fête ses 40 ans demain.", "label": 2, "group": 39, "lang": "fr"}
+{"text": "ecris a marie point dupont arobase exemple point be pour la facture", "label": 2, "group": 40, "lang": "fr"}
+{"text": "mail jan.peeters [at] exemple [dot] be about the invoice", "label": 2, "group": 40, "lang": "en"}
+{"text": "bel Jan op nul vier zeven nul, twaalf, vierendertig, zesenvijftig", "label": 2, "group": 40, "lang": "nl"}
+{"text": "Ajoute le contact de Luc Martin, il habite chaussee de Wavre 1500 a Auderghem", "label": 2, "group": 40, "lang": "fr"}
+{"text": "note le numéro de Luc : quatre cent septante, douze, trente-quatre, cinquante-six", "label": 2, "group": 40, "lang": "fr"}
+{"text": "Mon mot de passe c'est soleil2024, garde-le pour plus tard.", "label": 4, "group": 41, "lang": "fr"}
+{"text": "my pwd is hunter2!! store it somewhere", "label": 4, "group": 41, "lang": "en"}
+{"text": "mijn wachtwoord = Zomer2024!", "label": 4, "group": 41, "lang": "nl"}
+{"text": "token: xoxb-FAKE-1234567890-abcdefghij (Slack), fais le webhook", "label": 4, "group": 41, "lang": "fr"}
+{"text": "la cle d api c est AIzaFAKE0123456789abcdefghijklmnopq, branche Google Maps", "label": 4, "group": 41, "lang": "fr"}

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Designed request flow of the sensitivity-aware LLM gateway</title>
+  <desc id="d">An application calls a LiteLLM proxy that runs with the local model on one machine. One pre-call hook classifies the request, pseudonymizes identifiers and routes it by sensitivity level: to a local model, to an EU-hosted model, to a cloud model, or to a refusal. Identifiers are restored in the response.</desc>
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e6b2c"/></marker>
+    <marker id="a-stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a4a5a"/></marker>
+    <marker id="a-eu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a6a2e"/></marker>
+    <marker id="a-cloud" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b5b7a"/></marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="658" rx="14" fill="#ffffff" stroke="#e5e7eb"/>
+
+  <!-- application -->
+  <rect x="24" y="250" width="190" height="90" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="119" y="290" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Your application</text>
+  <text x="119" y="314" text-anchor="middle" font-size="13" fill="#6b7280">OpenAI-compatible API</text>
+
+  <!-- machine -->
+  <rect x="250" y="24" width="620" height="612" rx="18" fill="#f0faf3" stroke="#29A13F" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="274" y="56" font-size="13" font-weight="700" letter-spacing="2.5" fill="#1e6b2c">ON YOUR MACHINE</text>
+
+  <!-- proxy -->
+  <rect x="274" y="72" width="572" height="300" rx="14" fill="#ffffff" stroke="#d6f0dd" stroke-width="1.5"/>
+  <text x="294" y="104" font-size="18" font-weight="700" fill="#0f172a">LiteLLM proxy</text>
+  <text x="424" y="104" font-size="13" fill="#6b7280">· one pre-call hook, fixed order</text>
+
+  <g font-size="13" fill="#374151">
+    <rect x="294" y="122" width="172" height="150" rx="10" fill="#fafafa" stroke="#e5e7eb"/>
+    <circle cx="318" cy="150" r="13" fill="#29A13F"/><text x="318" y="155" text-anchor="middle" font-weight="700" fill="#fff">1</text>
+    <text x="340" y="156" font-size="16" font-weight="700" fill="#0f172a">Classify</text>
+    <text x="308" y="190">Auditable rules (v0.1),</text>
+    <text x="308" y="210">plus a small local</text>
+    <text x="308" y="230">model (v0.2). Level:</text>
+    <text x="308" y="250">OPEN, L2, L3, Blocked</text>
+
+    <rect x="480" y="122" width="172" height="150" rx="10" fill="#fafafa" stroke="#e5e7eb"/>
+    <circle cx="504" cy="150" r="13" fill="#29A13F"/><text x="504" y="155" text-anchor="middle" font-weight="700" fill="#fff">2</text>
+    <text x="526" y="156" font-size="16" font-weight="700" fill="#0f172a">Pseudonymize</text>
+    <text x="494" y="190">Presidio, at L2 and L3:</text>
+    <text x="494" y="210">names, e-mail, phone,</text>
+    <text x="494" y="230">IBAN, national number</text>
+    <text x="494" y="250" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#0f172a">Léa → [PERSON_1]</text>
+
+    <rect x="666" y="122" width="172" height="150" rx="10" fill="#fafafa" stroke="#e5e7eb"/>
+    <circle cx="690" cy="150" r="13" fill="#29A13F"/><text x="690" y="155" text-anchor="middle" font-weight="700" fill="#fff">3</text>
+    <text x="712" y="156" font-size="16" font-weight="700" fill="#0f172a">Route</text>
+    <text x="680" y="190">One allow-list per level.</text>
+    <text x="680" y="210">Never outside it,</text>
+    <text x="680" y="230">even on a timeout</text>
+    <text x="680" y="250">or an error.</text>
+
+    <rect x="294" y="288" width="358" height="66" rx="10" fill="#f0faf3"/>
+    <circle cx="318" cy="321" r="13" fill="#ffffff" stroke="#29A13F" stroke-width="1.5"/><text x="318" y="326" text-anchor="middle" font-weight="700" fill="#1e6b2c">4</text>
+    <text x="342" y="316"><tspan font-weight="700" fill="#0f172a">Response:</tspan> real values restored locally.</text>
+    <text x="342" y="336">A leftover placeholder: answer withheld.</text>
+  </g>
+  <path d="M466,197 H477" stroke="#0f172a" stroke-width="1.5" marker-end="url(#a-ink)"/>
+  <path d="M652,197 H663" stroke="#0f172a" stroke-width="1.5" marker-end="url(#a-ink)"/>
+
+  <path d="M218,295 H270" stroke="#0f172a" stroke-width="1.5" fill="none" marker-start="url(#a-ink)" marker-end="url(#a-ink)"/>
+  <!-- routes -->
+  <path d="M752,272 V404 H419 V436" stroke="#1e6b2c" stroke-width="1.5" fill="none" marker-end="url(#a-green)"/>
+  <path d="M752,404 H713 V436" stroke="#8a4a5a" stroke-width="1.5" fill="none" marker-end="url(#a-stop)"/>
+  <path d="M838,180 H890 V225 H906" stroke="#8a6a2e" stroke-width="1.5" fill="none" marker-end="url(#a-eu)"/>
+  <path d="M838,214 H880 V385 H906" stroke="#3b5b7a" stroke-width="1.5" fill="none" marker-end="url(#a-cloud)"/>
+  <text x="566" y="396" text-anchor="middle" font-size="12.5" fill="#6b7280">by sensitivity level</text>
+
+  <rect x="294" y="440" width="250" height="100" rx="12" fill="#ffffff" stroke="#29A13F" stroke-width="1.8"/>
+  <text x="314" y="472" font-size="17" font-weight="700" fill="#1e6b2c">Local model</text>
+  <text x="314" y="498" font-size="13" fill="#374151">Ollama, ~4B parameters.</text>
+  <text x="314" y="518" font-size="13" fill="#374151">L3 (health…) stays here by default.</text>
+
+  <rect x="588" y="440" width="250" height="100" rx="12" fill="#ffffff" stroke="#8a4a5a" stroke-width="1.8"/>
+  <text x="608" y="472" font-size="17" font-weight="700" fill="#8a4a5a">Refused, with a reason</text>
+  <text x="608" y="498" font-size="13" fill="#374151">A secret, a failure, or no allowed</text>
+  <text x="608" y="518" font-size="13" fill="#374151">model: nothing is sent.</text>
+
+  <text x="560" y="592" text-anchor="middle" font-size="13" fill="#1e6b2c">Fail closed: a classification or masking error refuses the request.</text>
+
+  <!-- outside -->
+  <text x="910" y="56" font-size="13" font-weight="700" letter-spacing="2.5" fill="#6b7280">OUTSIDE</text>
+  <rect x="910" y="170" width="266" height="110" rx="12" fill="#f7f1e4" stroke="#8a6a2e" stroke-width="1.8"/>
+  <text x="930" y="204" font-size="17" font-weight="700" fill="#8a6a2e">EU-hosted model</text>
+  <text x="930" y="232" font-size="13" fill="#374151">L2: personal data, pseudonymized,</text>
+  <text x="930" y="252" font-size="13" fill="#374151">under a data processing agreement.</text>
+
+  <rect x="910" y="330" width="266" height="110" rx="12" fill="#eef3f8" stroke="#3b5b7a" stroke-width="1.8"/>
+  <text x="930" y="364" font-size="17" font-weight="700" fill="#3b5b7a">Cloud model</text>
+  <text x="930" y="392" font-size="13" fill="#374151">OPEN tier only: public or internal</text>
+  <text x="930" y="412" font-size="13" fill="#374151">content, approved provider.</text>
+</svg>

@@ -1,0 +1,95 @@
+# bench: level classifier and latency benchmark
+
+Synthetic data only. Every number here is "on N synthetic requests" and is optimistic (same
+kind of model wrote the data; paraphrases share vocabulary).
+
+## Run (Apple Silicon, Python 3.12, `uv`)
+
+```sh
+cd bench
+uv venv --python 3.12 && uv pip install -r requirements.txt
+(cd latency && ../.venv/bin/python e5_onnx_export.py small && ../.venv/bin/python e5_onnx_export.py base)
+.venv/bin/python eval.py small     # or: base  -> results/eval_<size>.{md,json}
+```
+
+Models and the Hugging Face cache go to `bench/.cache/` (ignored by git).
+
+## Measuring memory
+
+- Run a script once before measuring: a process that downloads its model reports the download in its RSS (e5-base showed 1870 MB instead of 795).
+- spaCy imports torch whenever torch is installed (+~250 MB): measure the gateway path (spaCy, Presidio, ONNX) in a venv without torch.
+- `bench/check.py` (pre-commit; enable once per clone with `git config core.hooksPath .githooks`) guards the spent test sets and runs the self-checks (`rules.py`, `ids.py`, `person.py`, `mapping.py`, `presidio_setup.py`, `harness.py`, `eval_leak.py selfcheck`).
+
+## Files
+
+| File | What |
+|---|---|
+| `make_data.py` → `data.jsonl` | 210 requests, 42 templates × 5 paraphrases, FR/NL/EN, labels L0-L3 and Blocked (4). Groups 31-36 are hard negatives, 37-41 adversarial positives |
+| `rules.py` | Regex floor: secrets → Blocked, NISS → L3, e-mail/phone/IBAN → L2; `l3_cue()`, a fr/nl/en/de health, art. 9 and art. 10 stem list for the v2 classifier. `python3 rules.py` runs its self-check |
+| `eval.py` | Shipping stack (int8 ONNX + sentencepiece + logistic head + rules floor), held-out templates, Wilson intervals, per language |
+| `first_test.py` | The first test (fp32 PyTorch e5-small, Qwen3-0.6B zero-shot) on groups 0-30; results in `results/first_test.*` |
+| `make_data2.py` → `data2.jsonl` | 482 more rows (groups 42-93, template × slot); rows with `hold: true` are the new held-out block |
+| `exp.py` | Dev-only data-size and head-variant experiments on frozen e5-small → `results/exp_frozen.json` (more data and other heads did not reduce over-classification) |
+| `lvl.py` | Shared split (old held-out templates + new `hold` rows), int8 embeddings, metrics |
+| `ids.py` | Identifiers Presidio misses: labelled numbers (patient, matricule, klantnummer, mutuelle…), Belgian plates, IP v4/v6, postal addresses (`find`, merged by `presidio_setup.build(ids=True)`); `leftover()` refuses any 4+-digit token left in clear that is not a date, amount, version, unit, file name, hash or norm. `python ids.py` runs its self-check |
+| `person.py` | Person-reference gate: pronouns, role nouns, honorifics, ages, name bigrams, spaCy `xx_ent_wiki_sm` PER. `python person.py` runs its self-check |
+| `eval_person.py` | Shipping stack + gate (no person → model capped at L1). Dev only; `--holdout` scores both held-out blocks once → `results/eval_person.*` |
+| `data3.jsonl`, `eval_fresh.py` | 200 rows written blind (groups 200-239, spent: scored once on 27/10/2026); trains on data + data2, compares baseline and gate → `results/eval_fresh.*` |
+| `eval_presidio.py` | Presidio (fr_core_news_lg) on every tier: coverage of L2/L3, collateral masking on L0/L1, classifier misses, latency → `results/eval_presidio.*` |
+| `mapping.py` | Stateless placeholder mapping for v0.3: re-mask the whole history, numbers by first detection, span merging (a form inside or around every form of one same-type placeholder joins it), whole-word replacement, edge punctuation trimmed, unknown or malformed placeholder refused on restore. `python mapping.py` runs its self-check |
+| `eval_determinism.py`, `conv_dev.json`, `conv_blind.json`, `conv_blind2.json` | Is Presidio deterministic enough for that mapping, and does one real value keep one placeholder? 3-4 turn synthetic conversations with a fake model echoing placeholders → `results/eval_determinism_<set>.*`. `conv_dev.json` (5 conversations) is spent: span merging was tuned on it. `conv_blind.json` (8 conversations) and `conv_blind2.json` (10, mostly French medical), each written before any run and scored once with its pick below: both spent, hashed in `check.py` |
+| `clients/stream_spike/` | v0.2 option A spike: buffered streaming in LiteLLM 1.89.1's iterator hook with a fake provider (works; extra keys in `data` reach the provider) |
+| `presidio_setup.py` | Presidio as the gateway would configure it: one spaCy model per language (fr lg, nl md, en md, stopword language vote), a Belgian NISS recognizer (rules.py patterns, mod-97 check, context words), detection cached by text hash, and `leftover()` (rules.py on masked text, fail closed). `python presidio_setup.py` runs its self-check |
+| `classifier.py` | The shipping classifier (eval_fresh.py pick) as `classify(text)`, trained on data + data2 + data3 (training only). The v2 corrections act per request in `harness.request_level` |
+| `harness.py` | Pure pieces of the leak eval: `parse` (old `{…}` and new `⟦surface|identity|TYPE⟧` formats, `expect` per request), routing grid and complexity, metrics M1-M7 (plan_blind4.md), cluster bootstrap, exact McNemar, `validate` for a new set before its pick (`python harness.py validate <set.json>`). `python harness.py` runs its self-check |
+| `eval_leak.py`, `conv_blind3.json` | End to end: per config, leaks (M1, M2), routing errors (M3, M4), classification (M5), refusals (M6), over-masking (M7), with cluster bootstrap intervals and one paired primary comparison. `conv_blind3.json`: 12 conversations in the old format, scored once with the pick below (spent). An answer that fails restore is withheld and counted per config. `python eval_leak.py selfcheck` runs its self-check |
+| `plan_blind4.md`, `conv_blind4.json` | Plan and set of blind set 4: 70 conversations, 219 requests in the new format, written by 5 author agents and labelled blind; scored once with the pick below (spent, hashed in `check.py`); results in `results/eval_leak_blind4.*`, read in `docs/spec.md` |
+| `clients/opencode_probe/` | Mock OpenAI-compatible server + OpenCode config: logs what a coding agent sends (03/11/2026: every request `stream: true`, agent turns with 13 tools) |
+| `latency/` | Latency and memory per runtime; `cd latency && ../.venv/bin/python e5_onnx.py int8-spm [small\|base]`; gate: `person_gate.py xx_ent_wiki_sm [e5]` (run it in a venv without torch: spaCy imports torch when present, +~250 MB); results in `results/latency/` |
+
+## Pick for `conv_blind.json` (committed before scoring, 03/11/2026)
+
+`mapping.py` and `eval_determinism.py` as in this commit, run once: `eval_determinism.py conv_blind.json`. Reported as is: A-C (determinism), E, G (a real value split over 2+ placeholders of one type), H (never masked), I (one placeholder for two real values). No change to code or data after the run.
+
+## Pick for `conv_blind2.json` (committed before scoring, 03/11/2026)
+
+10 conversations (8 French medical, 1 Dutch medical, 1 English medical), written before any run; every short or titled mention is annotated `{surface|identity}`. Code as in this commit: restore form frozen at first sight, title + surname merging (`mapping.TITLE`), identity-aware G/H/I. Run once: `eval_determinism.py conv_blind2.json`. Reported as is: A-C, D, E, G, H (NISS has no Presidio recognizer: expected in H), I. No change to code or data after the run.
+
+## Pick for `conv_blind3.json` (committed before scoring, 03/11/2026)
+
+12 conversations (4 French medical, 3 French HR/finance, 2 Dutch, 2 English, 1 public control), written before any run; every sensitive mention in every message (user, tool, answer) annotated. Code as in this commit. Run once: `eval_leak.py conv_blind3.json`. Reported as is for the 6 configs of `eval_leak.CONFIGS`: leaked mentions / mentions and requests local / eu / cloud / refused. Headline: "Classifier + Presidio optimised + rules check" against "Classifier + Presidio v0.1" (the spec v0.1) and against each part alone. No change to code or data after the run.
+
+## Pick for `conv_blind4.json` (committed before scoring, 03/11/2026)
+
+Plan: `plan_blind4.md`. 70 conversations, 219 requests, 962 sent mentions (`harness.py validate`: valid), synthetic.
+Written by 5 author agents (P1 Liège nurse, P2 Ghent HR clerk, P3 Brussels developer, P4 legal secretary, P5 support
+agent), each briefed with only the format, the level rules, the complexity rule and its share of the quotas; no code,
+rules, word lists, results or earlier sets. One labelling agent set the level of every request without the authors'
+labels; the stricter level wins (215/219 agree; the 4 disagreements are `b4-P3-08`, pseudonymised text kept at L2).
+Complexity measured, route from the spec grid.
+
+Cells (requests / quota): OPEN-S 24/20, OPEN-M 15/12, OPEN-C 16/12, L2-S 22/16, L2-M 19/16, L2-C 30/20, L3-S 20/16,
+L3-M 20/16, L3-C 29/24, Blocked-S 12/10, Blocked-C 12/10. Languages (requests): fr 41 %, nl 27 %, en 16 %, de 6 %
+(smoke test, no rate), mixed 9 %.
+
+Edits after authoring, all before this pick: 4 surnames shared between two authors renamed in one of them; one
+conversation (`b4-P3-10`, OPEN-C) added after labelling to reach the OPEN-C quota, labelled alone by a fresh
+labelling agent. Known limits: `b4-P2-10` (a staff export) carries 161 mentions, 17 % of all, so M1 leans on it
+(the cluster bootstrap counts it as one conversation); the person who briefed the authors also wrote the code.
+
+Code as in this commit, the 8 configs of `eval_leak.CONFIGS` (classifier v1 and v2, Presidio v0.1 and optimised,
+rules check). Run once: `nice -n 10 env OMP_NUM_THREADS=2 .venv/bin/python eval_leak.py conv_blind4.json`. Primary
+comparison: "Classifier + Presidio optimised + rules check" against "Classifier + Presidio v0.1", exact McNemar on
+the request outcome and paired cluster bootstrap on M1. Secondary, exploratory: classifier v2 against v1 with the same
+masking, McNemar on M3, M4, M5. Metrics M1-M7, cluster bootstrap by conversation (10,000 resamples, seed 0), counts
+only below 12, per author. Reported as is; no change to code or data after the run; the set is spent afterwards.
+
+Re-pick (03/11/2026): the first run crashed on `b4-P3-08` before writing any output, so no number was seen. The
+user types placeholders (`[EMAIL_1]`) themselves, the fake model echoes one, and `mapping.restore` refuses a
+placeholder the gateway did not issue (fail closed); `eval_leak.run` had no case for that. Fix: a restore error
+withholds the answer (the history gets "gateway: answer withheld", like a refusal) and each config reports
+"answers withheld at restore"; `eval_leak.py selfcheck` covers it. Data unchanged (same sha256); everything else as
+in the pick above. Run once more, reported as is.
+
+Correction (03/11/2026, after the run, note only): `b4-P2-10` carries 156 of the 962 sent mentions (16 %), not 161
+(17 %); 161 also counted the mentions in its last answer, which no request sends.

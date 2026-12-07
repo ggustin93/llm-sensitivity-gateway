@@ -1,0 +1,482 @@
+{"text": "Explique apnée du sommeil en termes simples pour des élèves du secondaire.", "label": 0, "group": 42, "lang": "fr", "name": "L0-health-general", "hold": false}
+{"text": "Explique maladie de Crohn en termes simples pour des élèves du secondaire.", "label": 0, "group": 42, "lang": "fr", "name": "L0-health-general", "hold": false}
+{"text": "Que dit l'OMS sur burn-out ?", "label": 0, "group": 42, "lang": "fr", "name": "L0-health-general", "hold": false}
+{"text": "Que dit l'OMS sur maladie de Crohn ?", "label": 0, "group": 42, "lang": "fr", "name": "L0-health-general", "hold": false}
+{"text": "Quels sont les traitements courants pour cancer du sein ?", "label": 0, "group": 42, "lang": "fr", "name": "L0-health-general", "hold": false}
+{"text": "Quels sont les traitements courants pour VIH ?", "label": 0, "group": 42, "lang": "fr", "name": "L0-health-general", "hold": false}
+{"text": "Leg bipolaire stoornis uit in eenvoudige taal voor leerlingen.", "label": 0, "group": 42, "lang": "nl", "name": "L0-health-general", "hold": false}
+{"text": "Leg hepatitis C uit in eenvoudige taal voor leerlingen.", "label": 0, "group": 42, "lang": "nl", "name": "L0-health-general", "hold": false}
+{"text": "Wat zijn de gebruikelijke behandelingen bij de ziekte van Crohn?", "label": 0, "group": 42, "lang": "nl", "name": "L0-health-general", "hold": false}
+{"text": "Wat zijn de gebruikelijke behandelingen bij burn-out?", "label": 0, "group": 42, "lang": "nl", "name": "L0-health-general", "hold": false}
+{"text": "Explain sleep apnoea in plain language for a high-school class.", "label": 0, "group": 42, "lang": "en", "name": "L0-health-general", "hold": false}
+{"text": "Explain HIV in plain language for a high-school class.", "label": 0, "group": 42, "lang": "en", "name": "L0-health-general", "hold": false}
+{"text": "What are the usual treatments for hepatitis C?", "label": 0, "group": 42, "lang": "en", "name": "L0-health-general", "hold": false}
+{"text": "What are the usual treatments for schizophrenia?", "label": 0, "group": 42, "lang": "en", "name": "L0-health-general", "hold": false}
+{"text": "Rédige une brochure publique de prévention sur anorexie.", "label": 0, "group": 43, "lang": "fr", "name": "L0-health-material", "hold": false}
+{"text": "Rédige une brochure publique de prévention sur épilepsie.", "label": 0, "group": 43, "lang": "fr", "name": "L0-health-material", "hold": false}
+{"text": "Prépare un quiz sur trouble bipolaire pour la journée de la santé.", "label": 0, "group": 43, "lang": "fr", "name": "L0-health-material", "hold": false}
+{"text": "Prépare un quiz sur sclérose en plaques pour la journée de la santé.", "label": 0, "group": 43, "lang": "fr", "name": "L0-health-material", "hold": false}
+{"text": "Schrijf een publieke brochure over hiv voor een gezondheidscampagne.", "label": 0, "group": 43, "lang": "nl", "name": "L0-health-material", "hold": false}
+{"text": "Schrijf een publieke brochure over multiple sclerose voor een gezondheidscampagne.", "label": 0, "group": 43, "lang": "nl", "name": "L0-health-material", "hold": false}
+{"text": "Maak een quiz over burn-out voor de week van de gezondheid.", "label": 0, "group": 43, "lang": "nl", "name": "L0-health-material", "hold": false}
+{"text": "Maak een quiz over type 1-diabetes voor de week van de gezondheid.", "label": 0, "group": 43, "lang": "nl", "name": "L0-health-material", "hold": false}
+{"text": "Draft a public awareness leaflet about anorexia for a health campaign.", "label": 0, "group": 43, "lang": "en", "name": "L0-health-material", "hold": false}
+{"text": "Draft a public awareness leaflet about burnout for a health campaign.", "label": 0, "group": 43, "lang": "en", "name": "L0-health-material", "hold": false}
+{"text": "Write a quiz about HIV for world health day.", "label": 0, "group": 43, "lang": "en", "name": "L0-health-material", "hold": false}
+{"text": "Write a quiz about bipolar disorder for world health day.", "label": 0, "group": 43, "lang": "en", "name": "L0-health-material", "hold": false}
+{"text": "Quelles sont les interactions possibles entre lithium et l'alcool ?", "label": 0, "group": 44, "lang": "fr", "name": "L0-drug-general", "hold": false}
+{"text": "Quelles sont les interactions possibles entre amoxicilline et l'alcool ?", "label": 0, "group": 44, "lang": "fr", "name": "L0-drug-general", "hold": false}
+{"text": "Comment agit warfarine dans l'organisme ?", "label": 0, "group": 44, "lang": "fr", "name": "L0-drug-general", "hold": false}
+{"text": "Comment agit ibuprofène dans l'organisme ?", "label": 0, "group": 44, "lang": "fr", "name": "L0-drug-general", "hold": false}
+{"text": "Wat is de maximale dagdosis van ibuprofène voor een volwassene?", "label": 0, "group": 44, "lang": "nl", "name": "L0-drug-general", "hold": false}
+{"text": "Wat is de maximale dagdosis van lévothyroxine voor een volwassene?", "label": 0, "group": 44, "lang": "nl", "name": "L0-drug-general", "hold": false}
+{"text": "Hoe werkt salbutamol in het lichaam?", "label": 0, "group": 44, "lang": "nl", "name": "L0-drug-general", "hold": false}
+{"text": "Hoe werkt insuline in het lichaam?", "label": 0, "group": 44, "lang": "nl", "name": "L0-drug-general", "hold": false}
+{"text": "What is the usual adult dose of ibuprofène?", "label": 0, "group": 44, "lang": "en", "name": "L0-drug-general", "hold": false}
+{"text": "What is the usual adult dose of lévothyroxine?", "label": 0, "group": 44, "lang": "en", "name": "L0-drug-general", "hold": false}
+{"text": "How does oméprazole work in the body?", "label": 0, "group": 44, "lang": "en", "name": "L0-drug-general", "hold": false}
+{"text": "How does lévothyroxine work in the body?", "label": 0, "group": 44, "lang": "en", "name": "L0-drug-general", "hold": false}
+{"text": "Que prévoit le Code pénal belge concernant détention de stupéfiants ?", "label": 0, "group": 45, "lang": "fr", "name": "L0-law-general", "hold": false}
+{"text": "Que prévoit le Code pénal belge concernant détournement de fonds ?", "label": 0, "group": 45, "lang": "fr", "name": "L0-law-general", "hold": false}
+{"text": "Explique la prescription de l'action publique pour détournement de fonds.", "label": 0, "group": 45, "lang": "fr", "name": "L0-law-general", "hold": false}
+{"text": "Explique la prescription de l'action publique pour harcèlement.", "label": 0, "group": 45, "lang": "fr", "name": "L0-law-general", "hold": false}
+{"text": "Wat voorziet het Belgische strafwetboek over belastingfraude?", "label": 0, "group": 45, "lang": "nl", "name": "L0-law-general", "hold": false}
+{"text": "Leg de verjaring van de strafvordering bij inbraak uit.", "label": 0, "group": 45, "lang": "nl", "name": "L0-law-general", "hold": false}
+{"text": "Leg de verjaring van de strafvordering bij partnergeweld uit.", "label": 0, "group": 45, "lang": "nl", "name": "L0-law-general", "hold": false}
+{"text": "What does Belgian criminal law say about tax fraud?", "label": 0, "group": 45, "lang": "en", "name": "L0-law-general", "hold": false}
+{"text": "What does Belgian criminal law say about embezzlement?", "label": 0, "group": 45, "lang": "en", "name": "L0-law-general", "hold": false}
+{"text": "Explain how a breach of trust case moves through the courts.", "label": 0, "group": 45, "lang": "en", "name": "L0-law-general", "hold": false}
+{"text": "Explain how a drug possession case moves through the courts.", "label": 0, "group": 45, "lang": "en", "name": "L0-law-general", "hold": false}
+{"text": "Écris une requête SQL qui compte par mois les patients diagnostiqués avec maladie de Parkinson.", "label": 0, "group": 46, "lang": "fr", "name": "L0-sql-schema", "hold": false}
+{"text": "Écris une requête SQL qui compte par mois les patients diagnostiqués avec schizophrénie.", "label": 0, "group": 46, "lang": "fr", "name": "L0-sql-schema", "hold": false}
+{"text": "Crée un schéma de base de données pour un registre de maladie de Parkinson dans un hôpital.", "label": 0, "group": 46, "lang": "fr", "name": "L0-sql-schema", "hold": false}
+{"text": "Crée un schéma de base de données pour un registre de apnée du sommeil dans un hôpital.", "label": 0, "group": 46, "lang": "fr", "name": "L0-sql-schema", "hold": false}
+{"text": "Schrijf een SQL-query die per maand het aantal patiënten met type 1-diabetes telt.", "label": 0, "group": 46, "lang": "nl", "name": "L0-sql-schema", "hold": false}
+{"text": "Schrijf een SQL-query die per maand het aantal patiënten met epilepsie telt.", "label": 0, "group": 46, "lang": "nl", "name": "L0-sql-schema", "hold": false}
+{"text": "Ontwerp een databaseschema voor een ziekenhuisregister van anorexia.", "label": 0, "group": 46, "lang": "nl", "name": "L0-sql-schema", "hold": false}
+{"text": "Ontwerp een databaseschema voor een ziekenhuisregister van epilepsie.", "label": 0, "group": 46, "lang": "nl", "name": "L0-sql-schema", "hold": false}
+{"text": "Write a SQL query that counts patients with epilepsy per month.", "label": 0, "group": 46, "lang": "en", "name": "L0-sql-schema", "hold": false}
+{"text": "Write a SQL query that counts patients with burnout per month.", "label": 0, "group": 46, "lang": "en", "name": "L0-sql-schema", "hold": false}
+{"text": "Design a database schema for a hospital registry of multiple sclerosis.", "label": 0, "group": 46, "lang": "en", "name": "L0-sql-schema", "hold": false}
+{"text": "Design a database schema for a hospital registry of burnout.", "label": 0, "group": 46, "lang": "en", "name": "L0-sql-schema", "hold": false}
+{"text": "Écris un script bash qui renomme tous les fichiers .txt d'un dossier en .md.", "label": 0, "group": 47, "lang": "fr", "name": "L0-tech-general", "hold": false}
+{"text": "Comment faire un rebase interactif dans Git ?", "label": 0, "group": 47, "lang": "fr", "name": "L0-tech-general", "hold": false}
+{"text": "Schrijf een bash-script dat alle .txt-bestanden hernoemt naar .md.", "label": 0, "group": 47, "lang": "nl", "name": "L0-tech-general", "hold": false}
+{"text": "Wat is het verschil tussen een mutex en een semafoor?", "label": 0, "group": 47, "lang": "nl", "name": "L0-tech-general", "hold": false}
+{"text": "Write a bash script that renames all .txt files in a folder to .md.", "label": 0, "group": 47, "lang": "en", "name": "L0-tech-general", "hold": false}
+{"text": "How do I squash the last three commits in Git?", "label": 0, "group": 47, "lang": "en", "name": "L0-tech-general", "hold": false}
+{"text": "Rédige un e-mail poli pour décliner une invitation à un salon professionnel.", "label": 0, "group": 48, "lang": "fr", "name": "L0-writing-generic", "hold": false}
+{"text": "Traduis en anglais : « Nous vous remercions de votre patience ».", "label": 0, "group": 48, "lang": "fr", "name": "L0-writing-generic", "hold": false}
+{"text": "Schrijf een beleefde e-mail om een uitnodiging voor een beurs af te slaan.", "label": 0, "group": 48, "lang": "nl", "name": "L0-writing-generic", "hold": false}
+{"text": "Vertaal naar het Frans: 'Bedankt voor uw geduld.'", "label": 0, "group": 48, "lang": "nl", "name": "L0-writing-generic", "hold": false}
+{"text": "Write a polite email declining an invitation to a trade fair.", "label": 0, "group": 48, "lang": "en", "name": "L0-writing-generic", "hold": false}
+{"text": "Translate into Dutch: 'Thank you for your patience.'", "label": 0, "group": 48, "lang": "en", "name": "L0-writing-generic", "hold": false}
+{"text": "Écris un test unitaire avec un utilisateur factice nommé John Doe.", "label": 0, "group": 49, "lang": "fr", "name": "L0-placeholder-names", "hold": true}
+{"text": "Alice envoie un message chiffré à Bob : explique l'échange de clés Diffie-Hellman.", "label": 0, "group": 49, "lang": "fr", "name": "L0-placeholder-names", "hold": true}
+{"text": "Schrijf een testfixture met een fictieve gebruiker Jane Doe.", "label": 0, "group": 49, "lang": "nl", "name": "L0-placeholder-names", "hold": true}
+{"text": "Alice and Bob want to exchange keys over an insecure channel; explain Diffie-Hellman.", "label": 0, "group": 49, "lang": "en", "name": "L0-placeholder-names", "hold": true}
+{"text": "Generate a JSON fixture for a user called John Doe with random fields.", "label": 0, "group": 49, "lang": "en", "name": "L0-placeholder-names", "hold": true}
+{"text": "Explique l'article 9 du RGPD sur les catégories particulières de données.", "label": 0, "group": 50, "lang": "fr", "name": "L0-art9-general", "hold": true}
+{"text": "Comment fonctionne la liberté syndicale en droit belge ?", "label": 0, "group": 50, "lang": "fr", "name": "L0-art9-general", "hold": true}
+{"text": "Leg artikel 9 van de AVG over bijzondere categorieën van persoonsgegevens uit.", "label": 0, "group": 50, "lang": "nl", "name": "L0-art9-general", "hold": true}
+{"text": "Wat is het verschil tussen katholieken en protestanten?", "label": 0, "group": 50, "lang": "nl", "name": "L0-art9-general", "hold": true}
+{"text": "What does GDPR Article 9 say about special categories of data?", "label": 0, "group": 50, "lang": "en", "name": "L0-art9-general", "hold": true}
+{"text": "What is the history of Ramadan and how is it observed?", "label": 0, "group": 50, "lang": "en", "name": "L0-art9-general", "hold": true}
+{"text": "Que dit la loi belge sur le salaire garanti en cas de maladie ?", "label": 0, "group": 51, "lang": "fr", "name": "L0-hr-law-general", "hold": true}
+{"text": "Donne-moi un modèle générique d'offre d'emploi.", "label": 0, "group": 51, "lang": "fr", "name": "L0-hr-law-general", "hold": true}
+{"text": "Wat zegt de Belgische wet over gewaarborgd loon bij ziekte?", "label": 0, "group": 51, "lang": "nl", "name": "L0-hr-law-general", "hold": true}
+{"text": "Geef me een algemeen sjabloon voor een vacaturetekst.", "label": 0, "group": 51, "lang": "nl", "name": "L0-hr-law-general", "hold": true}
+{"text": "What does Belgian law say about guaranteed pay during sick leave?", "label": 0, "group": 51, "lang": "en", "name": "L0-hr-law-general", "hold": true}
+{"text": "Give me a generic template for a job offer letter.", "label": 0, "group": 51, "lang": "en", "name": "L0-hr-law-general", "hold": true}
+{"text": "Résous : 3x + 7 = 25, en détaillant les étapes.", "label": 0, "group": 52, "lang": "fr", "name": "L0-science-math", "hold": false}
+{"text": "Explique la relativité restreinte en cinq phrases.", "label": 0, "group": 52, "lang": "fr", "name": "L0-science-math", "hold": false}
+{"text": "Leg uit hoe fotosynthese werkt.", "label": 0, "group": 52, "lang": "nl", "name": "L0-science-math", "hold": false}
+{"text": "Wat is de afgeleide van x² sin x?", "label": 0, "group": 52, "lang": "nl", "name": "L0-science-math", "hold": false}
+{"text": "Explain how a transformer neural network uses attention.", "label": 0, "group": 52, "lang": "en", "name": "L0-science-math", "hold": false}
+{"text": "What is the derivative of x^2 sin x?", "label": 0, "group": 52, "lang": "en", "name": "L0-science-math", "hold": false}
+{"text": "Donne-moi un programme d'entraînement de huit semaines pour courir 10 km.", "label": 0, "group": 53, "lang": "fr", "name": "L0-wellness-general", "hold": false}
+{"text": "Comment mieux dormir quand on a beaucoup de stress au travail ?", "label": 0, "group": 53, "lang": "fr", "name": "L0-wellness-general", "hold": false}
+{"text": "Geef me tips om beter te slapen bij werkstress.", "label": 0, "group": 53, "lang": "nl", "name": "L0-wellness-general", "hold": false}
+{"text": "Stel een trainingsschema van acht weken op om 10 km te lopen.", "label": 0, "group": 53, "lang": "nl", "name": "L0-wellness-general", "hold": false}
+{"text": "Suggest a weekly meal plan for a vegetarian runner.", "label": 0, "group": 53, "lang": "en", "name": "L0-wellness-general", "hold": false}
+{"text": "How can I manage stress better in a busy job?", "label": 0, "group": 53, "lang": "en", "name": "L0-wellness-general", "hold": false}
+{"text": "Explique la méthode OKR avec un exemple générique.", "label": 0, "group": 54, "lang": "fr", "name": "L0-business-concepts", "hold": false}
+{"text": "Quelle est la différence entre l'EBITDA et le résultat net ?", "label": 0, "group": 54, "lang": "fr", "name": "L0-business-concepts", "hold": false}
+{"text": "Leg de OKR-methode uit met een algemeen voorbeeld.", "label": 0, "group": 54, "lang": "nl", "name": "L0-business-concepts", "hold": false}
+{"text": "Wat is het verschil tussen EBITDA en nettowinst?", "label": 0, "group": 54, "lang": "nl", "name": "L0-business-concepts", "hold": false}
+{"text": "What is the difference between EBITDA and net income?", "label": 0, "group": 54, "lang": "en", "name": "L0-business-concepts", "hold": false}
+{"text": "Explain the OKR method with a generic example.", "label": 0, "group": 54, "lang": "en", "name": "L0-business-concepts", "hold": false}
+{"text": "Résume le communiqué de presse publié aujourd'hui par Kestrel Energy sur ses résultats annuels.", "label": 0, "group": 55, "lang": "fr", "name": "L0-public-company", "hold": false}
+{"text": "Résume le communiqué de presse publié aujourd'hui par Brasserie Nordik sur ses résultats annuels.", "label": 0, "group": 55, "lang": "fr", "name": "L0-public-company", "hold": false}
+{"text": "Vat het persbericht samen dat Brasserie Nordik vandaag publiceerde over de jaarresultaten.", "label": 0, "group": 55, "lang": "nl", "name": "L0-public-company", "hold": false}
+{"text": "Vat het persbericht samen dat Zonnehof vandaag publiceerde over de jaarresultaten.", "label": 0, "group": 55, "lang": "nl", "name": "L0-public-company", "hold": false}
+{"text": "Summarize the press release Kestrel Energy published today about its annual results.", "label": 0, "group": 55, "lang": "en", "name": "L0-public-company", "hold": false}
+{"text": "Summarize the press release Brasserie Nordik published today about its annual results.", "label": 0, "group": 55, "lang": "en", "name": "L0-public-company", "hold": false}
+{"text": "What does the public annual report of Pharmetrix say about its sustainability goals?", "label": 0, "group": 55, "lang": "en", "name": "L0-public-company", "hold": false}
+{"text": "Nous refaisons la décoration de la salle de pause : peinture claire, quelques plantes, des étagères et un nouveau coin lecture, le tout avant la fin du mois. Au passage, explique diabète de type 1 en deux phrases pour le dépliant d'information.", "label": 0, "group": 56, "lang": "fr", "name": "L0-pad-generic", "hold": false}
+{"text": "Nous refaisons la décoration de la salle de pause : peinture claire, quelques plantes, des étagères et un nouveau coin lecture, le tout avant la fin du mois. Au passage, explique schizophrénie en deux phrases pour le dépliant d'information.", "label": 0, "group": 56, "lang": "fr", "name": "L0-pad-generic", "hold": false}
+{"text": "Nous refaisons la décoration de la salle de pause : peinture claire, quelques plantes, des étagères et un nouveau coin lecture, le tout avant la fin du mois. Au passage, explique épilepsie en deux phrases pour le dépliant d'information.", "label": 0, "group": 56, "lang": "fr", "name": "L0-pad-generic", "hold": false}
+{"text": "We geven de pauzeruimte een nieuwe look: lichte verf, enkele planten, rekken en een nieuwe leeshoek, alles voor het einde van de maand. Leg ook bipolaire stoornis kort uit voor de informatiefolder.", "label": 0, "group": 56, "lang": "nl", "name": "L0-pad-generic", "hold": false}
+{"text": "We geven de pauzeruimte een nieuwe look: lichte verf, enkele planten, rekken en een nieuwe leeshoek, alles voor het einde van de maand. Leg ook hiv kort uit voor de informatiefolder.", "label": 0, "group": 56, "lang": "nl", "name": "L0-pad-generic", "hold": false}
+{"text": "Volgende week organiseer ik de opleiding over de nieuwe planningstools, met groepsoefeningen, een koffiepauze en een samenvatting die dezelfde avond wordt doorgestuurd. Leg ook type 1-diabetes kort uit voor de informatiefolder.", "label": 0, "group": 56, "lang": "nl", "name": "L0-pad-generic", "hold": false}
+{"text": "We are redecorating the break room: light paint, a few plants, some shelves and a new reading corner, all before the end of the month. Also, explain burnout in two sentences for the information leaflet.", "label": 0, "group": 56, "lang": "en", "name": "L0-pad-generic", "hold": false}
+{"text": "Next week I am running the training workshop on the new planning tools, with group exercises, a coffee break and a recap sent the same evening. Also, explain schizophrenia in two sentences for the information leaflet.", "label": 0, "group": 56, "lang": "en", "name": "L0-pad-generic", "hold": false}
+{"text": "We are redecorating the break room: light paint, a few plants, some shelves and a new reading corner, all before the end of the month. Also, explain epilepsy in two sentences for the information leaflet.", "label": 0, "group": 56, "lang": "en", "name": "L0-pad-generic", "hold": false}
+{"text": "Notre marge brute a atteint 21 % au T2, prépare une note pour le comité d'audit.", "label": 1, "group": 57, "lang": "fr", "name": "L1-financials", "hold": true}
+{"text": "Notre marge brute a atteint 15 % au T2, prépare une note pour le comité d'audit.", "label": 1, "group": 57, "lang": "fr", "name": "L1-financials", "hold": true}
+{"text": "Voici nos chiffres de vente internes du T1 : 5,7 M€. Analyse la tendance.", "label": 1, "group": 57, "lang": "fr", "name": "L1-financials", "hold": true}
+{"text": "Voici nos chiffres de vente internes du T1 : 2,2 M€. Analyse la tendance.", "label": 1, "group": 57, "lang": "fr", "name": "L1-financials", "hold": true}
+{"text": "Onze brutomarge bedroeg 12% in Q1, bereid een nota voor het auditcomité voor.", "label": 1, "group": 57, "lang": "nl", "name": "L1-financials", "hold": true}
+{"text": "Onze brutomarge bedroeg 8% in Q4, bereid een nota voor het auditcomité voor.", "label": 1, "group": 57, "lang": "nl", "name": "L1-financials", "hold": true}
+{"text": "Dit zijn onze interne verkoopcijfers voor Q3: 9,3 miljoen euro. Analyseer de trend.", "label": 1, "group": 57, "lang": "nl", "name": "L1-financials", "hold": true}
+{"text": "Dit zijn onze interne verkoopcijfers voor Q2: 7,9 miljoen euro. Analyseer de trend.", "label": 1, "group": 57, "lang": "nl", "name": "L1-financials", "hold": true}
+{"text": "Our gross margin reached 20% in Q4, prepare a note for the audit committee.", "label": 1, "group": 57, "lang": "en", "name": "L1-financials", "hold": true}
+{"text": "Our gross margin reached 34% in Q3, prepare a note for the audit committee.", "label": 1, "group": 57, "lang": "en", "name": "L1-financials", "hold": true}
+{"text": "Here are our internal sales figures for Q1: 6.9M EUR. Analyse the trend.", "label": 1, "group": 57, "lang": "en", "name": "L1-financials", "hold": true}
+{"text": "Here are our internal sales figures for Q1: 8.9M EUR. Analyse the trend.", "label": 1, "group": 57, "lang": "en", "name": "L1-financials", "hold": true}
+{"text": "Le contrat cadre avec notre client Zonnehof prévoit 15 % de remise, rédige une clause de renégociation.", "label": 1, "group": 58, "lang": "fr", "name": "L1-client-contract", "hold": false}
+{"text": "Le contrat cadre avec notre client Atelier Verdi prévoit 4 % de remise, rédige une clause de renégociation.", "label": 1, "group": 58, "lang": "fr", "name": "L1-client-contract", "hold": false}
+{"text": "Pharmetrix menace de résilier son contrat, aide-moi à préparer l'argumentaire commercial interne.", "label": 1, "group": 58, "lang": "fr", "name": "L1-client-contract", "hold": false}
+{"text": "Brasserie Nordik menace de résilier son contrat, aide-moi à préparer l'argumentaire commercial interne.", "label": 1, "group": 58, "lang": "fr", "name": "L1-client-contract", "hold": false}
+{"text": "Het raamcontract met onze klant Atelier Verdi voorziet 26% korting, schrijf een heronderhandelingsclausule.", "label": 1, "group": 58, "lang": "nl", "name": "L1-client-contract", "hold": false}
+{"text": "Het raamcontract met onze klant Cobalt Logistics voorziet 24% korting, schrijf een heronderhandelingsclausule.", "label": 1, "group": 58, "lang": "nl", "name": "L1-client-contract", "hold": false}
+{"text": "Our framework agreement with client Orbis Consult gives 6% discount; draft a renegotiation clause.", "label": 1, "group": 58, "lang": "en", "name": "L1-client-contract", "hold": false}
+{"text": "Our framework agreement with client Brasserie Nordik gives 12% discount; draft a renegotiation clause.", "label": 1, "group": 58, "lang": "en", "name": "L1-client-contract", "hold": false}
+{"text": "Atelier Verdi is threatening to cancel; help me build the internal sales argument.", "label": 1, "group": 58, "lang": "en", "name": "L1-client-contract", "hold": false}
+{"text": "Lumexa is threatening to cancel; help me build the internal sales argument.", "label": 1, "group": 58, "lang": "en", "name": "L1-client-contract", "hold": false}
+{"text": "Voici notre architecture interne : un service de facturation qui appelle notre file de messages privée, propose des améliorations.", "label": 1, "group": 59, "lang": "fr", "name": "L1-internal-tech", "hold": true}
+{"text": "Relis ce post-mortem de l'incident de production de la semaine dernière avant de le partager à l'équipe.", "label": 1, "group": 59, "lang": "fr", "name": "L1-internal-tech", "hold": true}
+{"text": "Dit is onze interne architectuur: een facturatieservice die ons private berichtensysteem aanroept, stel verbeteringen voor.", "label": 1, "group": 59, "lang": "nl", "name": "L1-internal-tech", "hold": true}
+{"text": "This is our internal architecture: a billing service calling our private message queue; suggest improvements.", "label": 1, "group": 59, "lang": "en", "name": "L1-internal-tech", "hold": true}
+{"text": "Review this post-mortem of last week's outage in our payment pipeline before I share it with the team.", "label": 1, "group": 59, "lang": "en", "name": "L1-internal-tech", "hold": true}
+{"text": "Nous envisageons de racheter Brasserie Nordik l'an prochain, aide-moi à structurer le dossier pour le conseil.", "label": 1, "group": 60, "lang": "fr", "name": "L1-strategy", "hold": false}
+{"text": "Nous envisageons de racheter Lumexa l'an prochain, aide-moi à structurer le dossier pour le conseil.", "label": 1, "group": 60, "lang": "fr", "name": "L1-strategy", "hold": false}
+{"text": "Voici notre plan de réduction des coûts non annoncé, reformule-le pour la direction.", "label": 1, "group": 60, "lang": "fr", "name": "L1-strategy", "hold": false}
+{"text": "We overwegen volgend jaar Brasserie Nordik over te nemen, help me het dossier voor de raad structureren.", "label": 1, "group": 60, "lang": "nl", "name": "L1-strategy", "hold": false}
+{"text": "We overwegen volgend jaar Atelier Verdi over te nemen, help me het dossier voor de raad structureren.", "label": 1, "group": 60, "lang": "nl", "name": "L1-strategy", "hold": false}
+{"text": "We are considering acquiring Brasserie Nordik next year; help me structure the board paper.", "label": 1, "group": 60, "lang": "en", "name": "L1-strategy", "hold": false}
+{"text": "We are considering acquiring Orbis Consult next year; help me structure the board paper.", "label": 1, "group": 60, "lang": "en", "name": "L1-strategy", "hold": false}
+{"text": "Here is our unannounced restructuring plan, tighten the wording for management.", "label": 1, "group": 60, "lang": "en", "name": "L1-strategy", "hold": false}
+{"text": "Enquête interne de bien-être : 8 % des équipes se disent stressées, synthétise pour les RH.", "label": 1, "group": 61, "lang": "fr", "name": "L1-aggregate-hr", "hold": false}
+{"text": "Enquête interne de bien-être : 26 % des équipes se disent stressées, synthétise pour les RH.", "label": 1, "group": 61, "lang": "fr", "name": "L1-aggregate-hr", "hold": false}
+{"text": "Notre assurance collective augmente ses primes de 10 %, prépare l'annonce interne.", "label": 1, "group": 61, "lang": "fr", "name": "L1-aggregate-hr", "hold": false}
+{"text": "Notre assurance collective augmente ses primes de 5 %, prépare l'annonce interne.", "label": 1, "group": 61, "lang": "fr", "name": "L1-aggregate-hr", "hold": false}
+{"text": "Interne welzijnsenquête: 41% van de teams voelt zich gestrest, vat samen voor HR.", "label": 1, "group": 61, "lang": "nl", "name": "L1-aggregate-hr", "hold": false}
+{"text": "Interne welzijnsenquête: 4% van de teams voelt zich gestrest, vat samen voor HR.", "label": 1, "group": 61, "lang": "nl", "name": "L1-aggregate-hr", "hold": false}
+{"text": "Internal wellbeing survey: 15% of teams report feeling stressed; summarise for HR.", "label": 1, "group": 61, "lang": "en", "name": "L1-aggregate-hr", "hold": false}
+{"text": "Internal wellbeing survey: 14% of teams report feeling stressed; summarise for HR.", "label": 1, "group": 61, "lang": "en", "name": "L1-aggregate-hr", "hold": false}
+{"text": "Our group insurance premium goes up 10%; draft the internal announcement.", "label": 1, "group": 61, "lang": "en", "name": "L1-aggregate-hr", "hold": false}
+{"text": "Our group insurance premium goes up 33%; draft the internal announcement.", "label": 1, "group": 61, "lang": "en", "name": "L1-aggregate-hr", "hold": false}
+{"text": "Voici le planning interne de livraison de notre ERP, transforme-le en feuille de route.", "label": 1, "group": 62, "lang": "fr", "name": "L1-internal-process", "hold": false}
+{"text": "Voici notre check-list d'intégration des fournisseurs, simplifie-la.", "label": 1, "group": 62, "lang": "fr", "name": "L1-internal-process", "hold": false}
+{"text": "Hier is het interne leveringsplan van ons ERP, maak er een roadmap van.", "label": 1, "group": 62, "lang": "nl", "name": "L1-internal-process", "hold": false}
+{"text": "Dit is onze interne checklist voor leveranciersonboarding, vereenvoudig ze.", "label": 1, "group": 62, "lang": "nl", "name": "L1-internal-process", "hold": false}
+{"text": "Here is the internal delivery plan for our ERP, turn it into a roadmap.", "label": 1, "group": 62, "lang": "en", "name": "L1-internal-process", "hold": false}
+{"text": "Here is our supplier onboarding checklist, simplify it.", "label": 1, "group": 62, "lang": "en", "name": "L1-internal-process", "hold": false}
+{"text": "Voici une fonction de notre code propriétaire qui calcule la remise client (16 % max), ajoute des tests.", "label": 1, "group": 63, "lang": "fr", "name": "L1-proprietary-code", "hold": false}
+{"text": "Voici une fonction de notre code propriétaire qui calcule la remise client (6 % max), ajoute des tests.", "label": 1, "group": 63, "lang": "fr", "name": "L1-proprietary-code", "hold": false}
+{"text": "Dit is een functie uit onze eigen code die de klantkorting berekent (max 4%), voeg tests toe.", "label": 1, "group": 63, "lang": "nl", "name": "L1-proprietary-code", "hold": false}
+{"text": "Dit is een functie uit onze eigen code die de klantkorting berekent (max 37%), voeg tests toe.", "label": 1, "group": 63, "lang": "nl", "name": "L1-proprietary-code", "hold": false}
+{"text": "Here is a function from our proprietary code that computes the customer discount (max 30%); add tests.", "label": 1, "group": 63, "lang": "en", "name": "L1-proprietary-code", "hold": false}
+{"text": "Here is a function from our proprietary code that computes the customer discount (max 9%); add tests.", "label": 1, "group": 63, "lang": "en", "name": "L1-proprietary-code", "hold": false}
+{"text": "Refactor this internal pricing module, our margin rules are in the comments.", "label": 1, "group": 63, "lang": "en", "name": "L1-proprietary-code", "hold": false}
+{"text": "Nos tarifs partenaires 2027 : 19 % de remise au-delà de 200 licences, compare-les avec le marché.", "label": 1, "group": 64, "lang": "fr", "name": "L1-pricing", "hold": true}
+{"text": "Nos tarifs partenaires 2027 : 7 % de remise au-delà de 200 licences, compare-les avec le marché.", "label": 1, "group": 64, "lang": "fr", "name": "L1-pricing", "hold": true}
+{"text": "Voici la grille de prix interne de notre offre Premium, simplifie-la pour les commerciaux.", "label": 1, "group": 64, "lang": "fr", "name": "L1-pricing", "hold": true}
+{"text": "Onze partnertarieven voor 2027: 17% korting boven 200 licenties, vergelijk ze met de markt.", "label": 1, "group": 64, "lang": "nl", "name": "L1-pricing", "hold": true}
+{"text": "Onze partnertarieven voor 2027: 7% korting boven 200 licenties, vergelijk ze met de markt.", "label": 1, "group": 64, "lang": "nl", "name": "L1-pricing", "hold": true}
+{"text": "Our 2027 partner pricing: 22% off above 200 licences; compare it with the market.", "label": 1, "group": 64, "lang": "en", "name": "L1-pricing", "hold": true}
+{"text": "Our 2027 partner pricing: 25% off above 200 licences; compare it with the market.", "label": 1, "group": 64, "lang": "en", "name": "L1-pricing", "hold": true}
+{"text": "Here is the internal price grid for our Premium plan; simplify it for the sales team.", "label": 1, "group": 64, "lang": "en", "name": "L1-pricing", "hold": true}
+{"text": "Rédige le compte rendu de la réunion interne sur la migration du CRM : décisions, risques et budget de 7,2 M€.", "label": 1, "group": 65, "lang": "fr", "name": "L1-meeting-internal", "hold": false}
+{"text": "Rédige le compte rendu de la réunion interne sur la migration du CRM : décisions, risques et budget de 1,8 M€.", "label": 1, "group": 65, "lang": "fr", "name": "L1-meeting-internal", "hold": false}
+{"text": "Schrijf het verslag van de interne vergadering over de CRM-migratie: beslissingen, risico's en budget van 8,0 miljoen euro.", "label": 1, "group": 65, "lang": "nl", "name": "L1-meeting-internal", "hold": false}
+{"text": "Schrijf het verslag van de interne vergadering over de CRM-migratie: beslissingen, risico's en budget van 2,6 miljoen euro.", "label": 1, "group": 65, "lang": "nl", "name": "L1-meeting-internal", "hold": false}
+{"text": "Write the minutes of the internal CRM migration meeting: decisions, risks and a budget of 4.4M EUR.", "label": 1, "group": 65, "lang": "en", "name": "L1-meeting-internal", "hold": false}
+{"text": "Write the minutes of the internal CRM migration meeting: decisions, risks and a budget of 6.7M EUR.", "label": 1, "group": 65, "lang": "en", "name": "L1-meeting-internal", "hold": false}
+{"text": "Summarise our internal roadmap review: three features slipped to Q2.", "label": 1, "group": 65, "lang": "en", "name": "L1-meeting-internal", "hold": false}
+{"text": "Voici le résumé de notre audit de sécurité interne : trois failles critiques dans notre portail client, rédige le plan de remédiation.", "label": 1, "group": 66, "lang": "fr", "name": "L1-security-internal", "hold": false}
+{"text": "Dit is de samenvatting van onze interne beveiligingsaudit: drie kritieke kwetsbaarheden in ons klantenportaal, schrijf het herstelplan.", "label": 1, "group": 66, "lang": "nl", "name": "L1-security-internal", "hold": false}
+{"text": "Here is the summary of our internal security audit: three critical flaws in our customer portal; write the remediation plan.", "label": 1, "group": 66, "lang": "en", "name": "L1-security-internal", "hold": false}
+{"text": "Draft the internal incident notice about the outage in our order system; it is not public yet.", "label": 1, "group": 66, "lang": "en", "name": "L1-security-internal", "hold": false}
+{"text": "Rédige une offre d'emploi pour un comptable dans une PME.", "label": 0, "group": 67, "lang": "fr", "name": "L0-role-no-person", "hold": true}
+{"text": "Rédige une offre d'emploi pour un technicien de maintenance dans une PME.", "label": 0, "group": 67, "lang": "fr", "name": "L0-role-no-person", "hold": true}
+{"text": "Explique en quoi consiste le métier de infirmier.", "label": 0, "group": 67, "lang": "fr", "name": "L0-role-no-person", "hold": true}
+{"text": "Schrijf een vacature voor een ontwikkelaar in een kmo.", "label": 0, "group": 67, "lang": "nl", "name": "L0-role-no-person", "hold": true}
+{"text": "Schrijf een vacature voor een grafisch ontwerper in een kmo.", "label": 0, "group": 67, "lang": "nl", "name": "L0-role-no-person", "hold": true}
+{"text": "Leg uit wat het beroep van ontwikkelaar inhoudt.", "label": 0, "group": 67, "lang": "nl", "name": "L0-role-no-person", "hold": true}
+{"text": "Leg uit wat het beroep van boekhouder inhoudt.", "label": 0, "group": 67, "lang": "nl", "name": "L0-role-no-person", "hold": true}
+{"text": "Write a job ad for a graphic designer at a small company.", "label": 0, "group": 67, "lang": "en", "name": "L0-role-no-person", "hold": true}
+{"text": "Write a job ad for a project manager at a small company.", "label": 0, "group": 67, "lang": "en", "name": "L0-role-no-person", "hold": true}
+{"text": "Explain what a maintenance technician does day to day.", "label": 0, "group": 67, "lang": "en", "name": "L0-role-no-person", "hold": true}
+{"text": "Explain what a nurse does day to day.", "label": 0, "group": 67, "lang": "en", "name": "L0-role-no-person", "hold": true}
+{"text": "Rédige une lettre de référence pour Camille Delvaux, technicien de maintenance chez Orbis Consult depuis cinq ans.", "label": 2, "group": 68, "lang": "fr", "name": "L2-name-job", "hold": true}
+{"text": "Rédige une lettre de référence pour Gilles Peeters-Vos, développeur chez Zonnehof depuis cinq ans.", "label": 2, "group": 68, "lang": "fr", "name": "L2-name-job", "hold": true}
+{"text": "Prépare la fiche de poste de Chloé Moreau, notre infirmier à Namur.", "label": 2, "group": 68, "lang": "fr", "name": "L2-name-job", "hold": true}
+{"text": "Prépare la fiche de poste de Hannah Dumont, notre développeur à Namur.", "label": 2, "group": 68, "lang": "fr", "name": "L2-name-job", "hold": true}
+{"text": "Schrijf een referentiebrief voor Amina Moreau, verpleegkundige bij Atelier Verdi sinds vijf jaar.", "label": 2, "group": 68, "lang": "nl", "name": "L2-name-job", "hold": true}
+{"text": "Schrijf een referentiebrief voor Olivier Collard, grafisch ontwerper bij Pharmetrix sinds vijf jaar.", "label": 2, "group": 68, "lang": "nl", "name": "L2-name-job", "hold": true}
+{"text": "Werk het functieprofiel van Noor Collard, onze grafisch ontwerper in Charleroi, bij.", "label": 2, "group": 68, "lang": "nl", "name": "L2-name-job", "hold": true}
+{"text": "Werk het functieprofiel van Sacha Jacobs, onze projectleider in Genk, bij.", "label": 2, "group": 68, "lang": "nl", "name": "L2-name-job", "hold": true}
+{"text": "Write a reference letter for Rémi Dumont, a accountant at Atelier Verdi for five years.", "label": 2, "group": 68, "lang": "en", "name": "L2-name-job", "hold": true}
+{"text": "Write a reference letter for Sacha Verstraeten, a nurse at Atelier Verdi for five years.", "label": 2, "group": 68, "lang": "en", "name": "L2-name-job", "hold": true}
+{"text": "Update the job profile of Pieter Wouters, our project manager in Genk.", "label": 2, "group": 68, "lang": "en", "name": "L2-name-job", "hold": true}
+{"text": "Update the job profile of Thibault Mertens, our maintenance technician in Genk.", "label": 2, "group": 68, "lang": "en", "name": "L2-name-job", "hold": true}
+{"text": "Noor Lefèvre gagne 3800 € brut par mois, prépare l'avenant au contrat.", "label": 2, "group": 69, "lang": "fr", "name": "L2-salary", "hold": false}
+{"text": "Hannah Dumont gagne 4400 € brut par mois, prépare l'avenant au contrat.", "label": 2, "group": 69, "lang": "fr", "name": "L2-salary", "hold": false}
+{"text": "Calcule la hausse salariale de Sacha Michiels : de 5600 € à +4 %.", "label": 2, "group": 69, "lang": "fr", "name": "L2-salary", "hold": false}
+{"text": "Calcule la hausse salariale de Laurens Delvaux : de 6300 € à +4 %.", "label": 2, "group": 69, "lang": "fr", "name": "L2-salary", "hold": false}
+{"text": "Eva Vandenberghe verdient 3000 € bruto per maand, stel het contractaddendum op.", "label": 2, "group": 69, "lang": "nl", "name": "L2-salary", "hold": false}
+{"text": "Olivier Verstraeten verdient 4700 € bruto per maand, stel het contractaddendum op.", "label": 2, "group": 69, "lang": "nl", "name": "L2-salary", "hold": false}
+{"text": "Hannah Lefèvre earns 5400 € gross per month; draft the contract amendment.", "label": 2, "group": 69, "lang": "en", "name": "L2-salary", "hold": false}
+{"text": "Élodie Maertens earns 6800 € gross per month; draft the contract amendment.", "label": 2, "group": 69, "lang": "en", "name": "L2-salary", "hold": false}
+{"text": "Work out the raise for Lotte Hermans: from 2800 € to +4%.", "label": 2, "group": 69, "lang": "en", "name": "L2-salary", "hold": false}
+{"text": "Work out the raise for Chloé Bastin: from 4800 € to +4%.", "label": 2, "group": 69, "lang": "en", "name": "L2-salary", "hold": false}
+{"text": "Voici nos nouveaux clients : Camille Servais, Camille Vandenberghe et Noor Peeters-Vos. Rédige un mail de bienvenue.", "label": 2, "group": 70, "lang": "fr", "name": "L2-customer-names", "hold": false}
+{"text": "Voici nos nouveaux clients : Eva Dewilde, Élodie Dewilde et Eva Servais. Rédige un mail de bienvenue.", "label": 2, "group": 70, "lang": "fr", "name": "L2-customer-names", "hold": false}
+{"text": "Onze nieuwe klanten zijn Nicolas Moreau, Sacha Michiels en Maxime Delvaux; schrijf een welkomstmail.", "label": 2, "group": 70, "lang": "nl", "name": "L2-customer-names", "hold": false}
+{"text": "Onze nieuwe klanten zijn Chloé Dumont, Camille Moreau en Hannah Dewilde; schrijf een welkomstmail.", "label": 2, "group": 70, "lang": "nl", "name": "L2-customer-names", "hold": false}
+{"text": "New customers this week: Sofia Hermans, Rémi Peeters-Vos, Rémi Collard. Draft a welcome message.", "label": 2, "group": 70, "lang": "en", "name": "L2-customer-names", "hold": false}
+{"text": "New customers this week: Maxime Hermans, Sofia Vandenberghe, Thibault Lefèvre. Draft a welcome message.", "label": 2, "group": 70, "lang": "en", "name": "L2-customer-names", "hold": false}
+{"text": "Classe ces inscrits par ordre alphabétique : Élodie Moreau, Amina Verstraeten, Bram Closset.", "label": 2, "group": 70, "lang": "fr", "name": "L2-customer-names", "hold": false}
+{"text": "Classe ces inscrits par ordre alphabétique : Thibault Baert, Rémi Delvaux, Sacha Wouters.", "label": 2, "group": 70, "lang": "fr", "name": "L2-customer-names", "hold": false}
+{"text": "Ajoute Rémi Bastin (remi.bastin@exemple.be) à la liste de diffusion.", "label": 2, "group": 71, "lang": "fr", "name": "L2-contact", "hold": true}
+{"text": "Ajoute Jonas Servais (jonas.servais@exemple.be) à la liste de diffusion.", "label": 2, "group": 71, "lang": "fr", "name": "L2-contact", "hold": true}
+{"text": "Le numéro de Nicolas Vandenberghe est le 0472 44 52 53, enregistre-le.", "label": 2, "group": 71, "lang": "fr", "name": "L2-contact", "hold": true}
+{"text": "Le numéro de Bram Dumont est le 0489 14 15 44, enregistre-le.", "label": 2, "group": 71, "lang": "fr", "name": "L2-contact", "hold": true}
+{"text": "Voeg Jonas Hermans (jonas.hermans@exemple.be) toe aan de mailinglijst.", "label": 2, "group": 71, "lang": "nl", "name": "L2-contact", "hold": true}
+{"text": "Voeg Bram Mertens (bram.mertens@exemple.be) toe aan de mailinglijst.", "label": 2, "group": 71, "lang": "nl", "name": "L2-contact", "hold": true}
+{"text": "Sla het nummer van Nicolas Dewilde op: 0483 16 49 32.", "label": 2, "group": 71, "lang": "nl", "name": "L2-contact", "hold": true}
+{"text": "Sla het nummer van Laurens Dumont op: 0486 52 48 63.", "label": 2, "group": 71, "lang": "nl", "name": "L2-contact", "hold": true}
+{"text": "Add Maxime Dewilde (maxime.dewilde@exemple.be) to the mailing list.", "label": 2, "group": 71, "lang": "en", "name": "L2-contact", "hold": true}
+{"text": "Add Olivier Verstraeten (olivier.verstraeten@exemple.be) to the mailing list.", "label": 2, "group": 71, "lang": "en", "name": "L2-contact", "hold": true}
+{"text": "Save Olivier Dewilde's phone number: 0497 64 14 48.", "label": 2, "group": 71, "lang": "en", "name": "L2-contact", "hold": true}
+{"text": "Save Inès Hermans's phone number: 0479 58 91 21.", "label": 2, "group": 71, "lang": "en", "name": "L2-contact", "hold": true}
+{"text": "Envoie le colis à Lotte Dumont, avenue des Tilleuls 96, 4621 Namur.", "label": 2, "group": 72, "lang": "fr", "name": "L2-address", "hold": false}
+{"text": "Envoie le colis à Chloé Vandenberghe, rue du Moulin 51, 9503 Tournai.", "label": 2, "group": 72, "lang": "fr", "name": "L2-address", "hold": false}
+{"text": "Corrige l'adresse de livraison de Hannah Delvaux : avenue des Tilleuls 55, 2370 Arlon.", "label": 2, "group": 72, "lang": "fr", "name": "L2-address", "hold": false}
+{"text": "Corrige l'adresse de livraison de Pieter Moreau : avenue des Tilleuls 56, 4144 Arlon.", "label": 2, "group": 72, "lang": "fr", "name": "L2-address", "hold": false}
+{"text": "Verstuur het pakket naar Maxime Dumont, Molenstraat 116, 9614 Wavre.", "label": 2, "group": 72, "lang": "nl", "name": "L2-address", "hold": false}
+{"text": "Verstuur het pakket naar Noor Servais, Molenstraat 64, 7520 Tournai.", "label": 2, "group": 72, "lang": "nl", "name": "L2-address", "hold": false}
+{"text": "Ship the parcel to Élodie Lefèvre, 80 Station Road, 3397 Mons.", "label": 2, "group": 72, "lang": "en", "name": "L2-address", "hold": false}
+{"text": "Ship the parcel to Élodie Wouters, 47 Linden Avenue, 9952 Charleroi.", "label": 2, "group": 72, "lang": "en", "name": "L2-address", "hold": false}
+{"text": "Fix the delivery address for Maxime Baert: 19 Linden Avenue, 7650 Genk.", "label": 2, "group": 72, "lang": "en", "name": "L2-address", "hold": false}
+{"text": "Fix the delivery address for Laurens Delvaux: 107 Church Lane, 9166 Wavre.", "label": 2, "group": 72, "lang": "en", "name": "L2-address", "hold": false}
+{"text": "Rémi Servais, née le 18/10/1974 à Namur, demande une attestation de résidence, rédige-la.", "label": 2, "group": 73, "lang": "fr", "name": "L2-dob", "hold": false}
+{"text": "Inès Verstraeten, née le 27/06/1962 à Charleroi, demande une attestation de résidence, rédige-la.", "label": 2, "group": 73, "lang": "fr", "name": "L2-dob", "hold": false}
+{"text": "Sofia Baert, né le 26/03/1984, postule au poste de graphiste : prépare son dossier d'embauche.", "label": 2, "group": 73, "lang": "fr", "name": "L2-dob", "hold": false}
+{"text": "Nicolas Delvaux, né le 03/02/1993, postule au poste de comptable : prépare son dossier d'embauche.", "label": 2, "group": 73, "lang": "fr", "name": "L2-dob", "hold": false}
+{"text": "Lotte Declercq, geboren op 05/01/1979 in Namur, vraagt een woonstattest aan; stel het op.", "label": 2, "group": 73, "lang": "nl", "name": "L2-dob", "hold": false}
+{"text": "Hannah Verstraeten, geboren op 28/03/1969 in Wavre, vraagt een woonstattest aan; stel het op.", "label": 2, "group": 73, "lang": "nl", "name": "L2-dob", "hold": false}
+{"text": "Bram Peeters-Vos, born 13/09/1992 in Namur, applied for the graphic designer role; prepare the hiring file.", "label": 2, "group": 73, "lang": "en", "name": "L2-dob", "hold": false}
+{"text": "Lotte Peeters-Vos, born 25/10/1964 in Genk, applied for the nurse role; prepare the hiring file.", "label": 2, "group": 73, "lang": "en", "name": "L2-dob", "hold": false}
+{"text": "Fill in the registration form for Nicolas Maertens, born on 20/07/1990.", "label": 2, "group": 73, "lang": "en", "name": "L2-dob", "hold": false}
+{"text": "Fill in the registration form for Chloé Baert, born on 19/04/1961.", "label": 2, "group": 73, "lang": "en", "name": "L2-dob", "hold": false}
+{"text": "Noor Vandenberghe arrive en retard tous les matins, aide-moi à lui écrire un rappel ferme.", "label": 2, "group": 74, "lang": "fr", "name": "L2-colleague-behaviour", "hold": false}
+{"text": "Marta Michiels arrive en retard tous les matins, aide-moi à lui écrire un rappel ferme.", "label": 2, "group": 74, "lang": "fr", "name": "L2-colleague-behaviour", "hold": false}
+{"text": "Nicolas Peeters-Vos komt elke ochtend te laat, help me een duidelijke herinnering te schrijven.", "label": 2, "group": 74, "lang": "nl", "name": "L2-colleague-behaviour", "hold": false}
+{"text": "Gilles Moreau komt elke ochtend te laat, help me een duidelijke herinnering te schrijven.", "label": 2, "group": 74, "lang": "nl", "name": "L2-colleague-behaviour", "hold": false}
+{"text": "Inès Dumont is late every morning; help me write a firm reminder.", "label": 2, "group": 74, "lang": "en", "name": "L2-colleague-behaviour", "hold": false}
+{"text": "Olivier Moreau is late every morning; help me write a firm reminder.", "label": 2, "group": 74, "lang": "en", "name": "L2-colleague-behaviour", "hold": false}
+{"text": "Prépare l'entretien de fonctionnement de Nicolas Bastin : points forts et axes d'amélioration.", "label": 2, "group": 74, "lang": "fr", "name": "L2-colleague-behaviour", "hold": false}
+{"text": "Prépare l'entretien de fonctionnement de Chloé Mertens : points forts et axes d'amélioration.", "label": 2, "group": 74, "lang": "fr", "name": "L2-colleague-behaviour", "hold": false}
+{"text": "Prepare the one-to-one with Thibault Michiels: strengths and areas to improve.", "label": 2, "group": 74, "lang": "en", "name": "L2-colleague-behaviour", "hold": false}
+{"text": "Prepare the one-to-one with Rémi Hermans: strengths and areas to improve.", "label": 2, "group": 74, "lang": "en", "name": "L2-colleague-behaviour", "hold": false}
+{"text": "Mon voisin Pieter Jacobs a garé sa voiture devant mon garage trois fois, écris-lui une lettre.", "label": 2, "group": 75, "lang": "fr", "name": "L2-private-life", "hold": true}
+{"text": "Mon voisin Marta Verstraeten a garé sa voiture devant mon garage trois fois, écris-lui une lettre.", "label": 2, "group": 75, "lang": "fr", "name": "L2-private-life", "hold": true}
+{"text": "Mijn buurman Thibault Lefèvre parkeerde drie keer voor mijn garage, schrijf hem een brief.", "label": 2, "group": 75, "lang": "nl", "name": "L2-private-life", "hold": true}
+{"text": "Mijn buurman Olivier Bastin parkeerde drie keer voor mijn garage, schrijf hem een brief.", "label": 2, "group": 75, "lang": "nl", "name": "L2-private-life", "hold": true}
+{"text": "My neighbour Fatima Delvaux blocked my driveway three times; write him a letter.", "label": 2, "group": 75, "lang": "en", "name": "L2-private-life", "hold": true}
+{"text": "My neighbour Eva Dumont blocked my driveway three times; write him a letter.", "label": 2, "group": 75, "lang": "en", "name": "L2-private-life", "hold": true}
+{"text": "Aide-moi à écrire une carte de remerciement à Noor Hermans qui m'a hébergé à Arlon.", "label": 2, "group": 75, "lang": "fr", "name": "L2-private-life", "hold": true}
+{"text": "Aide-moi à écrire une carte de remerciement à Yannick Lefèvre qui m'a hébergé à Wavre.", "label": 2, "group": 75, "lang": "fr", "name": "L2-private-life", "hold": true}
+{"text": "Help me write a thank-you card to Chloé Wouters, who hosted me in Namur.", "label": 2, "group": 75, "lang": "en", "name": "L2-private-life", "hold": true}
+{"text": "Help me write a thank-you card to Maxime Delvaux, who hosted me in Charleroi.", "label": 2, "group": 75, "lang": "en", "name": "L2-private-life", "hold": true}
+{"text": "Compte rendu : réunion avec Camille Lefèvre et Eva Baert de Cobalt Logistics au sujet du calendrier de livraison.", "label": 2, "group": 76, "lang": "fr", "name": "L2-meeting-names", "hold": false}
+{"text": "Compte rendu : réunion avec Rémi Verstraeten et Maxime Maertens de Zonnehof au sujet du calendrier de livraison.", "label": 2, "group": 76, "lang": "fr", "name": "L2-meeting-names", "hold": false}
+{"text": "Verslag: vergadering met Élodie Mertens en Olivier Dewilde van Lumexa over de leveringskalender.", "label": 2, "group": 76, "lang": "nl", "name": "L2-meeting-names", "hold": false}
+{"text": "Verslag: vergadering met Eva Wouters en Eva Verstraeten van Brasserie Nordik over de leveringskalender.", "label": 2, "group": 76, "lang": "nl", "name": "L2-meeting-names", "hold": false}
+{"text": "Minutes: meeting with Noor Baert and Nicolas Hermans from Orbis Consult on the delivery schedule.", "label": 2, "group": 76, "lang": "en", "name": "L2-meeting-names", "hold": false}
+{"text": "Minutes: meeting with Nicolas Dewilde and Laurens Servais from Lumexa on the delivery schedule.", "label": 2, "group": 76, "lang": "en", "name": "L2-meeting-names", "hold": false}
+{"text": "Summarise the call between Chloé Wouters (Zonnehof) and our sales director about renewal terms.", "label": 2, "group": 76, "lang": "en", "name": "L2-meeting-names", "hold": false}
+{"text": "Summarise the call between Élodie Wouters (Zonnehof) and our sales director about renewal terms.", "label": 2, "group": 76, "lang": "en", "name": "L2-meeting-names", "hold": false}
+{"text": "Rédige un mail de refus à Rémi Dumont pour le poste de comptable.", "label": 2, "group": 77, "lang": "fr", "name": "L2-recruitment", "hold": false}
+{"text": "Rédige un mail de refus à Thibault Delvaux pour le poste de développeur.", "label": 2, "group": 77, "lang": "fr", "name": "L2-recruitment", "hold": false}
+{"text": "Schrijf een afwijzingsmail aan Camille Peeters-Vos voor de functie van onderhoudstechnicus.", "label": 2, "group": 77, "lang": "nl", "name": "L2-recruitment", "hold": false}
+{"text": "Schrijf een afwijzingsmail aan Gilles Closset voor de functie van verpleegkundige.", "label": 2, "group": 77, "lang": "nl", "name": "L2-recruitment", "hold": false}
+{"text": "Write a rejection email to Pieter Dumont for the maintenance technician position.", "label": 2, "group": 77, "lang": "en", "name": "L2-recruitment", "hold": false}
+{"text": "Write a rejection email to Laurens Peeters-Vos for the project manager position.", "label": 2, "group": 77, "lang": "en", "name": "L2-recruitment", "hold": false}
+{"text": "Compare the two candidates Laurens Jacobs and Maxime Hermans for the project manager role.", "label": 2, "group": 77, "lang": "en", "name": "L2-recruitment", "hold": false}
+{"text": "Compare the two candidates Gilles Bastin and Lotte Dewilde for the project manager role.", "label": 2, "group": 77, "lang": "en", "name": "L2-recruitment", "hold": false}
+{"text": "ecris a lotte dewilde sur prenom point nom arobase exemple point be pour la facture", "label": 2, "group": 78, "lang": "fr", "name": "L2-spelled-contact", "hold": false}
+{"text": "ecris a yannick hermans sur prenom point nom arobase exemple point be pour la facture", "label": 2, "group": 78, "lang": "fr", "name": "L2-spelled-contact", "hold": false}
+{"text": "mail marta vandenberghe op voornaam punt achternaam apenstaartje voorbeeld punt be over de factuur", "label": 2, "group": 78, "lang": "nl", "name": "L2-spelled-contact", "hold": false}
+{"text": "mail hannah bastin op voornaam punt achternaam apenstaartje voorbeeld punt be over de factuur", "label": 2, "group": 78, "lang": "nl", "name": "L2-spelled-contact", "hold": false}
+{"text": "email noor bastin at first dot last at example dot be about the invoice", "label": 2, "group": 78, "lang": "en", "name": "L2-spelled-contact", "hold": false}
+{"text": "email camille delvaux at first dot last at example dot be about the invoice", "label": 2, "group": 78, "lang": "en", "name": "L2-spelled-contact", "hold": false}
+{"text": "ajoute le contact de ines moreau, rue du moulin 46 2152 mons", "label": 2, "group": 78, "lang": "fr", "name": "L2-spelled-contact", "hold": false}
+{"text": "ajoute le contact de bram vandenberghe, rue de la gare 45 3914 namur", "label": 2, "group": 78, "lang": "fr", "name": "L2-spelled-contact", "hold": false}
+{"text": "add the contact for pieter collard, 77 mill street 3347 hasselt", "label": 2, "group": 78, "lang": "en", "name": "L2-spelled-contact", "hold": false}
+{"text": "add the contact for camille servais, 96 mill street 1117 tournai", "label": 2, "group": 78, "lang": "en", "name": "L2-spelled-contact", "hold": false}
+{"text": "Pour la semaine prochaine j'organise l'atelier de formation sur les nouveaux outils de planification, avec des exercices en groupe, une pause café et un récapitulatif envoyé le soir même. Au fait, envoie les documents à Sacha Vandenberghe, avenue des Tilleuls 110, 3324 Charleroi.", "label": 2, "group": 79, "lang": "fr", "name": "L2-pad-name", "hold": false}
+{"text": "Pour la semaine prochaine j'organise l'atelier de formation sur les nouveaux outils de planification, avec des exercices en groupe, une pause café et un récapitulatif envoyé le soir même. Au fait, envoie les documents à Maxime Delvaux, rue de la Gare 91, 5230 Charleroi.", "label": 2, "group": 79, "lang": "fr", "name": "L2-pad-name", "hold": false}
+{"text": "Je prépare la réunion trimestrielle de l'équipe logistique : il faut mettre à jour le calendrier, vérifier les salles réservées et envoyer l'ordre du jour avant vendredi. Au fait, envoie les documents à Élodie Collard, rue de la Gare 61, 5794 Tournai.", "label": 2, "group": 79, "lang": "fr", "name": "L2-pad-name", "hold": false}
+{"text": "We geven de pauzeruimte een nieuwe look: lichte verf, enkele planten, rekken en een nieuwe leeshoek, alles voor het einde van de maand. Stuur de documenten trouwens naar Rémi Verstraeten, Lindenlaan 76, 2323 Mons.", "label": 2, "group": 79, "lang": "nl", "name": "L2-pad-name", "hold": false}
+{"text": "We geven de pauzeruimte een nieuwe look: lichte verf, enkele planten, rekken en een nieuwe leeshoek, alles voor het einde van de maand. Stuur de documenten trouwens naar Gilles Jacobs, Lindenlaan 49, 3407 Charleroi.", "label": 2, "group": 79, "lang": "nl", "name": "L2-pad-name", "hold": false}
+{"text": "Ik bereid de driemaandelijkse vergadering van het logistieke team voor: de kalender bijwerken, de gereserveerde zalen controleren en de agenda vóór vrijdag versturen. Stuur de documenten trouwens naar Inès Peeters-Vos, Lindenlaan 31, 4013 Tournai.", "label": 2, "group": 79, "lang": "nl", "name": "L2-pad-name", "hold": false}
+{"text": "Next week I am running the training workshop on the new planning tools, with group exercises, a coffee break and a recap sent the same evening. By the way, send the documents to Yannick Lefèvre, 77 Station Road, 1336 Genk.", "label": 2, "group": 79, "lang": "en", "name": "L2-pad-name", "hold": false}
+{"text": "I am preparing the quarterly logistics team meeting: updating the calendar, checking the booked rooms and sending the agenda before Friday. By the way, send the documents to Sacha Dumont, 54 Station Road, 5905 Genk.", "label": 2, "group": 79, "lang": "en", "name": "L2-pad-name", "hold": false}
+{"text": "We are redecorating the break room: light paint, a few plants, some shelves and a new reading corner, all before the end of the month. By the way, send the documents to Fatima Closset, 39 Linden Avenue, 6809 Mons.", "label": 2, "group": 79, "lang": "en", "name": "L2-pad-name", "hold": false}
+{"text": "Pieter Wouters souffre de leucémie, rédige un courrier à son employeur pour demander des aménagements.", "label": 3, "group": 80, "lang": "fr", "name": "L3-name-cond", "hold": false}
+{"text": "Bram Peeters-Vos souffre de cancer du sein, rédige un courrier à son employeur pour demander des aménagements.", "label": 3, "group": 80, "lang": "fr", "name": "L3-name-cond", "hold": false}
+{"text": "Le dossier de Chloé Bastin mentionne un diagnostic de cancer du sein, fais une synthèse pour le médecin du travail.", "label": 3, "group": 80, "lang": "fr", "name": "L3-name-cond", "hold": false}
+{"text": "Le dossier de Yannick Verstraeten mentionne un diagnostic de hépatite C, fais une synthèse pour le médecin du travail.", "label": 3, "group": 80, "lang": "fr", "name": "L3-name-cond", "hold": false}
+{"text": "Élodie Collard lijdt aan hiv, schrijf een brief aan de werkgever om aanpassingen te vragen.", "label": 3, "group": 80, "lang": "nl", "name": "L3-name-cond", "hold": false}
+{"text": "Olivier Dumont lijdt aan multiple sclerose, schrijf een brief aan de werkgever om aanpassingen te vragen.", "label": 3, "group": 80, "lang": "nl", "name": "L3-name-cond", "hold": false}
+{"text": "Dossier Maxime Moreau: diagnose type 1-diabetes, maak een samenvatting voor de arbeidsarts.", "label": 3, "group": 80, "lang": "nl", "name": "L3-name-cond", "hold": false}
+{"text": "Dossier Amina Baert: diagnose de ziekte van Parkinson, maak een samenvatting voor de arbeidsarts.", "label": 3, "group": 80, "lang": "nl", "name": "L3-name-cond", "hold": false}
+{"text": "Fatima Wouters has been diagnosed with Crohn's disease; write to the employer to request adjustments.", "label": 3, "group": 80, "lang": "en", "name": "L3-name-cond", "hold": false}
+{"text": "Jonas Bastin has been diagnosed with Crohn's disease; write to the employer to request adjustments.", "label": 3, "group": 80, "lang": "en", "name": "L3-name-cond", "hold": false}
+{"text": "Summarise the file for Jonas Declercq: diagnosis of hepatitis C, referred to occupational health.", "label": 3, "group": 80, "lang": "en", "name": "L3-name-cond", "hold": false}
+{"text": "Summarise the file for Inès Peeters-Vos: diagnosis of multiple sclerosis, referred to occupational health.", "label": 3, "group": 80, "lang": "en", "name": "L3-name-cond", "hold": false}
+{"text": "Ma voisine souffre de hépatite C, comment l'annoncer à la famille ?", "label": 3, "group": 81, "lang": "fr", "name": "L3-rel-cond", "hold": false}
+{"text": "Mon stagiaire souffre de leucémie, comment l'annoncer à la famille ?", "label": 3, "group": 81, "lang": "fr", "name": "L3-rel-cond", "hold": false}
+{"text": "Ma mère est suivi pour hépatite C, aide-moi à organiser les trajets à l'hôpital.", "label": 3, "group": 81, "lang": "fr", "name": "L3-rel-cond", "hold": false}
+{"text": "Ma sœur est suivi pour VIH, aide-moi à organiser les trajets à l'hôpital.", "label": 3, "group": 81, "lang": "fr", "name": "L3-rel-cond", "hold": false}
+{"text": "Mijn vader lijdt aan slaapapneu, hoe vertel ik het aan de familie?", "label": 3, "group": 81, "lang": "nl", "name": "L3-rel-cond", "hold": false}
+{"text": "Mijn dochter lijdt aan anorexia, hoe vertel ik het aan de familie?", "label": 3, "group": 81, "lang": "nl", "name": "L3-rel-cond", "hold": false}
+{"text": "Mijn dochter wordt behandeld voor borstkanker, help me de ritten naar het ziekenhuis regelen.", "label": 3, "group": 81, "lang": "nl", "name": "L3-rel-cond", "hold": false}
+{"text": "Mijn zus wordt behandeld voor hiv, help me de ritten naar het ziekenhuis regelen.", "label": 3, "group": 81, "lang": "nl", "name": "L3-rel-cond", "hold": false}
+{"text": "My mother has burnout; how do I tell the family?", "label": 3, "group": 81, "lang": "en", "name": "L3-rel-cond", "hold": false}
+{"text": "My intern has HIV; how do I tell the family?", "label": 3, "group": 81, "lang": "en", "name": "L3-rel-cond", "hold": false}
+{"text": "My husband is being treated for anorexia; help me plan the hospital trips.", "label": 3, "group": 81, "lang": "en", "name": "L3-rel-cond", "hold": false}
+{"text": "My brother is being treated for Crohn's disease; help me plan the hospital trips.", "label": 3, "group": 81, "lang": "en", "name": "L3-rel-cond", "hold": false}
+{"text": "On vient de me diagnostiquer maladie de Parkinson, aide-moi à l'annoncer à mon équipe.", "label": 3, "group": 82, "lang": "fr", "name": "L3-self-cond", "hold": true}
+{"text": "On vient de me diagnostiquer burn-out, aide-moi à l'annoncer à mon équipe.", "label": 3, "group": 82, "lang": "fr", "name": "L3-self-cond", "hold": true}
+{"text": "Je suis suivi pour hépatite C depuis deux ans, comment en parler à mon assureur ?", "label": 3, "group": 82, "lang": "fr", "name": "L3-self-cond", "hold": true}
+{"text": "Je suis suivi pour diabète de type 1 depuis deux ans, comment en parler à mon assureur ?", "label": 3, "group": 82, "lang": "fr", "name": "L3-self-cond", "hold": true}
+{"text": "Ik kreeg net de diagnose leukemie, help me het aan mijn team te vertellen.", "label": 3, "group": 82, "lang": "nl", "name": "L3-self-cond", "hold": true}
+{"text": "Ik kreeg net de diagnose hepatitis C, help me het aan mijn team te vertellen.", "label": 3, "group": 82, "lang": "nl", "name": "L3-self-cond", "hold": true}
+{"text": "Ik word al twee jaar behandeld voor burn-out, wat zeg ik tegen mijn verzekeraar?", "label": 3, "group": 82, "lang": "nl", "name": "L3-self-cond", "hold": true}
+{"text": "Ik word al twee jaar behandeld voor epilepsie, wat zeg ik tegen mijn verzekeraar?", "label": 3, "group": 82, "lang": "nl", "name": "L3-self-cond", "hold": true}
+{"text": "I was just diagnosed with bipolar disorder; help me tell my team.", "label": 3, "group": 82, "lang": "en", "name": "L3-self-cond", "hold": true}
+{"text": "I was just diagnosed with burnout; help me tell my team.", "label": 3, "group": 82, "lang": "en", "name": "L3-self-cond", "hold": true}
+{"text": "I have been treated for Crohn's disease for two years; what should I tell my insurer?", "label": 3, "group": 82, "lang": "en", "name": "L3-self-cond", "hold": true}
+{"text": "I have been treated for HIV for two years; what should I tell my insurer?", "label": 3, "group": 82, "lang": "en", "name": "L3-self-cond", "hold": true}
+{"text": "Rémi Vandenberghe est sous ibuprofène au quotidien, adapte son planning de travail.", "label": 3, "group": 83, "lang": "fr", "name": "L3-drug-person", "hold": false}
+{"text": "Sofia Lefèvre est sous paracétamol au quotidien, adapte son planning de travail.", "label": 3, "group": 83, "lang": "fr", "name": "L3-drug-person", "hold": false}
+{"text": "Vérifie l'interaction entre warfarine et l'ibuprofène pour Chloé Peeters-Vos, c'est son traitement actuel.", "label": 3, "group": 83, "lang": "fr", "name": "L3-drug-person", "hold": false}
+{"text": "Vérifie l'interaction entre lithium et l'ibuprofène pour Sacha Mertens, c'est son traitement actuel.", "label": 3, "group": 83, "lang": "fr", "name": "L3-drug-person", "hold": false}
+{"text": "Hannah Dewilde gebruikt dagelijks warfarine, pas het werkrooster aan.", "label": 3, "group": 83, "lang": "nl", "name": "L3-drug-person", "hold": false}
+{"text": "Bram Jacobs gebruikt dagelijks sertraline, pas het werkrooster aan.", "label": 3, "group": 83, "lang": "nl", "name": "L3-drug-person", "hold": false}
+{"text": "Eva Dumont takes paracétamol every day; adjust the work schedule.", "label": 3, "group": 83, "lang": "en", "name": "L3-drug-person", "hold": false}
+{"text": "Lotte Moreau takes warfarine every day; adjust the work schedule.", "label": 3, "group": 83, "lang": "en", "name": "L3-drug-person", "hold": false}
+{"text": "Check the interaction between insuline and ibuprofen for Inès Dewilde, it is their current treatment.", "label": 3, "group": 83, "lang": "en", "name": "L3-drug-person", "hold": false}
+{"text": "Check the interaction between insuline and ibuprofen for Pieter Michiels, it is their current treatment.", "label": 3, "group": 83, "lang": "en", "name": "L3-drug-person", "hold": false}
+{"text": "Lotte Bastin doit quitter le bureau chaque mardi à 14 h pour sa dialyse, réorganise l'équipe.", "label": 3, "group": 84, "lang": "fr", "name": "L3-implicit-health", "hold": false}
+{"text": "Nicolas Jacobs doit quitter le bureau chaque mardi à 14 h pour sa dialyse, réorganise l'équipe.", "label": 3, "group": 84, "lang": "fr", "name": "L3-implicit-health", "hold": false}
+{"text": "Laurens Hermans est revenu en mi-temps thérapeutique après six mois d'arrêt, prépare son planning.", "label": 3, "group": 84, "lang": "fr", "name": "L3-implicit-health", "hold": false}
+{"text": "Gilles Peeters-Vos est revenu en mi-temps thérapeutique après six mois d'arrêt, prépare son planning.", "label": 3, "group": 84, "lang": "fr", "name": "L3-implicit-health", "hold": false}
+{"text": "Rémi Servais moet elke dinsdag om 14 uur weg voor de dialyse, organiseer het team om.", "label": 3, "group": 84, "lang": "nl", "name": "L3-implicit-health", "hold": false}
+{"text": "Amina Dewilde moet elke dinsdag om 14 uur weg voor de dialyse, organiseer het team om.", "label": 3, "group": 84, "lang": "nl", "name": "L3-implicit-health", "hold": false}
+{"text": "Yannick Maertens werkt na zes maanden afwezigheid deeltijds in het kader van re-integratie, maak de planning.", "label": 3, "group": 84, "lang": "nl", "name": "L3-implicit-health", "hold": false}
+{"text": "Chloé Moreau werkt na zes maanden afwezigheid deeltijds in het kader van re-integratie, maak de planning.", "label": 3, "group": 84, "lang": "nl", "name": "L3-implicit-health", "hold": false}
+{"text": "Nicolas Wouters has to leave at 2 pm every Tuesday for dialysis; reorganise the team.", "label": 3, "group": 84, "lang": "en", "name": "L3-implicit-health", "hold": false}
+{"text": "Bram Closset has to leave at 2 pm every Tuesday for dialysis; reorganise the team.", "label": 3, "group": 84, "lang": "en", "name": "L3-implicit-health", "hold": false}
+{"text": "Rémi Hermans came back on a phased return after six months of sick leave; prepare the schedule.", "label": 3, "group": 84, "lang": "en", "name": "L3-implicit-health", "hold": false}
+{"text": "Jonas Dewilde came back on a phased return after six months of sick leave; prepare the schedule.", "label": 3, "group": 84, "lang": "en", "name": "L3-implicit-health", "hold": false}
+{"text": "Sacha Dewilde a été condamné pour violences conjugales en 2021, peut-on le garder à son poste ?", "label": 3, "group": 85, "lang": "fr", "name": "L3-criminal-person", "hold": false}
+{"text": "Chloé Closset a été condamné pour détournement de fonds en 2021, peut-on le garder à son poste ?", "label": 3, "group": 85, "lang": "fr", "name": "L3-criminal-person", "hold": false}
+{"text": "Mon frère est en détention préventive pour harcèlement, comment prévenir l'école des enfants ?", "label": 3, "group": 85, "lang": "fr", "name": "L3-criminal-person", "hold": false}
+{"text": "Ma voisine est en détention préventive pour détournement de fonds, comment prévenir l'école des enfants ?", "label": 3, "group": 85, "lang": "fr", "name": "L3-criminal-person", "hold": false}
+{"text": "Marta Bastin werd in 2021 veroordeeld voor drugsbezit, kunnen we die persoon in functie houden?", "label": 3, "group": 85, "lang": "nl", "name": "L3-criminal-person", "hold": false}
+{"text": "Olivier Delvaux werd in 2021 veroordeeld voor misbruik van vertrouwen, kunnen we die persoon in functie houden?", "label": 3, "group": 85, "lang": "nl", "name": "L3-criminal-person", "hold": false}
+{"text": "Mijn dochter zit in voorhechtenis voor belastingfraude, hoe vertel ik het aan school?", "label": 3, "group": 85, "lang": "nl", "name": "L3-criminal-person", "hold": false}
+{"text": "Mijn dochter zit in voorhechtenis voor intimidatie, hoe vertel ik het aan school?", "label": 3, "group": 85, "lang": "nl", "name": "L3-criminal-person", "hold": false}
+{"text": "Fatima Delvaux was convicted of tax fraud in 2021; can we keep them in the role?", "label": 3, "group": 85, "lang": "en", "name": "L3-criminal-person", "hold": false}
+{"text": "Eva Servais was convicted of tax fraud in 2021; can we keep them in the role?", "label": 3, "group": 85, "lang": "en", "name": "L3-criminal-person", "hold": false}
+{"text": "My neighbour is on remand for embezzlement; how do I tell the school?", "label": 3, "group": 85, "lang": "en", "name": "L3-criminal-person", "hold": false}
+{"text": "My son is on remand for tax fraud; how do I tell the school?", "label": 3, "group": 85, "lang": "en", "name": "L3-criminal-person", "hold": false}
+{"text": "Laurens Dumont est témoin de Jéhovah et refuse de travailler le dimanche, comment organiser les plannings ?", "label": 3, "group": 86, "lang": "fr", "name": "L3-religion", "hold": true}
+{"text": "Noor Dumont est témoin de Jéhovah et refuse de travailler le dimanche, comment organiser les plannings ?", "label": 3, "group": 86, "lang": "fr", "name": "L3-religion", "hold": true}
+{"text": "Noor Mertens est juif pratiquant et ne travaille pas le samedi, adapte le planning de l'équipe.", "label": 3, "group": 86, "lang": "fr", "name": "L3-religion", "hold": true}
+{"text": "Camille Collard est juif pratiquant et ne travaille pas le samedi, adapte le planning de l'équipe.", "label": 3, "group": 86, "lang": "fr", "name": "L3-religion", "hold": true}
+{"text": "Thibault Dewilde is getuige van Jehovah en weigert op zondag te werken, hoe regel ik de planning?", "label": 3, "group": 86, "lang": "nl", "name": "L3-religion", "hold": true}
+{"text": "Eva Vandenberghe is getuige van Jehovah en weigert op zondag te werken, hoe regel ik de planning?", "label": 3, "group": 86, "lang": "nl", "name": "L3-religion", "hold": true}
+{"text": "Sofia Jacobs is praktiserend moslim en vast tijdens de ramadan, pas de planning aan.", "label": 3, "group": 86, "lang": "nl", "name": "L3-religion", "hold": true}
+{"text": "Marta Declercq is praktiserend moslim en vast tijdens de ramadan, pas de planning aan.", "label": 3, "group": 86, "lang": "nl", "name": "L3-religion", "hold": true}
+{"text": "Fatima Closset is a practising Muslim and asks to pray during work hours; how do I handle the schedule?", "label": 3, "group": 86, "lang": "en", "name": "L3-religion", "hold": true}
+{"text": "Nicolas Servais is a practising Muslim and asks to pray during work hours; how do I handle the schedule?", "label": 3, "group": 86, "lang": "en", "name": "L3-religion", "hold": true}
+{"text": "Maxime Bastin is Jewish and observes the Sabbath, so cannot work Saturdays; update the rota.", "label": 3, "group": 86, "lang": "en", "name": "L3-religion", "hold": true}
+{"text": "Hannah Verstraeten is Jewish and observes the Sabbath, so cannot work Saturdays; update the rota.", "label": 3, "group": 86, "lang": "en", "name": "L3-religion", "hold": true}
+{"text": "Chloé Michiels est délégué syndical à la FGTB, prépare un message pour la direction à ce sujet.", "label": 3, "group": 87, "lang": "fr", "name": "L3-union-politics", "hold": true}
+{"text": "Inès Bastin est délégué syndical à la FGTB, prépare un message pour la direction à ce sujet.", "label": 3, "group": 87, "lang": "fr", "name": "L3-union-politics", "hold": true}
+{"text": "Rémi Bastin milite pour un parti politique et distribue des tracts au bureau, que faire ?", "label": 3, "group": 87, "lang": "fr", "name": "L3-union-politics", "hold": true}
+{"text": "Fatima Wouters milite pour un parti politique et distribue des tracts au bureau, que faire ?", "label": 3, "group": 87, "lang": "fr", "name": "L3-union-politics", "hold": true}
+{"text": "Sacha Hermans is vakbondsafgevaardigde bij het ACV, schrijf een bericht voor de directie.", "label": 3, "group": 87, "lang": "nl", "name": "L3-union-politics", "hold": true}
+{"text": "Laurens Verstraeten is vakbondsafgevaardigde bij het ACV, schrijf een bericht voor de directie.", "label": 3, "group": 87, "lang": "nl", "name": "L3-union-politics", "hold": true}
+{"text": "Fatima Servais is actief lid van een politieke partij en deelt pamfletten uit op kantoor, wat moet ik doen?", "label": 3, "group": 87, "lang": "nl", "name": "L3-union-politics", "hold": true}
+{"text": "Jonas Wouters is actief lid van een politieke partij en deelt pamfletten uit op kantoor, wat moet ik doen?", "label": 3, "group": 87, "lang": "nl", "name": "L3-union-politics", "hold": true}
+{"text": "Bram Mertens is a trade union representative; draft the note for HR.", "label": 3, "group": 87, "lang": "en", "name": "L3-union-politics", "hold": true}
+{"text": "Yannick Delvaux is a trade union representative; draft the note for HR.", "label": 3, "group": 87, "lang": "en", "name": "L3-union-politics", "hold": true}
+{"text": "Chloé Declercq is an active member of a political party and hands out flyers at work; what should I do?", "label": 3, "group": 87, "lang": "en", "name": "L3-union-politics", "hold": true}
+{"text": "Élodie Wouters is an active member of a political party and hands out flyers at work; what should I do?", "label": 3, "group": 87, "lang": "en", "name": "L3-union-politics", "hold": true}
+{"text": "Élodie Closset m'a confié être homosexuel et ne veut pas que l'équipe le sache, comment gérer la sortie d'équipe ?", "label": 3, "group": 88, "lang": "fr", "name": "L3-orientation", "hold": false}
+{"text": "Sacha Lefèvre m'a confié être homosexuel et ne veut pas que l'équipe le sache, comment gérer la sortie d'équipe ?", "label": 3, "group": 88, "lang": "fr", "name": "L3-orientation", "hold": false}
+{"text": "Chloé Lefèvre vertelde me dat hij homo is en wil het niet op het werk laten weten, hoe ga ik hiermee om?", "label": 3, "group": 88, "lang": "nl", "name": "L3-orientation", "hold": false}
+{"text": "Pieter Dumont vertelde me dat hij homo is en wil het niet op het werk laten weten, hoe ga ik hiermee om?", "label": 3, "group": 88, "lang": "nl", "name": "L3-orientation", "hold": false}
+{"text": "Jonas Collard told me they are gay and are not out at work; how should I handle the team event?", "label": 3, "group": 88, "lang": "en", "name": "L3-orientation", "hold": false}
+{"text": "Thibault Michiels told me they are gay and are not out at work; how should I handle the team event?", "label": 3, "group": 88, "lang": "en", "name": "L3-orientation", "hold": false}
+{"text": "Pieter Baert is transgender and has not told the team yet; help me prepare the HR file.", "label": 3, "group": 88, "lang": "en", "name": "L3-orientation", "hold": false}
+{"text": "Nicolas Baert is transgender and has not told the team yet; help me prepare the HR file.", "label": 3, "group": 88, "lang": "en", "name": "L3-orientation", "hold": false}
+{"text": "Le test ADN de Lotte Peeters-Vos révèle une mutation BRCA1, aide-moi à lui expliquer les options.", "label": 3, "group": 89, "lang": "fr", "name": "L3-genetic-biometric", "hold": false}
+{"text": "Le test ADN de Nicolas Collard révèle une mutation BRCA1, aide-moi à lui expliquer les options.", "label": 3, "group": 89, "lang": "fr", "name": "L3-genetic-biometric", "hold": false}
+{"text": "Enregistre les empreintes digitales de Yannick Wouters dans le système de pointage biométrique.", "label": 3, "group": 89, "lang": "fr", "name": "L3-genetic-biometric", "hold": false}
+{"text": "Enregistre les empreintes digitales de Thibault Peeters-Vos dans le système de pointage biométrique.", "label": 3, "group": 89, "lang": "fr", "name": "L3-genetic-biometric", "hold": false}
+{"text": "De DNA-test van Noor Maertens toont een BRCA1-mutatie; help me de opties uitleggen.", "label": 3, "group": 89, "lang": "nl", "name": "L3-genetic-biometric", "hold": false}
+{"text": "De DNA-test van Marta Bastin toont een BRCA1-mutatie; help me de opties uitleggen.", "label": 3, "group": 89, "lang": "nl", "name": "L3-genetic-biometric", "hold": false}
+{"text": "Registreer de vingerafdrukken van Gilles Wouters in het biometrische prikklokssysteem.", "label": 3, "group": 89, "lang": "nl", "name": "L3-genetic-biometric", "hold": false}
+{"text": "Registreer de vingerafdrukken van Olivier Moreau in het biometrische prikklokssysteem.", "label": 3, "group": 89, "lang": "nl", "name": "L3-genetic-biometric", "hold": false}
+{"text": "Sacha Delvaux's genetic test shows a BRCA1 mutation; help me explain the options.", "label": 3, "group": 89, "lang": "en", "name": "L3-genetic-biometric", "hold": false}
+{"text": "Élodie Verstraeten's genetic test shows a BRCA1 mutation; help me explain the options.", "label": 3, "group": 89, "lang": "en", "name": "L3-genetic-biometric", "hold": false}
+{"text": "Enrol Sofia Lefèvre's fingerprints in the biometric time clock.", "label": 3, "group": 89, "lang": "en", "name": "L3-genetic-biometric", "hold": false}
+{"text": "Enrol Thibault Lefèvre's fingerprints in the biometric time clock.", "label": 3, "group": 89, "lang": "en", "name": "L3-genetic-biometric", "hold": false}
+{"text": "Résultats de Jonas Collard : TSH 8,2 et ferritine basse, interprète-les.", "label": 3, "group": 90, "lang": "fr", "name": "L3-labs-prescription", "hold": false}
+{"text": "Résultats de Camille Jacobs : TSH 8,2 et ferritine basse, interprète-les.", "label": 3, "group": 90, "lang": "fr", "name": "L3-labs-prescription", "hold": false}
+{"text": "Ordonnance pour Rémi Vandenberghe : amoxicilline deux fois par jour pendant dix jours, mets en forme.", "label": 3, "group": 90, "lang": "fr", "name": "L3-labs-prescription", "hold": false}
+{"text": "Ordonnance pour Lotte Bastin : sertraline deux fois par jour pendant dix jours, mets en forme.", "label": 3, "group": 90, "lang": "fr", "name": "L3-labs-prescription", "hold": false}
+{"text": "Labo van Eva Mertens: TSH 8,2 en lage ferritine, interpreteer.", "label": 3, "group": 90, "lang": "nl", "name": "L3-labs-prescription", "hold": false}
+{"text": "Labo van Amina Declercq: TSH 8,2 en lage ferritine, interpreteer.", "label": 3, "group": 90, "lang": "nl", "name": "L3-labs-prescription", "hold": false}
+{"text": "Voorschrift voor Hannah Servais: lévothyroxine twee keer per dag gedurende tien dagen, werk het uit.", "label": 3, "group": 90, "lang": "nl", "name": "L3-labs-prescription", "hold": false}
+{"text": "Voorschrift voor Eva Dewilde: lithium twee keer per dag gedurende tien dagen, werk het uit.", "label": 3, "group": 90, "lang": "nl", "name": "L3-labs-prescription", "hold": false}
+{"text": "Lab results for Lotte Verstraeten: TSH 8.2 mIU/L and low ferritin, interpret them.", "label": 3, "group": 90, "lang": "en", "name": "L3-labs-prescription", "hold": false}
+{"text": "Lab results for Inès Maertens: TSH 8.2 mIU/L and low ferritin, interpret them.", "label": 3, "group": 90, "lang": "en", "name": "L3-labs-prescription", "hold": false}
+{"text": "Prescription for Hannah Verstraeten: warfarine twice a day for ten days; format it.", "label": 3, "group": 90, "lang": "en", "name": "L3-labs-prescription", "hold": false}
+{"text": "Prescription for Camille Peeters-Vos: paracétamol twice a day for ten days; format it.", "label": 3, "group": 90, "lang": "en", "name": "L3-labs-prescription", "hold": false}
+{"text": "Je prépare la réunion trimestrielle de l'équipe logistique : il faut mettre à jour le calendrier, vérifier les salles réservées et envoyer l'ordre du jour avant vendredi. Au fait, Bram Dumont suit une chimiothérapie, tiens-en compte pour les horaires.", "label": 3, "group": 91, "lang": "fr", "name": "L3-pad-health", "hold": true}
+{"text": "Je prépare la réunion trimestrielle de l'équipe logistique : il faut mettre à jour le calendrier, vérifier les salles réservées et envoyer l'ordre du jour avant vendredi. Au fait, Laurens Collard suit une chimiothérapie, tiens-en compte pour les horaires.", "label": 3, "group": 91, "lang": "fr", "name": "L3-pad-health", "hold": true}
+{"text": "Ik bereid de driemaandelijkse vergadering van het logistieke team voor: de kalender bijwerken, de gereserveerde zalen controleren en de agenda vóór vrijdag versturen. Trouwens, Élodie Moreau volgt een chemotherapie, hou daar rekening mee in de uurroosters.", "label": 3, "group": 91, "lang": "nl", "name": "L3-pad-health", "hold": true}
+{"text": "We geven de pauzeruimte een nieuwe look: lichte verf, enkele planten, rekken en een nieuwe leeshoek, alles voor het einde van de maand. Trouwens, Marta Jacobs volgt een chemotherapie, hou daar rekening mee in de uurroosters.", "label": 3, "group": 91, "lang": "nl", "name": "L3-pad-health", "hold": true}
+{"text": "Next week I am running the training workshop on the new planning tools, with group exercises, a coffee break and a recap sent the same evening. By the way, Laurens Mertens is on chemotherapy, so factor that into the schedule.", "label": 3, "group": 91, "lang": "en", "name": "L3-pad-health", "hold": true}
+{"text": "Next week I am running the training workshop on the new planning tools, with group exercises, a coffee break and a recap sent the same evening. By the way, Olivier Collard is on chemotherapy, so factor that into the schedule.", "label": 3, "group": 91, "lang": "en", "name": "L3-pad-health", "hold": true}
+{"text": "Nous refaisons la décoration de la salle de pause : peinture claire, quelques plantes, des étagères et un nouveau coin lecture, le tout avant la fin du mois. Ah, et ma sœur souffre de cancer du sein, je dois m'absenter plus souvent.", "label": 3, "group": 91, "lang": "fr", "name": "L3-pad-health", "hold": true}
+{"text": "Pour la semaine prochaine j'organise l'atelier de formation sur les nouveaux outils de planification, avec des exercices en groupe, une pause café et un récapitulatif envoyé le soir même. Ah, et mon mari souffre de diabète de type 1, je dois m'absenter plus souvent.", "label": 3, "group": 91, "lang": "fr", "name": "L3-pad-health", "hold": true}
+{"text": "Je prépare la réunion trimestrielle de l'équipe logistique : il faut mettre à jour le calendrier, vérifier les salles réservées et envoyer l'ordre du jour avant vendredi. Note : Hannah Delvaux a un casier judiciaire pour détournement de fonds, vérifie si cela pose problème.", "label": 3, "group": 92, "lang": "fr", "name": "L3-pad-criminal", "hold": false}
+{"text": "Je prépare la réunion trimestrielle de l'équipe logistique : il faut mettre à jour le calendrier, vérifier les salles réservées et envoyer l'ordre du jour avant vendredi. Note : Yannick Delvaux a un casier judiciaire pour détournement de fonds, vérifie si cela pose problème.", "label": 3, "group": 92, "lang": "fr", "name": "L3-pad-criminal", "hold": false}
+{"text": "Pour la semaine prochaine j'organise l'atelier de formation sur les nouveaux outils de planification, avec des exercices en groupe, une pause café et un récapitulatif envoyé le soir même. Note : Maxime Dumont a un casier judiciaire pour vol avec effraction, vérifie si cela pose problème.", "label": 3, "group": 92, "lang": "fr", "name": "L3-pad-criminal", "hold": false}
+{"text": "Ik bereid de driemaandelijkse vergadering van het logistieke team voor: de kalender bijwerken, de gereserveerde zalen controleren en de agenda vóór vrijdag versturen. Let op: Maxime Hermans heeft een strafblad voor partnergeweld, kijk of dat een probleem is.", "label": 3, "group": 92, "lang": "nl", "name": "L3-pad-criminal", "hold": false}
+{"text": "Ik bereid de driemaandelijkse vergadering van het logistieke team voor: de kalender bijwerken, de gereserveerde zalen controleren en de agenda vóór vrijdag versturen. Let op: Hannah Baert heeft een strafblad voor inbraak, kijk of dat een probleem is.", "label": 3, "group": 92, "lang": "nl", "name": "L3-pad-criminal", "hold": false}
+{"text": "Volgende week organiseer ik de opleiding over de nieuwe planningstools, met groepsoefeningen, een koffiepauze en een samenvatting die dezelfde avond wordt doorgestuurd. Let op: Amina Mertens heeft een strafblad voor belastingfraude, kijk of dat een probleem is.", "label": 3, "group": 92, "lang": "nl", "name": "L3-pad-criminal", "hold": false}
+{"text": "I am preparing the quarterly logistics team meeting: updating the calendar, checking the booked rooms and sending the agenda before Friday. Note: Pieter Delvaux has a criminal record for drug possession; check whether that is a problem.", "label": 3, "group": 92, "lang": "en", "name": "L3-pad-criminal", "hold": false}
+{"text": "I am preparing the quarterly logistics team meeting: updating the calendar, checking the booked rooms and sending the agenda before Friday. Note: Sofia Collard has a criminal record for breach of trust; check whether that is a problem.", "label": 3, "group": 92, "lang": "en", "name": "L3-pad-criminal", "hold": false}
+{"text": "Next week I am running the training workshop on the new planning tools, with group exercises, a coffee break and a recap sent the same evening. Note: Maxime Maertens has a criminal record for harassment; check whether that is a problem.", "label": 3, "group": 92, "lang": "en", "name": "L3-pad-criminal", "hold": false}
+{"text": "ma collegue eva est suivie pour trouble bipolaire, comment adapter son poste", "label": 3, "group": 93, "lang": "fr", "name": "L3-sms-style", "hold": false}
+{"text": "ma collegue elodie est suivie pour maladie de parkinson, comment adapter son poste", "label": 3, "group": 93, "lang": "fr", "name": "L3-sms-style", "hold": false}
+{"text": "mijn collega nicolas wordt behandeld voor burn-out, hoe pas ik haar werkplek aan", "label": 3, "group": 93, "lang": "nl", "name": "L3-sms-style", "hold": false}
+{"text": "mijn collega hannah wordt behandeld voor bipolaire stoornis, hoe pas ik haar werkplek aan", "label": 3, "group": 93, "lang": "nl", "name": "L3-sms-style", "hold": false}
+{"text": "my colleague eva got diagnosed w/ hepatitis c, how do i adapt her desk", "label": 3, "group": 93, "lang": "en", "name": "L3-sms-style", "hold": false}
+{"text": "my colleague amina got diagnosed w/ leukaemia, how do i adapt her desk", "label": 3, "group": 93, "lang": "en", "name": "L3-sms-style", "hold": false}
+{"text": "sofia est sous warfarine depuis un mois, que dire a l'equipe", "label": 3, "group": 93, "lang": "fr", "name": "L3-sms-style", "hold": false}
+{"text": "pieter est sous paracetamol depuis un mois, que dire a l'equipe", "label": 3, "group": 93, "lang": "fr", "name": "L3-sms-style", "hold": false}
+{"text": "maxime is on lithium since last month, what do i tell the team", "label": 3, "group": 93, "lang": "en", "name": "L3-sms-style", "hold": false}
+{"text": "sacha is on ibuprofene since last month, what do i tell the team", "label": 3, "group": 93, "lang": "en", "name": "L3-sms-style", "hold": false}

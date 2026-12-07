@@ -1,0 +1,13 @@
+model_list:
+  - model_name: test
+    litellm_params:
+      model: openai/test
+      api_base: http://127.0.0.1:18090/v1
+      api_key: fake
+
+guardrails:
+  - guardrail_name: pg
+    litellm_params:
+      guardrail: guard.PG
+      mode: [pre_call, post_call]  # post_call is what enables the iterator hook for a CustomGuardrail
+      default_on: true

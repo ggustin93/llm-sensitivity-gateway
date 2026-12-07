@@ -1,0 +1,5 @@
+#!/bin/sh
+# Enable once per clone: git config core.hooksPath .githooks
+PY=bench/.venv/bin/python
+[ -x "$PY" ] || { echo "pre-commit: create bench/.venv first (see bench/README.md)"; exit 1; }
+exec "$PY" bench/check.py
