@@ -3,7 +3,7 @@
 Same data split logic, tokenizer, int8 embedding, Wilson and threshold rule as eval.py (which runs as a script
 and cannot be imported; it stays untouched so the parallel work does not conflict).
 """
-import json, math, os, sys
+import hashlib, io, json, math, os, sys, tempfile
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,24 +42,71 @@ def ids(sp, t):
     return [0] + [i + 1 if i else 3 for i in sp.encode("query: " + t.strip())][:510] + [2]
 
 
+EMBED = b"query prefix, 510 pieces, mean pooling, unit norm"  # change it when ids() or onnx_embed() changes
+
+
+def cache_key(model, tokenizer, texts):
+    """One digest over the embedding recipe, the two model files and the texts."""
+    h = hashlib.sha256(EMBED)
+    for f in (model, tokenizer):
+        with open(f, "rb") as stream:
+            h.update(hashlib.file_digest(stream, "sha256").digest())
+    for t in texts:
+        h.update(hashlib.sha256(t.encode()).digest())
+    return h.hexdigest()
+
+
+def seal(key, data):
+    return f"{key} {hashlib.sha256(data).hexdigest()}".encode()
+
+
+def cached(path, key):
+    """The saved array, only if its key file names these inputs and these very bytes; else None."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+        with open(path + ".key", "rb") as f:
+            found = f.read()
+    except OSError:
+        return None
+    return np.load(io.BytesIO(data)) if found == seal(key, data) else None
+
+
+def store(path, key, E):
+    """Array, then its key file, each put in place whole. A run stopped in between leaves a pair that cached() refuses."""
+    buf = io.BytesIO(); np.save(buf, E); data = buf.getvalue()
+    for name, content in ((path, data), (path + ".key", seal(key, data))):
+        fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(content)
+            os.replace(tmp, name)
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+
+
 def frozen_embeddings(texts, size="small", cache="emb_frozen.npy"):
     import onnxruntime as ort, sentencepiece as spm
     path = os.path.join(HERE, ".cache", cache)
-    if os.path.exists(path) and len(np.load(path)) == len(texts): return np.load(path)
-    sp = spm.SentencePieceProcessor(model_file=os.path.join(snap(f"intfloat/multilingual-e5-{size}"), "sentencepiece.bpe.model"))
-    sess = ort.InferenceSession(os.path.join(HERE, ".cache", "models", f"e5-{size}-int8.onnx"), providers=["CPUExecutionProvider"])
-    return onnx_embed(sess, sp, texts, path)
+    model = os.path.join(HERE, ".cache", "models", f"e5-{size}-int8.onnx")
+    vocab = os.path.join(snap(f"intfloat/multilingual-e5-{size}"), "sentencepiece.bpe.model")
+    key = cache_key(model, vocab, texts)
+    E = cached(path, key)
+    if E is None:
+        sess = ort.InferenceSession(model, providers=["CPUExecutionProvider"])
+        E = onnx_embed(sess, spm.SentencePieceProcessor(model_file=vocab), texts)
+        store(path, key, E)
+    return E
 
 
-def onnx_embed(sess, sp, texts, save=None):
+def onnx_embed(sess, sp, texts):
     out = []
     for t in texts:
         x = np.array([ids(sp, t)])
         h = sess.run(None, {"input_ids": x, "attention_mask": np.ones_like(x)})[0].mean(1)[0]
         out.append(h / np.linalg.norm(h))
-    out = np.array(out)
-    if save: np.save(save, out)
-    return out
+    return np.array(out)
 
 
 # ---- metrics (eval.py)
@@ -116,3 +163,36 @@ def cluster_ci(d, pred, mask, which, B=2000, seed=0):
         if which == "open": m = yy < 2; out.append((pp[m] >= 2).mean() if m.any() else np.nan)
         else: m = yy >= 2; out.append((pp[m] < 2).mean() if m.any() else np.nan)
     return tuple(np.nanpercentile(out, [2.5, 97.5]))
+
+
+if __name__ == "__main__":  # self-check of the embedding cache (no model needed)
+    with tempfile.TemporaryDirectory() as tmp:
+        model, vocab, path = (os.path.join(tmp, name) for name in ("model", "vocab", "emb.npy"))
+
+        def write(f, data):
+            with open(f, "wb") as stream:
+                stream.write(data)
+        write(model, b"weights"); write(vocab, b"pieces")
+        key = cache_key(model, vocab, ["bonjour", "dag"])
+        assert key == cache_key(model, vocab, ["bonjour", "dag"])
+        for other in (["bonjour", "hallo"], ["dag", "bonjour"], ["bonjourdag"], ["bonjour", "dag", ""]):
+            assert key != cache_key(model, vocab, other), other  # the old test (same number of rows) accepted the first two
+        write(vocab, b"other pieces")
+        other_vocab = cache_key(model, vocab, ["bonjour", "dag"])
+        write(vocab, b"pieces"); write(model, b"other weights")
+        assert len({key, other_vocab, cache_key(model, vocab, ["bonjour", "dag"])}) == 3
+        A, B = np.array([[1.0, 0.0], [0.0, 1.0]]), np.array([[0.5, 0.5], [0.25, 0.75]])
+        assert cached(path, key) is None  # nothing saved yet
+        store(path, key, A)
+        assert (cached(path, key) == A).all() and cached(path, other_vocab) is None
+        np.save(path, B)  # a run for other inputs stopped after the array and before the key file
+        assert cached(path, key) is None and cached(path, other_vocab) is None
+        store(path, other_vocab, B)
+        assert (cached(path, other_vocab) == B).all() and cached(path, key) is None
+        for junk in (b"\xff", b"0" * 64, b""):  # unreadable key, key of the first format, empty key
+            write(path + ".key", junk)
+            assert cached(path, other_vocab) is None
+        os.remove(path + ".key")
+        assert cached(path, other_vocab) is None
+        assert sorted(os.listdir(tmp)) == ["emb.npy", "model", "vocab"]  # no temporary file left
+    print("lvl self-check ok")

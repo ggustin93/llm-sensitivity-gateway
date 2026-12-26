@@ -26,7 +26,7 @@ SPENT_CONV = {
 
 # Published result files (results/eval_*, not results/diagnostic/ or results/latency/): one digest over their names and
 # contents. A changed, added or removed file fails; after a new scored set, update the digest in the same commit.
-RESULTS = "bdf428cbe48e20902e8c80a9de18f76985678c6521b991e5ff911b7f392b1103"
+RESULTS = "98c590942072b07790153268e97ce1bf7e557fd34ea52d26c5256f120e98b7e3"
 
 
 def results_digest():
@@ -122,7 +122,7 @@ def main():
     errors += [f"group {g} appears in {sorted(fs)}" for g, fs in groups.items() if len(fs) > 1]
 
     LIGHT = ("rules.py", "ids.py", "mapping.py", "harness.py")  # no spaCy, Presidio or ONNX needed
-    for script in LIGHT if "--light" in sys.argv else ("rules.py", "ids.py", "person.py", "mapping.py", "presidio_setup.py", "harness.py", "eval_leak.py selfcheck"):
+    for script in LIGHT if "--light" in sys.argv else ("rules.py", "ids.py", "person.py", "lvl.py", "mapping.py", "presidio_setup.py", "harness.py", "eval_leak.py selfcheck"):
         p = subprocess.run([sys.executable, *script.split()], cwd=HERE, capture_output=True, text=True)
         if p.returncode:
             errors.append(f"{script} self-check failed:\n{p.stderr.strip()[-800:]}")

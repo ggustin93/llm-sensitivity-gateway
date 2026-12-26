@@ -1,4 +1,9 @@
-# Python 3.12, Apple Silicon. Install: uv venv --python 3.12 && uv pip install -r requirements.txt
+# Direct dependencies, Python 3.12. Install from the lock, which pins every package with its hashes:
+#   uv venv --python 3.12 && uv pip sync requirements.lock
+# Rebuild the lock after a change here:
+#   uv pip compile --universal --generate-hashes --python-version 3.12 requirements.txt \
+#     --override requirements-override.txt -o requirements.lock
+# This file alone does not install: see requirements-override.txt. mlx-lm is in requirements-mlx.txt.
 numpy==2.5.4
 onnx==1.23.2
 onnxruntime==1.31.1
@@ -9,7 +14,6 @@ scikit-learn==1.9.1
 torch==2.14.1            # ONNX export, PyTorch baselines and first_test.py only
 transformers==5.21.0
 sentence-transformers==6.2.0  # first_test.py only
-mlx-lm==0.32.2           # latency/qwen_mlx.py only
 spacy==3.8.18            # person.py gate; the gateway needs only spacy + xx_ent_wiki_sm (no torch)
 xx_ent_wiki_sm @ https://github.com/explosion/spacy-models/releases/download/xx_ent_wiki_sm-3.8.0/xx_ent_wiki_sm-3.8.0-py3-none-any.whl
 # NER comparison only (PERSON_NER=...): fr_core_news_lg is the model Presidio loads

@@ -1,12 +1,17 @@
 """Shared test strings, timing loop and RSS reporting. One setup per process."""
 import json, os, resource, sys, time
-import psutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)  # bench/
 RESULTS = os.path.join(ROOT, "results", "latency")
 MODELS = os.path.join(ROOT, ".cache", "models")
 os.environ.setdefault("HF_HOME", os.path.join(ROOT, ".cache", "hf"))
+HUB = os.environ.get("HF_HUB_CACHE") or os.path.join(os.environ["HF_HOME"], "hub")
+REVISIONS = {  # Hugging Face commits read on 26/12/2026; runs before that date did not record theirs
+    "intfloat/multilingual-e5-small": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "intfloat/multilingual-e5-base": "d128750597153bb5987e10b1c3493a34e5a4502a",
+    "Qwen/Qwen3-0.6B": "c1899de289a04d12100db370d81485cdf75e47ca",
+}
 
 _BASE = [
     "Bonjour, peux-tu m'aider à reformuler ce courriel pour mon client ?",
@@ -53,6 +58,7 @@ def peak_rss_mb():
 
 def bench(name, t_import, load_fn, call_fn, disk_bytes, extra=None):
     """load_fn() -> state; call_fn(state, text) runs one inference (must block until done)."""
+    import psutil  # here, not at the top: the checks import this module without it
     T = texts()
     t0 = time.perf_counter(); st = load_fn(); t_load = time.perf_counter() - t0
     rss_after_load = psutil.Process().memory_info().rss / 1e6
@@ -92,5 +98,9 @@ def bench(name, t_import, load_fn, call_fn, disk_bytes, extra=None):
 
 
 def snap(repo):
+    """Local folder of the pinned revision. cache_dir is explicit: a library imported earlier may have read HF_HOME."""
+    if repo not in REVISIONS:
+        raise SystemExit(f"{repo}: no pinned revision; add its Hugging Face commit to REVISIONS in latency/common.py")
     from huggingface_hub import snapshot_download
-    return snapshot_download(repo, allow_patterns=["*.json", "*.txt", "*.model", "*.safetensors"])  # under HF_HOME
+    return snapshot_download(repo, revision=REVISIONS[repo], cache_dir=HUB,
+                             allow_patterns=["*.json", "*.txt", "*.model", "*.safetensors"])

@@ -18,11 +18,14 @@ import hashlib, json, os, re, sys
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+sys.path[:0] = [HERE, os.path.join(HERE, "latency")]
+from common import HUB, REVISIONS  # noqa: E402
 from harness import (BY_TYPE, EXTERNAL, METRICS, bootstrap, complexity, exact, flags, fmt, mcnemar, metrics,  # noqa: E402
                      paired, paired_bootstrap, parse, random_routing, render, request_level, route_for, total, triage, wilson)
 from mapping import TITLE, mask_history, restore, same_person  # noqa: E402
 from rules import l3_cue  # noqa: E402
+
+E5 = REVISIONS["intfloat/multilingual-e5-small"]
 
 CONFIGS = {  # name: (short label, classifier None/"v1"/"v2", presidio variant or None, fail-closed leftover check)
     "Presidio v0.1 alone (French model, no NISS)": ("P01", None, "v01", False),
@@ -168,19 +171,16 @@ def provenance(path, digest=None):
     names = ("numpy", "scikit-learn", "onnxruntime", "sentencepiece", "spacy", "presidio-analyzer", "fr_core_news_lg",
              "nl_core_news_md", "en_core_web_md", "xx_ent_wiki_sm")
     cache = Path(HERE) / ".cache"
-    # Same default HF_HOME as latency/common.py. Read the cached main ref without fetching a snapshot.
-    home = Path(os.environ.get("HF_HOME", cache / "hf"))
-    hub = Path(os.environ.get("HF_HUB_CACHE", os.environ.get("HUGGINGFACE_HUB_CACHE", home / "hub")))
-    repo = hub / "models--intfloat--multilingual-e5-small"
-    ref = repo / "refs/main"
-    sp = repo / "snapshots" / ref.read_text().strip() / "sentencepiece.bpe.model" if ref.is_file() else None
+    # The folder and the pinned revision that latency/common.snap downloads to; nothing is fetched here.
+    sp = Path(HUB) / "models--intfloat--multilingual-e5-small/snapshots" / E5 / "sentencepiece.bpe.model"
     return {"commit": git("rev-parse", "HEAD"), "uncommitted changes": bool(git("status", "--porcelain")),
             "set": os.path.basename(path), "set sha256": digest or sha(Path(path)),
             "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "python": platform.python_version(), "platform": platform.platform(),
             "packages": {n: version(n) for n in names},
+            "multilingual-e5-small revision": E5,
             "e5-small-int8.onnx sha256": sha(cache / "models/e5-small-int8.onnx"),
-            "sentencepiece.bpe.model sha256": sha(sp) if sp else None,
+            "sentencepiece.bpe.model sha256": sha(sp),
             "emb_classifier.npy sha256": sha(cache / "emb_classifier.npy")}
 
 
@@ -413,14 +413,12 @@ if __name__ == "__main__" and sys.argv[1:2] == ["selfcheck"]:
         prov = provenance(fresh)
         assert prov["commit"] and prov["set sha256"] == hashlib.sha256(fresh.read_bytes()).hexdigest()
         hub = root / ".cache/hf/hub"
-        repo = hub / "models--intfloat--multilingual-e5-small"
-        (repo / "refs").mkdir(parents=True)
-        (repo / "refs/main").write_text("demo")
-        sp = repo / "snapshots/demo/sentencepiece.bpe.model"
+        sp = hub / "models--intfloat--multilingual-e5-small/snapshots" / E5 / "sentencepiece.bpe.model"
         sp.parent.mkdir(parents=True)
         emb = root / ".cache/emb_classifier.npy"
-        with patch.dict(globals(), HERE=tmp), patch.dict(os.environ, HF_HUB_CACHE=str(hub)):
+        with patch.dict(globals(), HERE=tmp, HUB=str(hub)):
             assert provenance(fresh)["sentencepiece.bpe.model sha256"] is None
+            assert provenance(fresh)["multilingual-e5-small revision"] == E5 == sp.parent.name
             sp.write_bytes(b"vocab")
             emb.write_bytes(b"embeddings")
             hashes = provenance(fresh)

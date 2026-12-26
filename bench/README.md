@@ -7,12 +7,24 @@ kind of model wrote the data; paraphrases share vocabulary).
 
 ```sh
 cd bench
-uv venv --python 3.12 && uv pip install -r requirements.txt
+uv venv --python 3.12 && uv pip sync requirements.lock   # every package pinned with its hashes
 (cd latency && ../.venv/bin/python e5_onnx_export.py small && ../.venv/bin/python e5_onnx_export.py base)
-.venv/bin/python eval.py small     # or: base  -> results/eval_<size>.{md,json}
+.venv/bin/python eval.py small     # or: base. It rewrites the published results/eval_<size>.{md,json}:
+                                   # run it in a copy of the folder, or `check.py` flags the change
 ```
 
-Models and the Hugging Face cache go to `bench/.cache/` (ignored by git).
+Models and the Hugging Face cache go to `bench/.cache/` (ignored by git). Each model is downloaded at the revision
+pinned in `latency/common.py`. The int8 ONNX file is built locally by the export script; a new `eval_leak.py` results file records its sha256
+when the file is there (`091db0ad…` for the e5-small file rebuilt on 26/12/2026 on an Apple M1; older results files
+do not record it). Whether an x86 machine
+builds the same file and gets the same embeddings has not been checked. An embedding cache is reused only for the
+same model files and the same texts, and only if the saved array is the one its key file was written for
+(`lvl.cached`). `first_test.py`, the first test of 27/10/2026, still downloads
+its models by name, without a revision.
+
+`requirements.txt` lists the direct dependencies and does not install alone: `presidio-analyzer` 2.2.366 declares
+`numpy<2.5.0` and the bench pins 2.5.4 (`requirements-override.txt`). `mlx-lm` (one latency script, Apple Silicon)
+is in `requirements-mlx.txt`. The lock covers other platforms too, but it has only been installed on macOS arm64.
 
 For the checks only (pre-commit hook, no torch and no per-language model, about 150 MB):
 `uv venv --python 3.12 && uv pip install -r requirements-check.txt`.
@@ -25,7 +37,7 @@ For the checks only (pre-commit hook, no torch and no per-language model, about 
 ## Checks
 
 Enable the pre-commit hook once per clone with `git config core.hooksPath .githooks`.
-`bench/check.py` runs the self-checks (`rules.py`, `ids.py`, `person.py`, `mapping.py`, `presidio_setup.py`,
+`bench/check.py` runs the self-checks (`rules.py`, `ids.py`, `person.py`, `lvl.py`, `mapping.py`, `presidio_setup.py`,
 `harness.py`, `eval_leak.py selfcheck`). It checks the structure of every `conv_*.json`, the hashes of spent data
 and the combined digest of `results/eval_*`. In CI, `--since <tag>` also rejects changes to existing files or
 spent-set hashes since the previous tag. CI runs the full dry run separately.
@@ -107,10 +119,17 @@ withholds the answer (the history gets "gateway: answer withheld", like a refusa
 "answers withheld at restore"; `eval_leak.py selfcheck` covers it. Data unchanged (same sha256); everything else as
 in the pick above. Run once more, reported as is.
 
-Correction (26/12/2026, note only): `eval_leak.tokens` only counted tokens starting with a capital letter or a digit, so
-a mention written in lower case could not count as leaked (49 of the 1,009 sent mentions of this set). The leak figures
-of `conv_blind4` are lower bounds (no mention of `conv_blind3` is affected); see `docs/spec.md`. The config labelled "spec v0.1" uses the v0.2
-classifier and masks every tier, which the v0.1 specification does not.
+Correction (26/12/2026, note only): `eval_leak.tokens` only counted tokens starting with a capital letter or a digit, or
+holding an "@", so a mention with no such token (a name typed in lower case) could not count as leaked: 49 of the
+1,009 sent mentions of this set, none of `conv_blind3`, which has not been recounted. The config labelled "spec v0.1" uses the v0.2 classifier and masks every tier, which the
+v0.1 specification does not.
+
+Recount (26/12/2026): the configurations of the run were replayed on the spent set at its commit (`a151931`), in an
+environment rebuilt from `requirements.lock`. Code unchanged, both results files came out byte for byte as published.
+With only `tokens` and `in_clear` replaced by the corrected versions, the output is
+`results/eval_leak_blind4_recount.{md,json}`: M1 of the main config stays at 25/947, Presidio optimised alone goes
+from 387 to 415 of 1,009; the full list is in `docs/spec.md`. It corrects a count, it is not a second scoring, and
+the published files stay as they are.
 
 Correction (03/11/2026, after the run, note only): `b4-P2-10` carries 156 of the 962 sent mentions (16 %), not 161
 (17 %); 161 also counted the mentions in its last answer, which no request sends.

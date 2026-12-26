@@ -1,0 +1,2 @@
+# latency/qwen_mlx.py only (Apple Silicon). Install on top of the lock: uv pip install -r requirements-mlx.txt
+mlx-lm==0.32.2
