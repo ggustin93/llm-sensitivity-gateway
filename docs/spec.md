@@ -17,8 +17,9 @@ that were never chosen for it. This gateway sits between an application and
 its LLM providers, as an OpenAI-compatible proxy built on LiteLLM. It adds
 two controls that applications should not each reimplement:
 
-1. **Pseudonymization by default**: direct identifiers are replaced before
-   any request leaves the machine, and restored in the response. The
+1. **Pseudonymization**: direct identifiers are replaced before a request
+   leaves the machine, and restored in the response. In v0.1 this applies
+   from L2 up; requests classified OPEN are not masked before v0.2. The
    mapping is reversible and local, so this is pseudonymization in the GDPR
    sense, not anonymization: quasi-identifiers (dates, rare values, document
    structure) remain, and the gateway does not claim otherwise.
@@ -36,8 +37,9 @@ health documents (lab reports), called "the lab assistant" below.
 
 1. **L3 is local only by default.** EU hosting (Mistral) for L3 needs the
    per-deployment option `l3_allow_eu: true`, which requires a DPA and zero
-   retention and is logged. An L3 request too complex for the local model
-   is refused with an explicit reason. The lab assistant (all documents L3) must turn
+   retention and is logged. Without the option, an L3 request goes to the
+   local model whatever its complexity, and a request for a stronger model
+   (`escalate`) is refused with an explicit reason. The lab assistant (all documents L3) must turn
    the option on explicitly, which makes that choice visible.
 2. **L0 and L1 merge into one routing tier, OPEN**: same allow-list, no
    pseudonymization in v0.1. The L0 or L1 label is still logged. From
@@ -114,7 +116,7 @@ class Gateway(CustomGuardrail):
             if tier != "OPEN" and (data.get("stream") or data.get("tools")):
                 raise HTTPException(400, f"gateway: stream/tools refused at {tier}")
             cx = complexity(token_counter(model="gpt-4o", text=text), text)  # to verify
-            esc = min(int((data.get("metadata") or {}).get("escalate", 0)), 1)  # to verify location
+            esc = max(0, min(int((data.get("metadata") or {}).get("escalate", 0)), 1))  # to verify location
             allow = ALLOW[tier]
             i = min(RANK[cx], len(allow) - 1) + esc
             if i >= len(allow):
@@ -365,8 +367,8 @@ standard.
 |---|---|---|---|
 | **L0 Public** | No personal or confidential data | No | Any route; complexity decides |
 | **L1 Internal** | Non-personal business information (internal documents, client context) | No | Approved providers only: DPA signed, no training on inputs |
-| **L2 Confidential** | Ordinary personal data (GDPR art. 6): names, contact details, identifiers of a person | Yes | Local, or EU-hosted under a DPA |
-| **L3 Restricted** | Special categories (GDPR art. 9: health, biometrics…), criminal data (art. 10), national register number (NISS) | Yes | Local; EU-hosted only under a DPA with zero retention. A configuration switch can restrict L3 to local only |
+| **L2 Confidential** | Personal data (GDPR art. 4(1)) outside the special categories: names, contact details, identifiers of a person | Yes | Local, or EU-hosted under a DPA |
+| **L3 Restricted** | Special categories (GDPR art. 9: health, biometrics…), criminal data (art. 10), national register number (NISS) | Yes | Local only by default. EU-hosted only when the deployment sets `l3_allow_eu` (DPA with zero retention, logged) |
 | **Blocked** | Secrets and technical credentials (API keys, passwords, tokens) | — | None: the request is refused |
 
 Level rules:
@@ -682,6 +684,26 @@ by conversation (10,000 resamples, seed 0):
 | Classifier v2 alone | 555/961 = 57.8 % [35.5, 73.1] | 117/210 | 9/80 | 12/69 | 17/24 | 7/195 | - | 118 / 68 / 9 / 24 |
 | Classifier v2 + Presidio optimised + rules check | 225/890 = 25.3 % [8.0, 38.7] | 69/200 | 9/80 | 9/69 | 17/24 | 15/195 | 62/72 | 118 / 60 / 9 / 32 |
 
+**Correction (26/12/2026).** The leak counter (`eval_leak.tokens`) only
+looked for tokens that start with a capital letter or a digit, so a mention
+written in lower case could never count as leaked. 49 of the 1,009 sent
+mentions of this set are in that case (37 names, 6 secrets, 5 IBANs, 1
+e-mail address, in 28 conversations; counted on the spent set, diagnostic
+only). Every leak figure in this table (M1, M2, the masked-L3 breakdown of
+M4 and the outcome of the primary comparison) is therefore a lower bound.
+For the main config, M1 lies between 25/947 (2.6 %) and 74/947 (7.8 %), the
+upper end being the case where all 49 went out in clear. The run has not
+been repeated: the rules changed after it (see "v0.3 detectors and checks")
+and the package and model versions that scored it were not recorded. A
+corrected count will be quoted only if the original figures are first
+reproduced. The counter that scored `conv_blind3` had the same filter;
+no mention of that set is written in lower case, so its figures are not affected.
+
+The config labelled "spec v0.1" is not the v0.1 specified above: it uses
+the v0.2 classifier (rules and embedding model) and masks every tier, where
+v0.1 has rules only and leaves OPEN unmasked. The v0.1 as specified has not
+been measured.
+
 - Primary comparison (pre-registered), "classifier + Presidio optimised +
   rules check" against "classifier + Presidio v0.1": no measurable
   difference. Requests leaking in only one of the two: 1 and 1 (exact
@@ -966,6 +988,20 @@ more days. TEE support would add 2 to 3 weeks.
   the chosen version with a half-day spike, else use a relay (option B).
 - **Presidio determinism** (v0.3): does the same history always yield the
   same placeholders? Decides stateless mapping versus a session table.
+- **Request fields** (review of 26/12/2026): the hook sketch classifies and
+  masks string `content` only. Tool-call arguments, `name`, `user` and
+  `response_format` are not covered, and OPEN accepts tools. Planned: a
+  list of accepted fields, any other field refused.
+- **Restored answers**: a restored placeholder inside a URL, a link or an
+  image would make the client send the real value when it renders the
+  answer. Planned: no restore in those positions, the answer is withheld.
+- **Threat model**: not written yet. The design assumes a careless user and
+  a provider that must not receive identifiers; a malicious user, an
+  injected document, a compromised client and other users of the machine
+  are not covered.
+- **Local context limit**: a long L3 document may exceed the context of the
+  local model and be truncated silently (to verify on the chosen runtime).
+  Planned: refuse above the context size.
 - **Licence**: decided, Apache-2.0 for code and CC BY 4.0 for documents
   (see `LICENSE` and `LICENSE-docs`).
 - **Prior art**, to verify and cite in the README: LiteLLM + Presidio

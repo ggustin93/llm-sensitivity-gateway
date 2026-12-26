@@ -11,7 +11,7 @@ LLM requests are pseudonymized, routed by data sensitivity to a local, EU-hosted
 > **Status: design specification. The gateway is not implemented yet.**
 > The classifier, the masking and a leak evaluation are prototyped in `bench/`, on synthetic data only.
 
-A local proxy between an application and its LLM providers. It replaces identifiers before a request leaves the machine, and it decides from the sensitivity of the request which providers may receive it.
+A local proxy between an application and its LLM providers. It replaces identifiers in requests that carry personal data before they leave the machine, and it decides from the sensitivity of the request which providers may receive it.
 
 It makes hybrid use possible: public and internal requests can use a cloud model, personal data goes pseudonymized to an EU-hosted model, and the most sensitive requests stay on a local model. Among the models a request is allowed to use, the smallest one expected to do the job is chosen, to limit tokens, cost and energy.
 
@@ -23,7 +23,7 @@ Applications that send documents or questions to hosted LLMs send along whatever
 
 ## Two mechanisms
 
-1. **Pseudonymization.** Direct identifiers (names, e-mail addresses, phone numbers, IBAN, national register numbers) are replaced by placeholders such as `[PERSON_1]` before a request leaves the machine, and restored in the response. The mapping is reversible and stays local. This is pseudonymization in the GDPR sense, not anonymization: identifiers the detector misses, dates, rare values and the structure of a document remain, so the text must still be treated as personal data.
+1. **Pseudonymization.** From level L2 up, direct identifiers (names, e-mail addresses, phone numbers, IBAN, national register numbers) are replaced by placeholders such as `[PERSON_1]` before a request leaves the machine, and restored in the response. The mapping is reversible and stays local. This is pseudonymization in the GDPR sense, not anonymization: identifiers the detector misses, dates, rare values and the structure of a document remain, so the text must still be treated as personal data.
 2. **Routing by sensitivity level, with refusal.** Each request is given a level, and each level has its own list of allowed providers. If no allowed provider can take the request, it is refused with a reason. A timeout, a rate limit or a classification error does not send it elsewhere.
 
 | Level | What it covers | Pseudonymized | May go to |
@@ -50,12 +50,14 @@ On a held-out set scored once, with the configuration committed beforehand (70 c
 - 2 of the 69 requests that were truly L3 were still sent to an external provider.
 - 17 of the 24 requests carrying a secret were refused. The other 7 were classified too low.
 
+Correction of 26/12/2026: the leak counter missed mentions written in lower case (49 of the 1,009 sent mentions), so the two leak rates above are lower bounds. For the second one the upper bound is 7.8 %. The run has not been repeated; the cause and the limits are in the specification.
+
 The sample is too small to claim a rate below 1 %. Full tables and limits: [specification](docs/spec.md#blind-set-4-leaks-routing-and-classifier-v2-03112026) and [`bench/README.md`](bench/README.md).
 
 ### Method
 
 - Each test set is written before any run, and the configuration to score is committed before scoring.
-- A set is scored once. It is then marked as spent and locked by hash in [`bench/check.py`](bench/check.py), and no new figure is quoted from it. Later re-readings of a spent set are labelled "diagnostic only".
+- A set is scored once. It is then marked as spent and locked by hash in [`bench/check.py`](bench/check.py), and no new figure is quoted from it. Since 26/12/2026 the evaluation script refuses a spent set and never overwrites a results file. Later re-readings of a spent set are labelled "diagnostic only".
 - Rates come with 95 % intervals: Wilson intervals on the first sets, a cluster bootstrap by conversation (10,000 resamples) on the fourth. The planned comparison between two configurations is paired (exact McNemar test).
 - Results are reported as they came out, including the negative ones: the planned comparison on the fourth set found no measurable difference between the two masking configurations, and a second version of the classifier leaked more and was not kept.
 
@@ -66,7 +68,7 @@ The sample is too small to claim a rate below 1 %. Full tables and limits: [spec
 - Mentions cluster by conversation: one staff export carries 16 % of the mentions of the fourth set.
 - Rules were added after reading the fourth set, so their effect is unknown until a fifth blind set is scored.
 - Routing by complexity, the answer quality of the local model, latency under load and energy use have not been measured. German was a smoke test only.
-- Everything ran on one laptop (Apple M1).
+- Everything ran on one laptop (Apple M1). The package and model versions of these runs were not recorded, and rules were changed afterwards, so the figures of the fourth set cannot be regenerated from this repository as it stands.
 
 ## Scope of v0.1
 
