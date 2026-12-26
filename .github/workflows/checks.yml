@@ -10,25 +10,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the tags are needed below
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Spent-set hashes, data schema, rule self-checks (standard library only)
         run: python3 bench/check.py --light
-  selfchecks:
+      - name: Spent data, published results and hash lines unchanged since the last tag
+        run: python3 bench/check.py --light --since "$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || git rev-list --max-parents=0 HEAD)"
+  full:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Presidio (no language model needed for these checks)
-        run: pip install presidio-analyzer==2.2.366
-      - name: Self-checks of the Presidio setup and of the leak evaluation
-        run: |
-          python3 bench/presidio_setup.py
-          python3 bench/eval_leak.py selfcheck
+      - name: Install the packages of the self-checks (no torch, no per-language model)
+        run: pip install -r bench/requirements-check.txt
+      - name: Full check (adds the person gate, the Presidio setup and the leak evaluation self-checks)
+        run: python3 bench/check.py
       - name: Dry run of the leak evaluation on a spent set (fake detector and triage, no figure)
         run: python3 bench/eval_leak.py dryrun conv_blind4.json
-      - name: A spent set is refused
-        run: python3 bench/eval_leak.py conv_blind4.json 2>&1 | grep -q "scored once"
+      - name: A spent set is refused before loading any models
+        working-directory: bench
+        run: |
+          if message=$(python3 -c 'from check import SPENT_CONV; from eval_leak import target; target("conv_blind4.json", False, SPENT_CONV)' 2>&1); then
+            exit 1
+          fi
+          printf '%s\n' "$message" | grep -q "scored once"

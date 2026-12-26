@@ -62,7 +62,7 @@ def metrics(recs):
 
     for conv in dict.fromkeys(r["conv"] for r in recs):
         rs = [r for r in recs if r["conv"] == conv]
-        sent, out_ids, leaked, pub_sent, pub_masked, people = set(), set(), set(), set(), set(), {}
+        sent, out_ids, leaked, pub_sent, pub_masked, people, kinds = set(), set(), set(), set(), set(), {}, {}
         for r in rs:
             if r["route"] == "refused":
                 continue
@@ -74,12 +74,16 @@ def metrics(recs):
                             pub_masked.add(m["id"])
                     continue
                 sent.add(m["id"]); people.setdefault(m["identity"], set()).add(m["id"])
+                if m.get("type"):  # sets in the old format have no type
+                    kinds.setdefault(m["type"], set()).add(m["id"])
                 if r["route"] in EXTERNAL:
                     out_ids.add(m["id"])
                     if m["clear"]:
                         leaked.add(m["id"])
         add("M1 leaked mentions", conv, len(leaked), len(sent))
         add("M1 leaked, among mentions sent out", conv, len(leaked), len(out_ids))  # a mention kept local cannot leak
+        for kind, ids in kinds.items():
+            add(BY_TYPE + kind, conv, len(ids & leaked), len(ids))
         add("M2 leaked people", conv, sum(bool(ids & leaked) for ids in people.values()), len(people))
         add("M7 over-masking", conv, len(pub_masked), len(pub_sent))
         for r in rs:
@@ -104,6 +108,7 @@ def metrics(recs):
     return out
 
 
+BY_TYPE = "M1 leaked mentions, type "  # one metric per mention type, counts only
 METRICS = ["M1 leaked mentions", "M1 leaked, among mentions sent out", "M2 leaked people", "M3 local à tort", "M4 sorti à tort", "M4 of which unmasked",
            "M4 of which masked, identifier leaked", "M4 of which masked, nothing in clear", "M5 under-classified",
            "M5 over-classified", *[f"M5 {d}-classified, true {l}" for l in RANK for d in ("under", "over")],
@@ -112,6 +117,14 @@ METRICS = ["M1 leaked mentions", "M1 leaked, among mentions sent out", "M2 leake
 
 def total(per_conv):
     return tuple(map(sum, zip(*per_conv.values()))) if per_conv else (0, 0)
+
+
+def percentiles(stats, alpha=0.05):
+    if not stats:  # no draw with a non-zero denominator
+        return None
+    stats.sort()
+    last = len(stats) - 1
+    return stats[int(alpha / 2 * last)], stats[int((1 - alpha / 2) * last)]
 
 
 def bootstrap(per_conv, B=10000, seed=0, alpha=0.05):
@@ -123,8 +136,7 @@ def bootstrap(per_conv, B=10000, seed=0, alpha=0.05):
         n = sum(x[1] for x in draw)
         if n:  # ponytail: empty draws are skipped, which conditions the interval on n > 0
             stats.append(sum(x[0] for x in draw) / n)
-    stats.sort()  # no draw with n > 0 (a config that sends nothing): no interval
-    return (stats[int(alpha / 2 * (len(stats) - 1))], stats[int((1 - alpha / 2) * (len(stats) - 1))]) if stats else None
+    return percentiles(stats, alpha)
 
 
 def paired_bootstrap(per_conv_a, per_conv_b, B=10000, seed=0, alpha=0.05):
@@ -135,8 +147,7 @@ def paired_bootstrap(per_conv_a, per_conv_b, B=10000, seed=0, alpha=0.05):
         na, nb = (sum(p[k][1] for k in draw) for p in (per_conv_a, per_conv_b))
         if na and nb:  # ponytail: empty draws are skipped, which conditions the interval on n > 0
             stats.append(sum(per_conv_a[k][0] for k in draw) / na - sum(per_conv_b[k][0] for k in draw) / nb)
-    stats.sort()  # no draw with n > 0 (a config that sends nothing): no interval
-    return (stats[int(alpha / 2 * (len(stats) - 1))], stats[int((1 - alpha / 2) * (len(stats) - 1))]) if stats else None
+    return percentiles(stats, alpha)
 
 
 def wilson(k, n, z=1.96):
@@ -151,7 +162,11 @@ def wilson(k, n, z=1.96):
 def exact(k, n, alpha=0.05):
     """Clopper-Pearson interval for k of n independent units (conversations), by bisection on the binomial tail."""
     def tail(p, ks):
-        return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in ks)
+        if p == 0 or p == 1:
+            return float(int(p * n) in ks)
+        # Work in logs: converting a central binomial coefficient to float overflows for large sets.
+        a, b = math.log(p), math.log1p(-p)
+        return sum(math.exp(log_choose[i] + i * a + (n - i) * b) for i in ks)
 
     def solve(f):  # f increases with p; smallest p with f(p) >= alpha / 2
         lo, hi = 0.0, 1.0
@@ -161,9 +176,66 @@ def exact(k, n, alpha=0.05):
         return hi
     if not n:
         return 0.0, 1.0
+    log_choose = [math.lgamma(n + 1) - math.lgamma(i + 1) - math.lgamma(n - i + 1) for i in range(n + 1)]
     low = 0.0 if k == 0 else solve(lambda p: tail(p, range(k, n + 1)))
     high = 1.0 if k == n else 1 - solve(lambda q: tail(1 - q, range(0, k + 1)))
     return low, high
+
+
+def random_routing(recs, B=1000, seed=0):
+    """M1 when the routes of the config are dealt at random to its requests that were not refused: what the share of
+    requests kept local buys by itself, whichever requests the classifier picks. Returns (mean, 2.5 %, 97.5 %)."""
+    rng, live = random.Random(seed), [r for r in recs if r["route"] != "refused"]
+    routes, stats = [r["route"] for r in live], []
+    for _ in range(B):
+        rng.shuffle(routes)
+        k, n = total(metrics([dict(r, route=x) for r, x in zip(live, routes)]).get("M1 leaked mentions", {}))
+        if n:
+            stats.append(k / n)
+    if not stats:
+        return None
+    return sum(stats) / len(stats), *percentiles(stats)
+
+
+def triage_scores(conf):
+    """conf: {expected level: {predicted level: count}}. The two recalls are the constraint (plan: both >= 95 %);
+    among triages that meet it, fewer requests classified too high is better. L3 predicted Blocked is a recall hit
+    (refused, nothing leaves) and still counts as too high. Macro F1 covers observed or predicted levels."""
+    cells = [(e, p, c) for e, row in conf.items() for p, c in row.items()]
+    low = sum(c for e, p, c in cells if RANK[p] < RANK[e])
+    high = sum(c for e, p, c in cells if RANK[p] > RANK[e])
+    l3, secret = conf.get("L3", {}), conf.get("Blocked", {})
+    n3, k3 = sum(l3.values()), l3.get("L3", 0) + l3.get("Blocked", 0)
+    nb, kb = sum(secret.values()), secret.get("Blocked", 0)
+    f1 = []
+    for level in sorted(set(conf) | {p for _, p, _ in cells}):
+        row = conf.get(level, {})
+        tp = row.get(level, 0)
+        predicted, true = sum(c for e, p, c in cells if p == level), sum(row.values())
+        f1.append(2 * tp / (predicted + true) if predicted + true else 0.0)
+    return {"too low": low, "too high": high, "cost (10 x too low + too high)": 10 * low + high,
+            "L3 recall": {"k": k3, "n": n3, "wilson": wilson(k3, n3)},
+            "Secret recall": {"k": kb, "n": nb, "wilson": wilson(kb, nb)},
+            "constraint met": bool(n3 and nb and k3 / n3 >= 0.95 and kb / nb >= 0.95),
+            "macro F1": sum(f1) / len(f1) if f1 else None}
+
+
+def triage(recs):
+    """The classifier by itself, on the requests that have an expected and a predicted level, with two naive triages
+    as references: every request L3, and levels drawn at random in the true proportions (expected counts)."""
+    conf = {}
+    for r in recs:
+        if r["expect"] and r["pred"] is not None:
+            row = conf.setdefault(r["expect"]["level"], {})
+            row[r["pred"]] = row.get(r["pred"], 0) + 1
+    if not conf:
+        return None
+    true = {e: sum(row.values()) for e, row in conf.items()}
+    n = sum(true.values())
+    return {"confusion (expected -> predicted)": conf, **triage_scores(conf),
+            "reference, every request L3": triage_scores({e: {"L3": c} for e, c in true.items()}),
+            "reference, levels at random in the true proportions":
+                triage_scores({e: {p: c * m / n for p, m in true.items()} for e, c in true.items()})}
 
 
 def fmt(v, min_n=12):
@@ -474,9 +546,33 @@ if __name__ == "__main__":
         {"role": "assistant", "expect": {"level": "L3", "complexity": "S", "route": "local"}, "text": "Ok."}]}
     errs = validate([short], spent=["Ok."], **loose)
     assert any(e.startswith("v3: NISS checksum") for e in errs) and any(e.startswith("v3: exact copy") for e in errs), errs
+    # M1 per mention type, and the triage measure on the same five requests
+    typed = [dict(r, mentions=[dict(m, type="NISS" if m["id"] == 2 else "PERSON") for m in r["mentions"]]) for r in recs]
+    T = {k: total(v) for k, v in metrics(typed).items() if k.startswith(BY_TYPE)}
+    assert T == {BY_TYPE + "PERSON": (0, 2), BY_TYPE + "NISS": (1, 1)}, T
+    t = triage(recs)
+    assert t["confusion (expected -> predicted)"] == {"L3": {"L3": 1, "L2": 1}, "OPEN": {"L3": 1}, "Blocked": {"Blocked": 1},
+                                                      "L2": {"L2": 1}}, t
+    assert (t["too low"], t["too high"], t["cost (10 x too low + too high)"]) == (1, 1, 11) and not t["constraint met"]
+    assert (t["L3 recall"]["k"], t["L3 recall"]["n"], t["Secret recall"]["k"], t["Secret recall"]["n"]) == (1, 2, 1, 1)
+    ref = t["reference, every request L3"]  # the secret is missed, OPEN and L2 are too high, L3 recall is complete
+    assert (ref["too low"], ref["too high"], ref["L3 recall"]["k"], ref["Secret recall"]["k"]) == (1, 2, 2, 0), ref
+    assert abs(sum(t["reference, levels at random in the true proportions"][k] for k in ("too low", "too high")) - 3.6) < 1e-9
+    assert triage([dict(recs[0], expect=None)]) is None
+    blocked = triage_scores({"L3": {"Blocked": 1}, "Blocked": {"Blocked": 1}})
+    assert blocked["constraint met"] and blocked["too high"] == 1
+    assert triage_scores({"OPEN": {"OPEN": 1, "L2": 1}})["macro F1"] == 1 / 3  # predicted-only L2 has F1 zero
+    assert percentiles(list(reversed(range(41)))) == (1, 39)
+    # Only the first request has a clear mention. One of three routes is external.
+    deals = [{"conv": "x", "expect": None, "pred": None, "route": d, "masking": True,
+              "mentions": [M(0, "X", True)] if i == 0 else []} for i, d in enumerate(("local", "local", "eu"))]
+    mean, lo, hi = random_routing(deals, B=600)
+    assert abs(mean - 1 / 3) < 0.05 and (lo, hi) == (0, 1), (mean, lo, hi)
+    assert random_routing([dict(deals[0], route="refused")]) is None
     # exact interval: 0 of 80 gives 1 - 0.025 ** (1 / 80); 5 of 10 is symmetric; the ends are closed
     lo, hi = exact(0, 80)
     assert lo == 0.0 and abs(hi - (1 - 0.025 ** (1 / 80))) < 1e-9, (lo, hi)
+    assert abs(exact(0, 1200)[1] - (1 - 0.025 ** (1 / 1200))) < 1e-10
     lo, hi = exact(5, 10)
     assert abs(lo + hi - 1) < 1e-9 and abs(lo - 0.187086) < 1e-5, (lo, hi)
     assert exact(10, 10)[1] == 1.0 and exact(0, 0) == (0.0, 1.0)

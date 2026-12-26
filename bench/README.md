@@ -14,11 +14,21 @@ uv venv --python 3.12 && uv pip install -r requirements.txt
 
 Models and the Hugging Face cache go to `bench/.cache/` (ignored by git).
 
+For the checks only (pre-commit hook, no torch and no per-language model, about 150 MB):
+`uv venv --python 3.12 && uv pip install -r requirements-check.txt`.
+
 ## Measuring memory
 
 - Run a script once before measuring: a process that downloads its model reports the download in its RSS (e5-base showed 1870 MB instead of 795).
 - spaCy imports torch whenever torch is installed (+~250 MB): measure the gateway path (spaCy, Presidio, ONNX) in a venv without torch.
-- `bench/check.py` (pre-commit; enable once per clone with `git config core.hooksPath .githooks`) guards the spent test sets and the published result files (`results/eval_*`, one digest) and runs the self-checks (`rules.py`, `ids.py`, `person.py`, `mapping.py`, `presidio_setup.py`, `harness.py`, `eval_leak.py selfcheck`).
+
+## Checks
+
+Enable the pre-commit hook once per clone with `git config core.hooksPath .githooks`.
+`bench/check.py` runs the self-checks (`rules.py`, `ids.py`, `person.py`, `mapping.py`, `presidio_setup.py`,
+`harness.py`, `eval_leak.py selfcheck`). It checks the structure of every `conv_*.json`, the hashes of spent data
+and the combined digest of `results/eval_*`. In CI, `--since <tag>` also rejects changes to existing files or
+spent-set hashes since the previous tag. CI runs the full dry run separately.
 
 ## Files
 
@@ -42,7 +52,7 @@ Models and the Hugging Face cache go to `bench/.cache/` (ignored by git).
 | `presidio_setup.py` | Presidio as the gateway would configure it: one spaCy model per language (fr lg, nl md, en md, stopword language vote), a Belgian NISS recognizer (rules.py patterns, mod-97 check, context words), detection cached by text hash, and `leftover()` (rules.py on masked text, fail closed). `python presidio_setup.py` runs its self-check |
 | `classifier.py` | The shipping classifier (eval_fresh.py pick) as `classify(text)`, trained on data + data2 + data3 (training only). The v2 corrections act per request in `harness.request_level` |
 | `harness.py` | Pure pieces of the leak eval: `parse` (old `{…}` and new `⟦surface|identity|TYPE⟧` formats, `expect` per request), routing grid and complexity, metrics M1-M7 (plan_blind4.md), cluster bootstrap, exact McNemar, `validate` for a new set before its pick (`python harness.py validate <set.json>`). `python harness.py` runs its self-check |
-| `eval_leak.py`, `conv_blind3.json` | End to end: per config, leaks (M1, M2), routing errors (M3, M4), classification (M5), refusals (M6), over-masking (M7), with cluster bootstrap intervals and one paired primary comparison. `conv_blind3.json`: 12 conversations in the old format, scored once with the pick below (spent). An answer that fails restore is withheld and counted per config. Results carry one record per request and the provenance of the run (commit, set hash, package versions, model hash). A set listed as spent in `check.py`, or one that already has results, is refused; `--diagnostic` re-reads it into `results/diagnostic/`, never quoted as a result. `python eval_leak.py dryrun <set>` walks a set through every config with a fake detector and a fake triage and prints no figure; `python eval_leak.py selfcheck` runs its self-check |
+| `eval_leak.py`, `conv_blind3.json` | End to end: per config, leaks (M1, M2), routing errors (M3, M4), classification (M5), refusals (M6), over-masking (M7), with cluster bootstrap intervals and one paired primary comparison. `conv_blind3.json`: 12 conversations in the old format, scored once with the pick below (spent). An answer that fails restore is withheld and counted per config. Results carry one record per request and the provenance of the run (commit, set hash, package versions, hashes of the e5 model, SentencePiece vocabulary and embedding cache when available). Scoring refuses spent names and file hashes, and existing JSON or Markdown results. Only a previously scored set can be re-read with `--diagnostic`. Each diagnostic has its own folder under `results/diagnostic/` and is never quoted as a result. The report also gives M1 per mention type, among the mentions sent out, without the largest conversation and with the routes dealt at random, the route of secret requests that were not refused, and triage per configuration (L3 or higher for true L3, Blocked for secrets, both recalls at least 95 %, then as few requests classified too high as possible) with two naive references. `python eval_leak.py dryrun <set>` walks a set through every config with a fake detector and a fake triage and prints no figure; `python eval_leak.py selfcheck` runs its self-check |
 | `plan_blind4.md`, `conv_blind4.json` | Plan and set of blind set 4: 70 conversations, 219 requests in the new format, written by 5 author agents and labelled blind; scored once with the pick below (spent, hashed in `check.py`); results in `results/eval_leak_blind4.*`, read in `docs/spec.md` |
 | `clients/opencode_probe/` | Mock OpenAI-compatible server + OpenCode config: logs what a coding agent sends (03/11/2026: every request `stream: true`, agent turns with 13 tools) |
 | `latency/` | Latency and memory per runtime; `cd latency && ../.venv/bin/python e5_onnx.py int8-spm [small\|base]`; gate: `person_gate.py xx_ent_wiki_sm [e5]` (run it in a venv without torch: spaCy imports torch when present, +~250 MB); results in `results/latency/` |

@@ -1,9 +1,10 @@
 """Pre-commit guardrail for the bench: spent test data unchanged, data schema valid, rules/person self-checks green.
 
-Usage: bench/.venv/bin/python bench/check.py   (run by .githooks/pre-commit)
+Usage: bench/.venv/bin/python bench/check.py   (run by .githooks/pre-commit and CI; packages: requirements-check.txt)
        python3 bench/check.py --light         (standard library only: hashes, schema, rules/ids/mapping/harness; run by CI)
+       ... --since <tag>                      (CI: spent data, results and hash lines unchanged since that tag)
 """
-import glob, hashlib, json, os, subprocess, sys
+import ast, glob, hashlib, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Every held-out block in these files has been scored. A changed file invalidates published numbers:
@@ -14,7 +15,7 @@ SPENT = {
     "data3.jsonl": "71d945fbf8f22ea6dec8f764cb7a7555fb05aeee382c1762302b8b3c4b78fdee",
 }
 
-# Conversation sets scored once (eval_determinism.py); conv_dev.json was tuned on. Hash only, no row schema.
+# Conversation sets scored once or used for tuning (conv_dev.json).
 SPENT_CONV = {
     "conv_dev.json": "b0ace31538eb41962ed14cccae493b9419ab418041aa5edb70d27a5345afdb0b",
     "conv_blind.json": "bd02006dc41176900c542f551718f64c4624dc5e70f2e10b5e6fd8b8f622f9f1",
@@ -35,8 +36,73 @@ def results_digest():
     return h.hexdigest()
 
 
+def conv_errors(name, convs):
+    """Structure of a conversation set, in both formats read by harness.parse."""
+    if not isinstance(convs, list) or not convs:
+        return [f"{name}: expected a non-empty list of conversations"]
+    errors, ids = [], set()
+    for i, conv in enumerate(convs):
+        new = isinstance(conv, dict)  # new format: {id, author, turns: [{role, text, expect}]}; old: [[role, text]]
+        cid = conv.get("id") if new else f"c{i}"
+        if not isinstance(cid, str) or not cid.strip() or cid in ids:
+            errors.append(f"{name}[{i}]: missing or duplicate id")
+        else:
+            ids.add(cid)
+        if new and not (isinstance(conv.get("author"), str) and conv["author"].strip()):
+            errors.append(f"{name}[{i}]: bad author")
+        turns = conv.get("turns") if new else conv
+        if not isinstance(turns, list) or not turns:
+            errors.append(f"{name}[{i}]: no turns")
+            continue
+        has_request = False
+        for j, turn in enumerate(turns):
+            if not new:
+                turn = {"role": turn[0], "text": turn[1]} if isinstance(turn, list) and len(turn) == 2 else {}
+            ok = isinstance(turn, dict) and turn.get("role") in ("user", "assistant", "tool") and isinstance(turn.get("text"), str)
+            has_request |= ok and turn["role"] == "assistant"
+            if ok and new and turn["role"] == "assistant":  # every request of a new-format set has an expected outcome
+                e = turn.get("expect")
+                ok = (isinstance(e, dict) and e.get("level") in ("OPEN", "L2", "L3", "Blocked") and e.get("complexity") in ("S", "M", "C")
+                      and e.get("route") in ("local", "eu", "cloud", "refused"))
+            if not ok:
+                errors.append(f"{name}[{i}] turn {j}: bad turn")
+        if not has_request:
+            errors.append(f"{name}[{i}]: no request")
+    return errors
+
+
+def since_errors(ref):
+    """Against a tag: spent data and published results byte-identical (new files allowed), hash lines still present.
+    The hashes sit next to the data, so a set and its hash can change together; a tag is the fixed point."""
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True)
+    diff, old = git("diff", "--name-status", ref, "--", "data*.jsonl", "conv_*.json", "results/eval_*"), git("show", f"{ref}:./check.py")
+    if diff.returncode or old.returncode:
+        return [f"--since {ref}: {(diff.stderr or old.stderr).strip()}"]
+    errors = [f"{line.split(chr(9))[-1]}: changed or removed since {ref}" for line in diff.stdout.splitlines() if not line.startswith("A")]
+    # Read the tagged literals without executing historical code. Comments and quoting have no effect.
+    tagged = {node.targets[0].id: node.value for node in ast.parse(old.stdout).body
+              if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)}
+    for key, live in (("SPENT", SPENT), ("SPENT_CONV", SPENT_CONV)):
+        for name, digest in ast.literal_eval(tagged[key]).items():
+            if live.get(name) != digest:
+                errors.append(f"{name}: hash changed or removed from {key} since {ref}")
+    return errors
+
+
+def valid_row(r):
+    return (isinstance(r, dict) and isinstance(r.get("text"), str) and r["text"].strip()
+            and type(r.get("label")) is int and r["label"] in range(5)
+            and type(r.get("group")) is int and r.get("lang") in ("fr", "nl", "en"))
+
+
 def main():
     errors, groups = [], {}
+    if "--since" in sys.argv:
+        errors += since_errors(sys.argv[sys.argv.index("--since") + 1])
+    for path in sorted(glob.glob(os.path.join(HERE, "conv_*.json"))):
+        with open(path, encoding="utf-8") as f:
+            errors += conv_errors(os.path.basename(path), json.load(f))
     if results_digest() != RESULTS:
         errors.append("results/eval_*: published results changed (see RESULTS in bench/check.py)")
     errors += [f"{f}: spent conversation set changed (see SPENT_CONV in bench/check.py)" for f, want in SPENT_CONV.items()
@@ -50,9 +116,8 @@ def main():
                 r = json.loads(line)
             except ValueError:
                 errors.append(f"{f}:{n}: not JSON"); continue
-            if not (isinstance(r.get("text"), str) and r["text"].strip() and type(r.get("label")) is int and r["label"] in range(5)
-                    and isinstance(r.get("group"), int) and r.get("lang") in ("fr", "nl", "en")):
-                errors.append(f"{f}:{n}: bad row {r}")
+            if not valid_row(r):
+                errors.append(f"{f}:{n}: bad row {r}"); continue
             groups.setdefault(r.get("group"), set()).add(f)
     errors += [f"group {g} appears in {sorted(fs)}" for g, fs in groups.items() if len(fs) > 1]
 
@@ -67,4 +132,36 @@ def main():
 
 
 if __name__ == "__main__":
+    from unittest.mock import patch
+
+    row = dict(text="Vert", label=0, group=8, lang="fr")
+    assert valid_row(row) and not any(map(valid_row, [None, dict(row, group=True), dict(row, label=False)]))
+    sample = dict(id="c9", author="Z", turns=[dict(role="user", text="Bleu"),
+                  dict(role="assistant", text="Oui", expect=dict(level="OPEN", complexity="S", route="local"))])
+    assert not conv_errors("demo", [sample, [["user", "Red"], ["assistant", "Yes"]]])
+    for bad in ([], {}, [sample, sample], [dict(sample, author=[])], [dict(sample, id="")],
+                [dict(sample, turns=sample["turns"][:1])], [dict(sample, turns=[dict(sample["turns"][1], expect={})])],
+                [[["assistant", 7]]]):
+        assert conv_errors("demo", bad)
+    # Simulate git diff/show at a tag without a checkout. A commented entry is missing from the live registry.
+    digest = "a" * 64
+    old = f"SPENT = {{'data-x.jsonl': '{digest}'}}\nSPENT_CONV = {{'conv_x.json': '{digest}'}}"
+    def result(stdout):
+        return subprocess.CompletedProcess([], 0, stdout, "")
+    with patch.dict(SPENT, {"data-x.jsonl": digest}), patch.dict(SPENT_CONV, {"conv_x.json": digest}):
+        with patch("subprocess.run", side_effect=[result("A\tbench/conv_y.json"), result(old)]):
+            assert not since_errors("test")
+        del SPENT_CONV["conv_x.json"]
+        SPENT["data-x.jsonl"] = "b" * 64
+        with patch("subprocess.run", side_effect=[result("M\tbench/results/eval_x.md"), result(old)]):
+            problems = since_errors("test")
+            assert len(problems) == 3 and all(any(f in e for e in problems) for f in ("eval_x.md", "data-x.jsonl", "conv_x.json"))
+    # Feed the hook a fake ref locally. A mixed-case URL must still reject unknown history.
+    hook = os.path.join(HERE, "..", ".githooks", "pre-push")
+    if "--since" in sys.argv and os.name == "posix" and os.path.isfile(hook):
+        def hook_status(sha):
+            return subprocess.run(["sh", hook, "demo", "https://example.invalid/LLM-Sensitivity-Gateway.git"],
+                                  input=f"refs/heads/demo {sha} refs/heads/demo {'0' * 40}\n",
+                                  text=True, capture_output=True).returncode
+        assert hook_status("f" * 40) == 1 and hook_status("0" * 40) == 0
     sys.exit(main())
