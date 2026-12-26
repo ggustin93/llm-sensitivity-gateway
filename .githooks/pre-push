@@ -1,0 +1,10 @@
+#!/bin/sh
+# Refuses to push to the public repository any commit that does not descend from its first commit alone.
+# Enable once per clone: git config core.hooksPath .githooks
+ROOT=d37dee65757faecfea2346f805772e4a3d6a12b4
+case "$2" in *llm-sensitivity-gateway*) ;; *) exit 0 ;; esac
+while read -r _ sha _ _; do
+    case "$sha" in *[!0]*) ;; *) continue ;; esac  # all zeros: a ref is being deleted
+    roots=$(git rev-list --max-parents=0 "$sha")
+    [ "$roots" = "$ROOT" ] || { echo "pre-push: $sha carries history from outside this repository; push refused"; exit 1; }
+done
