@@ -45,19 +45,19 @@ A request classified too low follows the list of the lower level, so the classif
 
 On a held-out set scored once, with the configuration committed beforehand (70 conversations, 219 requests, mostly French, Dutch and English):
 
-- With masking alone and every request sent out, 38 % of the sensitive mentions reached the provider in clear.
+- With masking alone and every request sent out, 38 % of the sensitive mentions reached the provider in clear (41 % once the counting error described below is corrected).
 - With the classifier, masking and a final check for identifiers left in clear, 2.6 % did (95 % interval 0.0 to 7.2 %). Most of that comes from routing: 180 of 219 requests stayed local, including 61 of the 80 that could have gone out. The answer quality of that local traffic was not measured.
 - 2 of the 69 requests that were truly L3 were still sent to an external provider.
 - 17 of the 24 requests carrying a secret were refused. The other 7 were classified too low.
 
-Correction of 26/12/2026: the leak counter missed mentions written in lower case (49 of the 1,009 sent mentions), so the two leak rates above are lower bounds. For the second one the count alone puts the upper bound at 7.8 %, above the interval quoted, which was computed before the correction. The run has not been repeated; the cause and the limits are in the specification.
+Correction of 26/12/2026: the leak counter could not count some mentions, for instance a name typed entirely in lower case. That day the same configurations were replayed on the same set, at the commit of the first run and in an environment rebuilt from the pinned versions. With the code unchanged, the replay gave back the published results files byte for byte. With only the counter corrected, the first rate becomes 41 % (415 of 1,009) and the second stays at 2.6 % (25 of 947). This corrects a count on a set that was already scored; it is not a second evaluation. The details and the other corrected figures are in the specification.
 
 The sample is too small to claim a rate below 1 %. Full tables and limits: [specification](docs/spec.md#blind-set-4-leaks-routing-and-classifier-v2-03112026) and [`bench/README.md`](bench/README.md).
 
 ### Method
 
 - Each test set is written before any run, and the configuration to score is committed before scoring.
-- A set is scored once. It is then marked as spent and locked by hash in [`bench/check.py`](bench/check.py), and no new figure is quoted from it. Since 26/12/2026 the evaluation script refuses a spent set and never overwrites a results file. Later re-readings of a spent set are labelled "diagnostic only".
+- A set is scored once. It is then marked as spent and locked by hash in [`bench/check.py`](bench/check.py), and no new result is drawn from it; the one exception is the correction above, which recounts the fourth set with the original configurations, rules and thresholds. Since 26/12/2026 the evaluation script refuses a spent set and never overwrites a results file. Later re-readings of a spent set are labelled "diagnostic only".
 - Rates come with 95 % intervals: Wilson intervals on the first sets, a cluster bootstrap by conversation (10,000 resamples) on the fourth. The planned comparison between two configurations is paired (exact McNemar test).
 - Results are reported as they came out, including the negative ones: the planned comparison on the fourth set found no measurable difference between the two masking configurations, and a second version of the classifier leaked more and was not kept.
 
@@ -68,7 +68,7 @@ The sample is too small to claim a rate below 1 %. Full tables and limits: [spec
 - Mentions cluster by conversation: one staff export carries 16 % of the mentions of the fourth set.
 - Rules were added after reading the fourth set, so their effect is unknown until a fifth blind set is scored.
 - Routing by complexity, the answer quality of the local model, latency under load and energy use have not been measured. German was a smoke test only.
-- Everything ran on one laptop (Apple M1). The package and model versions of these runs were not recorded, and rules were changed afterwards, so the figures of the fourth set cannot be regenerated from this repository as it stands.
+- Everything ran on one laptop (Apple M1). On 26/12/2026 the two published results files of the fourth set were reproduced byte for byte, again on an Apple M1, from the commit of the original run and a rebuilt environment, now locked with hashes in `bench/requirements.lock`. Other processor types are untested. That commit predates this repository, whose code holds rules added later and refuses to score that set again.
 
 ## Scope of v0.1
 
@@ -101,7 +101,7 @@ This repository starts from a snapshot of a private working repository. The comm
 python3 bench/check.py --light   # standard library only: spent-set hashes, data schema, self-checks of the rules
 ```
 
-The full evaluation needs Python 3.12 and the pinned packages in `bench/requirements.txt`; see [`bench/README.md`](bench/README.md). It has only been run on an Apple M1.
+The full evaluation needs Python 3.12 and the locked packages in `bench/requirements.lock`; see [`bench/README.md`](bench/README.md). It has only been run on an Apple M1.
 
 ## Related work
 

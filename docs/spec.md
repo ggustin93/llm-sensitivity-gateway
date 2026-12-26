@@ -684,38 +684,65 @@ by conversation (10,000 resamples, seed 0):
 | Classifier v2 alone | 555/961 = 57.8 % [35.5, 73.1] | 117/210 | 9/80 | 12/69 | 17/24 | 7/195 | - | 118 / 68 / 9 / 24 |
 | Classifier v2 + Presidio optimised + rules check | 225/890 = 25.3 % [8.0, 38.7] | 69/200 | 9/80 | 9/69 | 17/24 | 15/195 | 62/72 | 118 / 60 / 9 / 32 |
 
-**Correction (26/12/2026).** The leak counter (`eval_leak.tokens`) only
-looked for tokens that start with a capital letter or a digit, so a mention
-written in lower case could never count as leaked. 49 of the 1,009 sent
-mentions of this set are in that case (37 names, 6 secrets, 5 IBANs, 1
-e-mail address, in 28 conversations; counted on the spent set, diagnostic
-only). M1 and M2 in this table are therefore lower bounds. In the results
-file, the M4 breakdown moves the same way ("masked, identifier leaked" is a
-lower bound, "masked, nothing in clear" an upper bound), and the primary
-comparison, which is a difference between two configs, could move either way.
-For the main config, M1 lies between 25/947 (2.6 %) and 74/947 (7.8 %), the
-upper end being the case where all 49 went out in clear; the interval in
-the table was computed on the uncorrected count and does not cover that
-bound. The filter also makes 4 of the 74 public look-alikes always count as
-masked, so each M7 figure may be up to 4 too high. The run has not
-been repeated: the rules changed after it (see "v0.3 detectors and checks")
-and the package and model versions that scored it were not recorded. A
-corrected count will be quoted only if the original figures are first
-reproduced. The counter that scored `conv_blind3` had the same filter;
-no mention of that set is written in lower case, so its figures are not affected.
+**Correction (26/12/2026).** The leak counter (`eval_leak.tokens`) counted
+a mention through its tokens of three characters or more that start with a
+capital letter or a digit, or that hold an "@". A mention with no such
+token, for instance a name typed in lower case, could never count as
+leaked. A diagnostic count on the spent set found 49 of the 1,009 sent
+mentions in that case (37 names, 6 secrets, 5 IBANs, 1 e-mail address, in
+28 conversations), and 4 of the 74 public look-alikes, which always counted
+as masked. The corrected counter falls back on the other words of such a
+mention, and ignores case for a token that holds a digit or an "@".
+
+The set has one blind scoring, the one of 03/11/2026. For this correction
+the same configurations were replayed on the spent set on 26/12/2026, at the
+commit of the original run (`a151931`), with its rules and thresholds, on an
+Apple M1, in an environment rebuilt from the pinned package versions (now
+locked with hashes in `bench/requirements.lock`). The first replay, code
+unchanged, wrote two results files identical to the published ones, byte
+for byte. The second changed only the counter
+(`bench/results/eval_leak_blind4_recount.md`). The table above keeps the
+figures as published; the recount changes these:
+
+| Config | M1 published | M1 recounted | M2 | M7 |
+|---|---|---|---|---|
+| Presidio v0.1 alone | 397/1009 = 39.3 % | 426/1009 = 42.2 % [33.4, 49.6] | 154 → 165/234 | 55 → 51/74 |
+| Presidio optimised alone | 387/1009 = 38.4 % | 415/1009 = 41.1 % [31.2, 49.6] | 146 → 157/234 | 64 → 62/74 |
+| Classifier + Presidio v0.1 | 41/961 = 4.3 % | unchanged | unchanged | 55 → 51/74 |
+| Classifier + Presidio optimised | 38/961 = 4.0 % | unchanged | unchanged | 64 → 62/74 |
+| ... + rules check (fail closed) | 25/947 = 2.6 % | unchanged | unchanged | 63 → 61/73 |
+| Classifier v2 alone | 555/961 = 57.8 % | 574/961 = 59.7 % [37.1, 75.4] | 117 → 120/210 | - |
+| Classifier v2 + Presidio optimised + rules check | 225/890 = 25.3 % | 236/890 = 26.5 % [8.9, 40.2] | 69 → 72/200 | 62 → 60/72 |
+
+M1 and M2 of the three configs with classifier v1 and masking keep the
+same counts, and both paired comparisons below are unchanged. In the M4
+breakdown, "masked, identifier leaked" goes from 55 to 60 of 69 (Presidio
+v0.1 alone), from 56 to 60 (Presidio optimised alone) and from 5 to 8
+(classifier v2 with masking); the M4 totals are unchanged. The replay
+corrects a count. It is not a second scoring and says nothing more about
+how the system does on other data. The corrected counter still has limits,
+listed in the docstring of `eval_leak.tokens`. A first version of this
+note, the same day and before the recount, gave only bounds for the main
+config (2.6 % to 7.8 %). The earlier counter that scored `conv_blind3`
+kept the same kinds of token. Every mention of that set has one, but the
+set has not been recounted.
 
 The config labelled "spec v0.1" is not the v0.1 specified above: it uses
 the v0.2 classifier (rules and embedding model) and masks every tier, where
 v0.1 has rules only and leaves OPEN unmasked. The v0.1 as specified has not
 been measured.
 
+The reading below quotes the figures as published on 03/11/2026. Where the
+recount changes one, the recounted figure follows in square brackets.
+
 - Primary comparison (pre-registered), "classifier + Presidio optimised +
   rules check" against "classifier + Presidio v0.1": no measurable
   difference. Requests leaking in only one of the two: 1 and 1 (exact
   McNemar p = 1); paired bootstrap of the M1 difference [-4.8 %, +0.4 %];
   false refusals 8/195 against 7/195.
-- Masking alone leaks: with Presidio optimised and no classifier, 38 % of
-  sent mentions and 146 of 234 people reach the provider in clear. On
+- Masking alone leaks: with Presidio optimised and no classifier, 38 %
+  [41 %] of sent mentions and 146 [157] of 234 people reach the provider in
+  clear. On
   `conv_blind3` the same config leaked 0/83. A likely cause, to verify (the
   eval does not break leaks down by type): that set held mostly names and
   NISS, while this one adds identifiers no recognizer covers (patient,
@@ -732,13 +759,14 @@ been measured.
   wrongly 52 fewer requests and over-classified 52 fewer (both p < 0.001),
   but true L3 sent out 7 more (p = 0.016) and under-classified 16 more
   (p < 0.001); 19 of 69 true L3 requests are under-classified. Beside it,
-  M1 rises from 2.6 % to 25.3 % and false refusals from 8/195 to 15/195.
+  M1 rises from 2.6 % to 25.3 % [26.5 %] and false refusals from 8/195 to
+  15/195.
   As built, v2 trades leaks for routing and is not an improvement.
 - Secrets: every classifier config refuses 17 of the 24 requests that
   carry a secret (7 under-classified); where the other 7 went is not in
   the summary (to verify). Without the classifier no request is refused.
-- Over-masking: Presidio optimised masks 64 of 74 public look-alikes
-  (public figures in their public role, brands, cities), v0.1 55 of 74.
+- Over-masking: Presidio optimised masks 64 [62] of 74 public look-alikes
+  (public figures in their public role, brands, cities), v0.1 55 [51] of 74.
 - Per author (main config): P5, the support agent (its author prompt, not
   kept on file, asked for obfuscated identifiers), leaks 23 of 245
   mentions, the other authors 0 to 2; the cause is to verify. The spread
