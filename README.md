@@ -50,7 +50,7 @@ On a held-out set scored once, with the configuration committed beforehand (70 c
 - 2 of the 69 requests that were truly L3 were still sent to an external provider.
 - 17 of the 24 requests carrying a secret were refused. The other 7 were classified too low.
 
-Correction of 26/12/2026: the leak counter missed mentions written in lower case (49 of the 1,009 sent mentions), so the two leak rates above are lower bounds. For the second one the upper bound is 7.8 %. The run has not been repeated; the cause and the limits are in the specification.
+Correction of 26/12/2026: the leak counter missed mentions written in lower case (49 of the 1,009 sent mentions), so the two leak rates above are lower bounds. For the second one the count alone puts the upper bound at 7.8 %, above the interval quoted, which was computed before the correction. The run has not been repeated; the cause and the limits are in the specification.
 
 The sample is too small to claim a rate below 1 %. Full tables and limits: [specification](docs/spec.md#blind-set-4-leaks-routing-and-classifier-v2-03112026) and [`bench/README.md`](bench/README.md).
 

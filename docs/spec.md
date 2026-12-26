@@ -689,10 +689,15 @@ looked for tokens that start with a capital letter or a digit, so a mention
 written in lower case could never count as leaked. 49 of the 1,009 sent
 mentions of this set are in that case (37 names, 6 secrets, 5 IBANs, 1
 e-mail address, in 28 conversations; counted on the spent set, diagnostic
-only). Every leak figure in this table (M1, M2, the masked-L3 breakdown of
-M4 and the outcome of the primary comparison) is therefore a lower bound.
+only). M1 and M2 in this table are therefore lower bounds. In the results
+file, the M4 breakdown moves the same way ("masked, identifier leaked" is a
+lower bound, "masked, nothing in clear" an upper bound), and the primary
+comparison, which is a difference between two configs, could move either way.
 For the main config, M1 lies between 25/947 (2.6 %) and 74/947 (7.8 %), the
-upper end being the case where all 49 went out in clear. The run has not
+upper end being the case where all 49 went out in clear; the interval in
+the table was computed on the uncorrected count and does not cover that
+bound. The filter also makes 4 of the 74 public look-alikes always count as
+masked, so each M7 figure may be up to 4 too high. The run has not
 been repeated: the rules changed after it (see "v0.3 detectors and checks")
 and the package and model versions that scored it were not recorded. A
 corrected count will be quoted only if the original figures are first
