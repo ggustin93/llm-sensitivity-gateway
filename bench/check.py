@@ -3,7 +3,7 @@
 Usage: bench/.venv/bin/python bench/check.py   (run by .githooks/pre-commit)
        python3 bench/check.py --light         (standard library only: hashes, schema, rules/ids/mapping/harness; run by CI)
 """
-import hashlib, json, os, subprocess, sys
+import glob, hashlib, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Every held-out block in these files has been scored. A changed file invalidates published numbers:
@@ -23,29 +23,48 @@ SPENT_CONV = {
     "conv_blind4.json": "f6d9e0cbf1bfe51a387febba5b1fb980ff3608c83300eaa89dc74f44aaf9c1be",
 }
 
-errors, groups = [], {}
-errors += [f"{f}: spent conversation set changed (see SPENT_CONV in bench/check.py)" for f, want in SPENT_CONV.items()
-           if hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest() != want]
-for f, want in SPENT.items():
-    path = os.path.join(HERE, f)
-    if hashlib.sha256(open(path, "rb").read()).hexdigest() != want:
-        errors.append(f"{f}: spent test data changed (see SPENT in bench/check.py)")
-    for n, line in enumerate(open(path, encoding="utf-8"), 1):
-        try:
-            r = json.loads(line)
-        except ValueError:
-            errors.append(f"{f}:{n}: not JSON"); continue
-        if not (isinstance(r.get("text"), str) and r["text"].strip() and r.get("label") in range(5)
-                and isinstance(r.get("group"), int) and r.get("lang") in ("fr", "nl", "en")):
-            errors.append(f"{f}:{n}: bad row {r}")
-        groups.setdefault(r.get("group"), set()).add(f)
-errors += [f"group {g} appears in {sorted(fs)}" for g, fs in groups.items() if len(fs) > 1]
+# Published result files (results/eval_*, not results/diagnostic/ or results/latency/): one digest over their names and
+# contents. A changed, added or removed file fails; after a new scored set, update the digest in the same commit.
+RESULTS = "bdf428cbe48e20902e8c80a9de18f76985678c6521b991e5ff911b7f392b1103"
 
-LIGHT = ("rules.py", "ids.py", "mapping.py", "harness.py")  # no spaCy, Presidio or ONNX needed
-for script in LIGHT if "--light" in sys.argv else ("rules.py", "ids.py", "person.py", "mapping.py", "presidio_setup.py", "harness.py", "eval_leak.py selfcheck"):
-    p = subprocess.run([sys.executable, *script.split()], cwd=HERE, capture_output=True, text=True)
-    if p.returncode:
-        errors.append(f"{script} self-check failed:\n{p.stderr.strip()[-800:]}")
 
-print("\n".join(errors) or "bench check ok")
-sys.exit(1 if errors else 0)
+def results_digest():
+    h = hashlib.sha256()
+    for f in sorted(glob.glob(os.path.join(HERE, "results", "eval_*"))):
+        h.update(os.path.basename(f).encode() + b"\0" + hashlib.sha256(open(f, "rb").read()).digest())
+    return h.hexdigest()
+
+
+def main():
+    errors, groups = [], {}
+    if results_digest() != RESULTS:
+        errors.append("results/eval_*: published results changed (see RESULTS in bench/check.py)")
+    errors += [f"{f}: spent conversation set changed (see SPENT_CONV in bench/check.py)" for f, want in SPENT_CONV.items()
+               if hashlib.sha256(open(os.path.join(HERE, f), "rb").read()).hexdigest() != want]
+    for f, want in SPENT.items():
+        path = os.path.join(HERE, f)
+        if hashlib.sha256(open(path, "rb").read()).hexdigest() != want:
+            errors.append(f"{f}: spent test data changed (see SPENT in bench/check.py)")
+        for n, line in enumerate(open(path, encoding="utf-8"), 1):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                errors.append(f"{f}:{n}: not JSON"); continue
+            if not (isinstance(r.get("text"), str) and r["text"].strip() and type(r.get("label")) is int and r["label"] in range(5)
+                    and isinstance(r.get("group"), int) and r.get("lang") in ("fr", "nl", "en")):
+                errors.append(f"{f}:{n}: bad row {r}")
+            groups.setdefault(r.get("group"), set()).add(f)
+    errors += [f"group {g} appears in {sorted(fs)}" for g, fs in groups.items() if len(fs) > 1]
+
+    LIGHT = ("rules.py", "ids.py", "mapping.py", "harness.py")  # no spaCy, Presidio or ONNX needed
+    for script in LIGHT if "--light" in sys.argv else ("rules.py", "ids.py", "person.py", "mapping.py", "presidio_setup.py", "harness.py", "eval_leak.py selfcheck"):
+        p = subprocess.run([sys.executable, *script.split()], cwd=HERE, capture_output=True, text=True)
+        if p.returncode:
+            errors.append(f"{script} self-check failed:\n{p.stderr.strip()[-800:]}")
+
+    print("\n".join(errors) or "bench check ok")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

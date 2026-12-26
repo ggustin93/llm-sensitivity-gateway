@@ -15,3 +15,20 @@ jobs:
           python-version: "3.12"
       - name: Spent-set hashes, data schema, rule self-checks (standard library only)
         run: python3 bench/check.py --light
+  selfchecks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Presidio (no language model needed for these checks)
+        run: pip install presidio-analyzer==2.2.366
+      - name: Self-checks of the Presidio setup and of the leak evaluation
+        run: |
+          python3 bench/presidio_setup.py
+          python3 bench/eval_leak.py selfcheck
+      - name: Dry run of the leak evaluation on a spent set (fake detector and triage, no figure)
+        run: python3 bench/eval_leak.py dryrun conv_blind4.json
+      - name: A spent set is refused
+        run: python3 bench/eval_leak.py conv_blind4.json 2>&1 | grep -q "scored once"

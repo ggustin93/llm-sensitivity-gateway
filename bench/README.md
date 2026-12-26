@@ -18,7 +18,7 @@ Models and the Hugging Face cache go to `bench/.cache/` (ignored by git).
 
 - Run a script once before measuring: a process that downloads its model reports the download in its RSS (e5-base showed 1870 MB instead of 795).
 - spaCy imports torch whenever torch is installed (+~250 MB): measure the gateway path (spaCy, Presidio, ONNX) in a venv without torch.
-- `bench/check.py` (pre-commit; enable once per clone with `git config core.hooksPath .githooks`) guards the spent test sets and runs the self-checks (`rules.py`, `ids.py`, `person.py`, `mapping.py`, `presidio_setup.py`, `harness.py`, `eval_leak.py selfcheck`).
+- `bench/check.py` (pre-commit; enable once per clone with `git config core.hooksPath .githooks`) guards the spent test sets and the published result files (`results/eval_*`, one digest) and runs the self-checks (`rules.py`, `ids.py`, `person.py`, `mapping.py`, `presidio_setup.py`, `harness.py`, `eval_leak.py selfcheck`).
 
 ## Files
 
@@ -42,10 +42,16 @@ Models and the Hugging Face cache go to `bench/.cache/` (ignored by git).
 | `presidio_setup.py` | Presidio as the gateway would configure it: one spaCy model per language (fr lg, nl md, en md, stopword language vote), a Belgian NISS recognizer (rules.py patterns, mod-97 check, context words), detection cached by text hash, and `leftover()` (rules.py on masked text, fail closed). `python presidio_setup.py` runs its self-check |
 | `classifier.py` | The shipping classifier (eval_fresh.py pick) as `classify(text)`, trained on data + data2 + data3 (training only). The v2 corrections act per request in `harness.request_level` |
 | `harness.py` | Pure pieces of the leak eval: `parse` (old `{…}` and new `⟦surface|identity|TYPE⟧` formats, `expect` per request), routing grid and complexity, metrics M1-M7 (plan_blind4.md), cluster bootstrap, exact McNemar, `validate` for a new set before its pick (`python harness.py validate <set.json>`). `python harness.py` runs its self-check |
-| `eval_leak.py`, `conv_blind3.json` | End to end: per config, leaks (M1, M2), routing errors (M3, M4), classification (M5), refusals (M6), over-masking (M7), with cluster bootstrap intervals and one paired primary comparison. `conv_blind3.json`: 12 conversations in the old format, scored once with the pick below (spent). An answer that fails restore is withheld and counted per config. `python eval_leak.py selfcheck` runs its self-check |
+| `eval_leak.py`, `conv_blind3.json` | End to end: per config, leaks (M1, M2), routing errors (M3, M4), classification (M5), refusals (M6), over-masking (M7), with cluster bootstrap intervals and one paired primary comparison. `conv_blind3.json`: 12 conversations in the old format, scored once with the pick below (spent). An answer that fails restore is withheld and counted per config. Results carry one record per request and the provenance of the run (commit, set hash, package versions, model hash). A set listed as spent in `check.py`, or one that already has results, is refused; `--diagnostic` re-reads it into `results/diagnostic/`, never quoted as a result. `python eval_leak.py dryrun <set>` walks a set through every config with a fake detector and a fake triage and prints no figure; `python eval_leak.py selfcheck` runs its self-check |
 | `plan_blind4.md`, `conv_blind4.json` | Plan and set of blind set 4: 70 conversations, 219 requests in the new format, written by 5 author agents and labelled blind; scored once with the pick below (spent, hashed in `check.py`); results in `results/eval_leak_blind4.*`, read in `docs/spec.md` |
 | `clients/opencode_probe/` | Mock OpenAI-compatible server + OpenCode config: logs what a coding agent sends (03/11/2026: every request `stream: true`, agent turns with 13 tools) |
 | `latency/` | Latency and memory per runtime; `cd latency && ../.venv/bin/python e5_onnx.py int8-spm [small\|base]`; gate: `person_gate.py xx_ent_wiki_sm [e5]` (run it in a venv without torch: spaCy imports torch when present, +~250 MB); results in `results/latency/` |
+
+## Before a pick (from blind set 5)
+
+`python harness.py validate <set>` and `python eval_leak.py dryrun <set>` must both pass before the pick is committed.
+The dry run exists because the first run of blind set 4 crashed on a case the eval did not handle. After the scored
+run, the set goes into `SPENT_CONV` and the digest `RESULTS` of `check.py` is updated in the commit that adds the results.
 
 ## Pick for `conv_blind.json` (committed before scoring, 03/11/2026)
 
@@ -90,6 +96,11 @@ placeholder the gateway did not issue (fail closed); `eval_leak.run` had no case
 withholds the answer (the history gets "gateway: answer withheld", like a refusal) and each config reports
 "answers withheld at restore"; `eval_leak.py selfcheck` covers it. Data unchanged (same sha256); everything else as
 in the pick above. Run once more, reported as is.
+
+Correction (26/12/2026, note only): `eval_leak.tokens` only counted tokens starting with a capital letter or a digit, so
+a mention written in lower case could not count as leaked (49 of the 1,009 sent mentions of this set). The leak figures
+of `conv_blind4` are lower bounds (no mention of `conv_blind3` is affected); see `docs/spec.md`. The config labelled "spec v0.1" uses the v0.2
+classifier and masks every tier, which the v0.1 specification does not.
 
 Correction (03/11/2026, after the run, note only): `b4-P2-10` carries 156 of the 962 sent mentions (16 %), not 161
 (17 %); 161 also counted the mentions in its last answer, which no request sends.

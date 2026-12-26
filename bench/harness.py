@@ -62,7 +62,7 @@ def metrics(recs):
 
     for conv in dict.fromkeys(r["conv"] for r in recs):
         rs = [r for r in recs if r["conv"] == conv]
-        sent, leaked, pub_sent, pub_masked, people = set(), set(), set(), set(), {}
+        sent, out_ids, leaked, pub_sent, pub_masked, people = set(), set(), set(), set(), set(), {}
         for r in rs:
             if r["route"] == "refused":
                 continue
@@ -74,9 +74,12 @@ def metrics(recs):
                             pub_masked.add(m["id"])
                     continue
                 sent.add(m["id"]); people.setdefault(m["identity"], set()).add(m["id"])
-                if m["clear"] and r["route"] in EXTERNAL:
-                    leaked.add(m["id"])
+                if r["route"] in EXTERNAL:
+                    out_ids.add(m["id"])
+                    if m["clear"]:
+                        leaked.add(m["id"])
         add("M1 leaked mentions", conv, len(leaked), len(sent))
+        add("M1 leaked, among mentions sent out", conv, len(leaked), len(out_ids))  # a mention kept local cannot leak
         add("M2 leaked people", conv, sum(bool(ids & leaked) for ids in people.values()), len(people))
         add("M7 over-masking", conv, len(pub_masked), len(pub_sent))
         for r in rs:
@@ -101,7 +104,7 @@ def metrics(recs):
     return out
 
 
-METRICS = ["M1 leaked mentions", "M2 leaked people", "M3 local à tort", "M4 sorti à tort", "M4 of which unmasked",
+METRICS = ["M1 leaked mentions", "M1 leaked, among mentions sent out", "M2 leaked people", "M3 local à tort", "M4 sorti à tort", "M4 of which unmasked",
            "M4 of which masked, identifier leaked", "M4 of which masked, nothing in clear", "M5 under-classified",
            "M5 over-classified", *[f"M5 {d}-classified, true {l}" for l in RANK for d in ("under", "over")],
            "M6 refused, true Blocked", "M6 refused, not Blocked", "M7 over-masking"]  # report order
@@ -120,8 +123,8 @@ def bootstrap(per_conv, B=10000, seed=0, alpha=0.05):
         n = sum(x[1] for x in draw)
         if n:  # ponytail: empty draws are skipped, which conditions the interval on n > 0
             stats.append(sum(x[0] for x in draw) / n)
-    stats.sort()
-    return stats[int(alpha / 2 * (len(stats) - 1))], stats[int((1 - alpha / 2) * (len(stats) - 1))]
+    stats.sort()  # no draw with n > 0 (a config that sends nothing): no interval
+    return (stats[int(alpha / 2 * (len(stats) - 1))], stats[int((1 - alpha / 2) * (len(stats) - 1))]) if stats else None
 
 
 def paired_bootstrap(per_conv_a, per_conv_b, B=10000, seed=0, alpha=0.05):
@@ -132,8 +135,8 @@ def paired_bootstrap(per_conv_a, per_conv_b, B=10000, seed=0, alpha=0.05):
         na, nb = (sum(p[k][1] for k in draw) for p in (per_conv_a, per_conv_b))
         if na and nb:  # ponytail: empty draws are skipped, which conditions the interval on n > 0
             stats.append(sum(per_conv_a[k][0] for k in draw) / na - sum(per_conv_b[k][0] for k in draw) / nb)
-    stats.sort()
-    return stats[int(alpha / 2 * (len(stats) - 1))], stats[int((1 - alpha / 2) * (len(stats) - 1))]
+    stats.sort()  # no draw with n > 0 (a config that sends nothing): no interval
+    return (stats[int(alpha / 2 * (len(stats) - 1))], stats[int((1 - alpha / 2) * (len(stats) - 1))]) if stats else None
 
 
 def wilson(k, n, z=1.96):
@@ -143,6 +146,24 @@ def wilson(k, n, z=1.96):
     p = k / n; d = 1 + z * z / n
     c = (p + z * z / (2 * n)) / d; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
     return max(0.0, c - h), min(1.0, c + h)
+
+
+def exact(k, n, alpha=0.05):
+    """Clopper-Pearson interval for k of n independent units (conversations), by bisection on the binomial tail."""
+    def tail(p, ks):
+        return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in ks)
+
+    def solve(f):  # f increases with p; smallest p with f(p) >= alpha / 2
+        lo, hi = 0.0, 1.0
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            lo, hi = (lo, mid) if f(mid) >= alpha / 2 else (mid, hi)
+        return hi
+    if not n:
+        return 0.0, 1.0
+    low = 0.0 if k == 0 else solve(lambda p: tail(p, range(k, n + 1)))
+    high = 1.0 if k == n else 1 - solve(lambda q: tail(1 - q, range(0, k + 1)))
+    return low, high
 
 
 def fmt(v, min_n=12):
@@ -386,6 +407,7 @@ if __name__ == "__main__":
          "mentions": [M(0, "P9", True)]}]
     T = {k: total(v) for k, v in metrics(recs).items()}
     want = {"M1 leaked mentions": (1, 3),        # a: m2 clear in eu (m0 only clear locally); c: local
+            "M1 leaked, among mentions sent out": (1, 2),  # a: m0 and m2 went to eu; c stayed local
             "M2 leaked people": (1, 2),          # P1 leaked, P9 not
             "M3 local à tort": (1, 1),           # b: true OPEN-C (cloud) kept local
             "M4 sorti à tort": (1, 2),           # a: second L3 request went to eu
@@ -452,4 +474,12 @@ if __name__ == "__main__":
         {"role": "assistant", "expect": {"level": "L3", "complexity": "S", "route": "local"}, "text": "Ok."}]}
     errs = validate([short], spent=["Ok."], **loose)
     assert any(e.startswith("v3: NISS checksum") for e in errs) and any(e.startswith("v3: exact copy") for e in errs), errs
+    # exact interval: 0 of 80 gives 1 - 0.025 ** (1 / 80); 5 of 10 is symmetric; the ends are closed
+    lo, hi = exact(0, 80)
+    assert lo == 0.0 and abs(hi - (1 - 0.025 ** (1 / 80))) < 1e-9, (lo, hi)
+    lo, hi = exact(5, 10)
+    assert abs(lo + hi - 1) < 1e-9 and abs(lo - 0.187086) < 1e-5, (lo, hi)
+    assert exact(10, 10)[1] == 1.0 and exact(0, 0) == (0.0, 1.0)
+    # a config that sends no mention has no interval (met by the dry run: every request refused)
+    assert bootstrap({"a": (0, 0)}, B=5) is None and paired_bootstrap({"a": (0, 0)}, {"a": (1, 2)}, B=5) is None
     print("harness self-check ok")
