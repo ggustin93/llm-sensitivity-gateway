@@ -54,7 +54,8 @@ def mask_history(messages, detect, forms=None):
         forms.update(ph)
     if not ph:
         return list(messages), {}
-    pat = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(ph, key=len, reverse=True))) + r")(?!\w)")
+    # Treat underscores as separators in pasted fields and model-generated labels.
+    pat = re.compile(r"(?<![^\W_])(?:" + "|".join(map(re.escape, sorted(ph, key=len, reverse=True))) + r")(?![^\W_])")
     return [pat.sub(lambda x: ph[x.group()], msg) for msg in messages], canon
 
 
@@ -128,6 +129,9 @@ if __name__ == "__main__":
         return [(i, i + len("Emma Wilson") + 1, "PERSON")]
     masked, m = mask_history(["Write to Emma Wilson.", "cc Emma Wilson's team"], greedy)
     assert masked == ["Write to [PERSON_1].", "cc [PERSON_1]'s team"] and len(m) == 1, (masked, m)
+
+    masked, _ = mask_history(["Alina Sorel", "ref_Alina Sorel_final"], fake([("Alina Sorel", "PERSON")]))
+    assert masked[1] == "ref_[PERSON_1]_final"
 
     # round trip; an unknown or invented placeholder is refused, never passed through
     t = ["Mail de Léa à bob@x.be", "Et Marc ?"]

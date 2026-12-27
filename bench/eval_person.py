@@ -4,8 +4,9 @@ Usage: .venv/bin/python eval_person.py [--holdout]
 Data and split from lvl.py (old data.jsonl + new data2.jsonl). e5-small int8 frozen + logistic head trained on
 all dev rows; 5-fold GroupKFold out-of-fold on dev tunes t2/t3 for 99 % recall with the rules floor (eval.py).
 Gate: no person cue -> the model is capped at L1 (rules floor still applies). Dev only by default;
---holdout scores both held-out blocks (old templates, new `hold` rows) once. Writes results/eval_person.{json,md}.
+--holdout scores both held-out blocks (old templates, new `hold` rows) once. Writes runs/eval_person-*/eval_person.{json,md}.
 """
+from latency.common import new_run
 import json, os, sys
 import numpy as np
 from sklearn.linear_model import LogisticRegression
@@ -53,7 +54,8 @@ out = {"t2": t2, "t3": t3,
                   for i in np.where(mk & pos & (gate < y))[0]],
        "still_promoted": [f"[{m}] {d.rows[i]['text']} [{','.join(C[i])}]" for m, mk in masks.items() if not m.endswith("all")
                           for i in np.where(mk & ~pos & (gate >= 2))[0]]}
-json.dump(out, open(os.path.join(lvl.HERE, "results", "eval_person.json"), "w"), ensure_ascii=False, indent=1)
+output = new_run("eval_person")
+json.dump(out, open(os.path.join(output, "eval_person.json"), "x"), ensure_ascii=False, indent=1)
 
 fmt = lvl.fmt
 md = ["# Person-reference gate on e5-small int8 + rules (data.jsonl + data2.jsonl)\n",
@@ -67,5 +69,5 @@ for name, tab in (("tables", out["tables"]), ("by_lang", out["by_lang"])):
            for m, t in tab.items() for k, v in t.items()]
 for k in ("gate_misses", "misses", "still_promoted"):
     md += [f"\n## {k} (gate)\n"] + [f"- {t}" for t in out[k]]
-open(os.path.join(lvl.HERE, "results", "eval_person.md"), "w").write("\n".join(md) + "\n")
+open(os.path.join(output, "eval_person.md"), "x").write("\n".join(md) + "\n")
 print("\n".join(md))

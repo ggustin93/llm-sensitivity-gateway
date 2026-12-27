@@ -1,4 +1,4 @@
-"""The shipping classifier as a function: rules floor + int8 e5-small + logistic head + person gate (eval_fresh.py pick).
+"""The prototype classifier as a function: rules floor + int8 e5-small + logistic head + person gate (eval_fresh.py pick).
 
 build() -> classify(text) -> level 0-4 (4 = Blocked). The v2 corrections of plan_blind4.md act on the request, not
 here: see harness.request_level (skip_assistant, cue=rules.l3_cue). The head trains on every non-Blocked row of data, data2 and data3 (all spent as test sets, used here for training
@@ -8,8 +8,6 @@ eval_fresh.py.
 import json, os
 
 import numpy as np
-from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import GroupKFold
 
 import lvl
 import person
@@ -18,6 +16,7 @@ GATE = "fr_core_news_lg,xx_ent_wiki_sm"  # eval_fresh.py pick
 
 
 def _head():
+    from sklearn.linear_model import LogisticRegression
     return LogisticRegression(C=10, max_iter=2000, class_weight="balanced")
 
 
@@ -25,7 +24,17 @@ def _proba(m, X):
     P = np.zeros((len(X), 4)); P[:, m.classes_] = m.predict_proba(X); return P
 
 
+def window_level(probabilities, t2, t3, has_person):
+    """The person gate covers the message, even when the name and cue are in different windows."""
+    a = probabilities.argmax(axis=1)
+    if not has_person:
+        return min(int(a.max()), 1)
+    levels = lvl.level(probabilities[:, 2:].sum(1), probabilities[:, 3], a, t2, t3)
+    return int(levels.max())
+
+
 def build():
+    from sklearn.model_selection import GroupKFold
     import onnxruntime as ort, sentencepiece as spm
     rows = lvl.load().rows + [json.loads(l) for l in open(os.path.join(lvl.HERE, "data3.jsonl"))]
     rows = [r for r in rows if r["label"] < 4]
@@ -45,10 +54,16 @@ def build():
         r = lvl.rules(text)
         if r == 4:
             return 4
-        p = _proba(head, lvl.onnx_embed(sess, sp, [text]))[0]
-        a = int(p.argmax())
-        model = int(lvl.level(np.array([p[2:].sum()]), np.array([p[3]]), np.array([a]), t2, t3)[0])
-        if not person.cues(text):  # gate: no person reference, model capped at L1
-            model = min(a, 1)
+        vectors = lvl.embed_ids(sess, lvl.windows(sp, text))
+        model = window_level(_proba(head, vectors), t2, t3, person.cues(text))
         return max(r, model)
     return classify
+
+
+if __name__ == "__main__":
+    # A late cue must raise the level even if the opening is public.
+    p = np.array([[.97, .01, .01, .01], [.1, .1, .4, .4]])
+    assert window_level(p[:1], .7, .35, True) == 0
+    assert window_level(p, .7, .35, True) == 3
+    assert window_level(p[::-1], .7, .35, True) == 3
+    assert window_level(p, .7, .35, False) == 1

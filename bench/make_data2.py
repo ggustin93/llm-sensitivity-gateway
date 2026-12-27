@@ -6,6 +6,7 @@ random slots; it is the unit of GroupKFold. The new held-out block is fixed here
 name (25 % of the groups of each level), before any model sees the data: rows carry `hold: true`.
 Wording is written from the spec's categories, not from the old held-out templates.
 """
+from latency.common import new_run
 import hashlib, json, math, os, random, re, unicodedata
 
 LVL = {"L0": 0, "L1": 1, "L2": 2, "L3": 3}
@@ -233,7 +234,7 @@ def build(seed=0):
 
 if __name__ == "__main__":
     rows = build()
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data2.jsonl"), "w") as f:
+    with open(os.path.join(new_run("make_data2"), "data2.jsonl"), "x") as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
     from collections import Counter
     print(len(rows), "rows,", len(G), "groups")

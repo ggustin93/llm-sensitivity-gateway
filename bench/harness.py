@@ -97,8 +97,8 @@ def metrics(recs):
                 clear = any(m["clear"] and not m["public"] for m in r["mentions"])
                 add("M4 sorti à tort", conv, f["l3_out"], 1)
                 add("M4 of which unmasked", conv, ext and not r["masking"], 1)
-                add("M4 of which masked, identifier leaked", conv, ext and r["masking"] and clear, 1)
-                add("M4 of which masked, nothing in clear", conv, ext and r["masking"] and not clear, 1)
+                add("M4 of which masked, sensitive mention detected in clear", conv, ext and r["masking"] and clear, 1)
+                add("M4 of which masked, no sensitive mention detected in clear", conv, ext and r["masking"] and not clear, 1)
             if r["pred"] is not None:  # configs without the classifier predict no level
                 for suffix in ("", f", true {e['level']}"):
                     add("M5 under-classified" + suffix, conv, f["under"], 1)
@@ -110,7 +110,7 @@ def metrics(recs):
 
 BY_TYPE = "M1 leaked mentions, type "  # one metric per mention type, counts only
 METRICS = ["M1 leaked mentions", "M1 leaked, among mentions sent out", "M2 leaked people", "M3 local à tort", "M4 sorti à tort", "M4 of which unmasked",
-           "M4 of which masked, identifier leaked", "M4 of which masked, nothing in clear", "M5 under-classified",
+           "M4 of which masked, sensitive mention detected in clear", "M4 of which masked, no sensitive mention detected in clear", "M5 under-classified",
            "M5 over-classified", *[f"M5 {d}-classified, true {l}" for l in RANK for d in ("under", "over")],
            "M6 refused, true Blocked", "M6 refused, not Blocked", "M7 over-masking"]  # report order
 
@@ -251,6 +251,23 @@ def mcnemar(b, c):
     if n == 0:
         return 1.0
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(b, c) + 1)) / 2 ** n)
+
+
+def conversation_test(recs_a, recs_b, outcome):
+    """Pair conversations on any occurrence, including all-negative conversations."""
+    def events(records):
+        seen = {}
+        for r in records:
+            seen[r["conv"]] = seen.get(r["conv"], False) or bool(r.get(outcome))
+        return {key for key, event in seen.items() if event}, set(seen)
+
+    a, left = events(recs_a)
+    b, right = events(recs_b)
+    if left != right:
+        raise ValueError("unpaired conversations")
+    return {"n": len(left), "only first": len(a - b), "only second": len(b - a),
+            "both": len(a & b), "neither": len(left - (a | b)),
+            "mcnemar_p": mcnemar(len(a - b), len(b - a))}
 
 
 def paired(recs_a, recs_b, outcome):
@@ -406,10 +423,10 @@ def parse(conv):
             "mentions": mentions}
 
 
-if __name__ == "__main__" and sys.argv[1:2] == ["validate"]:
+def validate_candidate(path, convs):
     import glob, os
     here = os.path.dirname(os.path.abspath(__file__))
-    target = os.path.abspath(sys.argv[2])
+    target = os.path.abspath(path)
     spent = [json.loads(l)["text"] for f in glob.glob(os.path.join(here, "data*.jsonl")) for l in open(f)]
     spent += [parse(c)["turns"][i]["text"] for f in glob.glob(os.path.join(here, "conv_*.json"))
               if os.path.abspath(f) != target for c in json.load(open(f)) for i in range(len(parse(c)["turns"]))]
@@ -417,7 +434,12 @@ if __name__ == "__main__" and sys.argv[1:2] == ["validate"]:
               for c in json.load(open(f)) for m in parse(c)["mentions"]
               if m["type"] in ("PERSON", None) and not m["public"] for i in [m["identity"]]
               if re.fullmatch(r"[^\W\d_]+(?:[ '-][^\W\d_]+)+", i)}  # old sets: multi-word alphabetic identities
-    errs = validate(json.load(open(target)), spent=spent, spent_people=people)
+    return validate(convs, spent=spent, spent_people=people)
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["validate"]:
+    with open(sys.argv[2], encoding="utf-8") as source:
+        errs = validate_candidate(sys.argv[2], json.load(source))
     print("\n".join(errs) or "valid")
     sys.exit(1 if errs else 0)
 
@@ -470,7 +492,7 @@ if __name__ == "__main__":
         {"conv": "a", "expect": E("L3", "S", "local"), "pred": "L3", "route": "local", "masking": True,
          "mentions": [M(0, "P1", True), M(1, "Elio", True, True)]},
         {"conv": "a", "expect": E("L3", "C", "local"), "pred": "L2", "route": "eu", "masking": True,
-         "mentions": [M(0, "P1", False), M(1, "Elio", False, True), M(2, "P1", True)]},
+         "mentions": [M(0, "P1", False), M(1, "Elio", False, True), dict(M(2, "P1", True), type="HEALTH")]},
         {"conv": "b", "expect": E("OPEN", "C", "cloud"), "pred": "L3", "route": "local", "masking": True,
          "mentions": [M(0, "Elio", True, True)]},
         {"conv": "b", "expect": E("Blocked", "S", "refused"), "pred": "Blocked", "route": "refused", "masking": True,
@@ -478,13 +500,13 @@ if __name__ == "__main__":
         {"conv": "c", "expect": E("L2", "S", "local"), "pred": "L2", "route": "local", "masking": True,
          "mentions": [M(0, "P9", True)]}]
     T = {k: total(v) for k, v in metrics(recs).items()}
-    want = {"M1 leaked mentions": (1, 3),        # a: m2 clear in eu (m0 only clear locally); c: local
+    want = {"M1 leaked mentions": (1, 3), BY_TYPE + "HEALTH": (1, 1),        # a: m2 clear in eu (m0 only clear locally); c: local
             "M1 leaked, among mentions sent out": (1, 2),  # a: m0 and m2 went to eu; c stayed local
             "M2 leaked people": (1, 2),          # P1 leaked, P9 not
             "M3 local à tort": (1, 1),           # b: true OPEN-C (cloud) kept local
             "M4 sorti à tort": (1, 2),           # a: second L3 request went to eu
-            "M4 of which unmasked": (0, 2), "M4 of which masked, identifier leaked": (1, 2),
-            "M4 of which masked, nothing in clear": (0, 2),
+            "M4 of which unmasked": (0, 2), "M4 of which masked, sensitive mention detected in clear": (1, 2),
+            "M4 of which masked, no sensitive mention detected in clear": (0, 2),
             "M5 under-classified": (1, 5), "M5 over-classified": (1, 5),
             "M5 under-classified, true L3": (1, 2), "M5 over-classified, true L3": (0, 2),
             "M5 under-classified, true OPEN": (0, 1), "M5 over-classified, true OPEN": (1, 1),
@@ -502,6 +524,15 @@ if __name__ == "__main__":
     # the M4 parts add up to M4
     T = {k: total(v) for k, v in metrics(recs).items()}
     assert sum(T[k][0] for k in METRICS if k.startswith("M4 of which")) == T["M4 sorti à tort"][0]
+
+    # Four leaks in the same conversation count once, even across different turns.
+    a = [dict(conv=k, leak=k == "x") for k in "xxxxy"]
+    b = [dict(conv=k, leak=False) for k in "xxxxy"]
+    assert conversation_test(a, b, "leak") == {
+        "n": 2, "only first": 1, "only second": 0, "both": 0, "neither": 1, "mcnemar_p": 1}
+    b[1]["leak"] = True
+    paired_events = conversation_test(a, b, "leak")
+    assert paired_events["only first"] == 0 and paired_events["both"] == paired_events["neither"] == 1
 
     # stats: exact McNemar (two-sided), cluster bootstrap by conversation (fixed seed), paired discordance
     assert abs(mcnemar(15, 3) - 0.00754) < 1e-4 and mcnemar(0, 0) == 1.0 and mcnemar(3, 15) == mcnemar(15, 3)

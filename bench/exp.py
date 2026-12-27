@@ -1,7 +1,8 @@
 """Dev-only experiments on frozen int8 e5-small embeddings: data size and head variants (never touches held-out rows).
 
-Usage: .venv/bin/python exp.py   -> prints tables, writes results/exp_frozen.json
+Usage: .venv/bin/python exp.py   -> prints tables, writes runs/exp-*/exp_frozen.json
 """
+from latency.common import new_run
 import json, os
 import numpy as np
 from sklearn.linear_model import LogisticRegression
@@ -90,5 +91,6 @@ for C in (1, 10):
     res[f"bin_C{C}"] = report(f"binary heads (>=L2, L3) C={C}", *oof(head_binary(C), d.dev, d.dev), d.dev)
     res[f"ord_C{C}"] = report(f"ordinal cumulative heads C={C}", *oof(head_ordinal(C), d.dev, d.dev), d.dev)
 
+output = new_run("exp")
 json.dump({k: {str(r): {"t2": v[0], "t3": v[1], **v[2]} for r, v in x.items()} for k, x in res.items()},
-          open(os.path.join(HERE, "results", "exp_frozen.json"), "w"), indent=1)
+          open(os.path.join(output, "exp_frozen.json"), "x"), indent=1)

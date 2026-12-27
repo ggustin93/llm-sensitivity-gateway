@@ -4,8 +4,9 @@ Usage: .venv/bin/python eval.py [small|base]   (needs .cache/models/e5-<size>-in
 
 Protocol: templates held out per level (never seen until the final score); on the rest (dev),
 5-fold GroupKFold out-of-fold predictions tune the thresholds t2 on P(>=L2) and t3 on P(L3).
-Blocked is rules-only and scored separately. Writes results/eval_<size>.{json,md}.
+Blocked is rules-only and scored separately. Writes runs/eval-*/eval_<size>.{json,md}.
 """
+from latency.common import new_run
 import json, math, os, sys
 import numpy as np
 import onnxruntime as ort
@@ -19,6 +20,8 @@ from common import snap  # noqa: E402  (also sets HF_HOME)
 from rules import rules  # noqa: E402
 
 SIZE = sys.argv[1] if len(sys.argv) > 1 else "small"
+if SIZE not in ("small", "base"):
+    sys.exit("expected small or base")
 HOLDOUT_SHARE, SEED, RECALL = 0.2, 0, 0.99
 
 rows = [json.loads(l) for l in open(os.path.join(HERE, "data.jsonl"))]
@@ -122,8 +125,8 @@ out = {"size": SIZE, "rows": len(y), "templates": int(g.max() + 1), "holdout_tem
        "rules_false_blocked_on_non_secret": int((R[~is_blk] == 4).sum()),
        "misses_shipping": [{"true": int(y[i]), "pred": int(ship[i]), "split": "holdout" if is_hold[i] else "dev", "text": rows[i]["text"]}
                            for i in np.where(oos & (ship < y))[0]]}
-os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
-json.dump(out, open(os.path.join(HERE, "results", f"eval_{SIZE}.json"), "w"), ensure_ascii=False, indent=1)
+output = new_run("eval")
+json.dump(out, open(os.path.join(output, f"eval_{SIZE}.json"), "x"), ensure_ascii=False, indent=1)
 
 
 def fmt(r): return f"{r['k']}/{r['n']} = {r['rate']:.1%} [{r['lo']:.1%}, {r['hi']:.1%}]"
@@ -141,5 +144,5 @@ md += [f"| {l} | {v['n']} | {fmt(v['under_below_L2'])} | {fmt(v['under_any'])} |
 md += ["\n## Blocked (rules only)\n"] + [f"- {k}: {fmt(v)}" for k, v in out["blocked_rules_recall"].items()]
 md += [f"- non-secret rows wrongly Blocked: {out['rules_false_blocked_on_non_secret']}"]
 md += ["\n## Shipping misses (pred < true)\n"] + [f"- L{m['true']}→L{m['pred']} ({m['split']}): {m['text']}" for m in out["misses_shipping"]]
-open(os.path.join(HERE, "results", f"eval_{SIZE}.md"), "w").write("\n".join(md) + "\n")
+open(os.path.join(output, f"eval_{SIZE}.md"), "x").write("\n".join(md) + "\n")
 print("\n".join(md))

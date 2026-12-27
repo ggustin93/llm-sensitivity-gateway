@@ -6,22 +6,19 @@
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-green)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-green)](LICENSE-docs)
 
-LLM requests are pseudonymized, routed by data sensitivity to a local, EU-hosted or cloud model, then to the smallest model the task needs.
+**Research prototype · synthetic data only.** How much sensitive text would leave a machine if a local classifier could keep requests on-device or refuse them?
 
-> **Status: design specification. The gateway is not implemented yet.**
-> The classifier, the masking and a leak evaluation are prototyped in `bench/`, on synthetic data only.
+The [evaluation code](bench/) combines multilingual E5 embeddings, a logistic classifier, rules and Presidio. It simulates routing and model replies. The [gateway](docs/spec.md) itself is a design specification. No deployed proxy or real provider traffic was evaluated.
 
-A local proxy between an application and its LLM providers. It replaces identifiers in requests that carry personal data before they leave the machine, and it decides from the sensitivity of the request which providers may receive it.
-
-It makes hybrid use possible: public and internal requests can use a cloud model, personal data goes pseudonymized to an EU-hosted model, and the most sensitive requests stay on a local model. Among the models a request is allowed to use, the smallest one expected to do the job is chosen, to limit tokens, cost and energy.
+Run `python3 bench/demo.py` for a deterministic, offline walkthrough using rules and a small example detector. [Use the real local models](bench/README.md#run-apple-silicon-python-312-uv) to compare the prototype with Presidio on the same three examples.
 
 ![Designed request flow: an application calls a LiteLLM proxy that runs with the local model on one machine. The proxy classifies, pseudonymizes and routes each request to a local model, an EU-hosted model, a cloud model, or a refusal.](docs/assets/architecture.svg)
 
 ## The problem
 
-Applications that send documents or questions to hosted LLMs send along whatever those texts contain: names, national register numbers, health details, sometimes passwords and API keys. The provider is usually picked for the quality of its model, and nobody checked whether it may hold that data. Each application then has to solve this on its own.
+Applications that send documents or questions to hosted LLMs send along whatever those texts contain: names, national register numbers, health details, sometimes passwords and API keys. A team choosing a provider for model quality still needs to decide which data that provider may receive.
 
-## Two mechanisms
+## Proposed gateway design
 
 1. **Pseudonymization.** From level L2 up, direct identifiers (names, e-mail addresses, phone numbers, IBAN, national register numbers) are replaced by placeholders such as `[PERSON_1]` before a request leaves the machine, and restored in the response. The mapping is reversible and stays local. This is pseudonymization in the GDPR sense, not anonymization: identifiers the detector misses, dates, rare values and the structure of a document remain, so the text must still be treated as personal data.
 2. **Routing by sensitivity level, with refusal.** Each request is given a level, and each level has its own list of allowed providers. If no allowed provider can take the request, it is refused with a reason. A timeout, a rate limit or a classification error does not send it elsewhere.
@@ -41,30 +38,33 @@ A request classified too low follows the list of the lower level, so the classif
 
 ## Results so far (synthetic data)
 
-`bench/` holds a prototype of the classifier (rules plus a small embedding model, the v0.2 design), of the Presidio configuration and of a leak evaluation. All data is synthetic and written by language models, so the figures are optimistic and say nothing yet about real documents.
+The fourth held-out set contains **70 synthetic conversations and 219 requests**, mostly in French, Dutch and English. The historical combined configuration used rules and embeddings for classification and applied masking at every tier. The rules-only v0.1 in the specification has yet to be evaluated.
 
-On a held-out set scored once, with the configuration committed beforehand (70 conversations, 219 requests, mostly French, Dutch and English):
+| Historical configuration | Mentions detected in clear on external routes / eligible mentions | Local | External | Refused |
+|---|---:|---:|---:|---:|
+| Optimised Presidio alone | 415/1,009 (41.1%) | 0 | 219 | 0 |
+| Classifier, optimised Presidio and final rules check | 25/947 (2.6%, 95% interval 0.0–7.2%) | 180 | 14 | 25 |
 
-- With masking alone and every request sent out, 38 % of the sensitive mentions reached the provider in clear (41 % once the counting error described below is corrected).
-- With the classifier, masking and a final check for identifiers left in clear, 2.6 % did (95 % interval 0.0 to 7.2 %). Most of that comes from routing: 180 of 219 requests stayed local, including 61 of the 80 that could have gone out. The answer quality of that local traffic was not measured.
-- 2 of the 69 requests that were truly L3 were still sent to an external provider.
-- 17 of the 24 requests carrying a secret were refused. The other 7 were classified too low.
+The denominator counts each annotated sensitive mention once across non-refused requests, **including local routes**. A mention counts as exposed if the counter detects it in clear on any simulated external route. The 2.6% figure cannot tell us how well masking worked on the 14 external requests alone. Both routing and refusals affect the comparison.
 
-Correction of 26/12/2026: the leak counter could not count some mentions, for instance a name typed entirely in lower case. That day the same configurations were replayed on the same set, at the commit of the first run and in an environment rebuilt from the pinned versions. With the code unchanged, the replay gave back the published results files byte for byte. With only the counter corrected, the first rate becomes 41 % (415 of 1,009) and the second stays at 2.6 % (25 of 947). This corrects a count on a set that was already scored; it is not a second evaluation. The details and the other corrected figures are in the specification.
+- Of 80 requests eligible for an external route under the reference grid, 61 stayed local because the classifier rated them too high. Local answer quality was unmeasured.
+- Two of 69 true L3 requests took a simulated external route. The classifier refused 17 of 24 requests containing secrets and rated the other seven too low.
+- The planned comparison between two **classifier-based** masking configurations was inconclusive. Only one request leaked exclusively in each arm. The paired 95% interval for the difference in mention rates was −4.8 to +0.4 percentage points.
 
-The sample is too small to claim a rate below 1 %. Full tables and limits: [specification](docs/spec.md#blind-set-4-leaks-routing-and-classifier-v2-03112026) and [`bench/README.md`](bench/README.md).
+**Measurement history.** The [26 December recount](bench/results/eval_leak_blind4_recount.md) corrected a token filter that missed some lower-case mentions. Presidio alone changed from 387 to 415 of 1,009. The main count stayed at 25/947. This was a correction on the same set. A separate synthetic regression test showed how the counter could miss a name restored in a different form. The current evaluator tracks that form. The effect on historical counts is unknown. No historical set was rescored for this change.
+
+[Full results and limits](docs/spec.md#blind-set-4-leaks-routing-and-classifier-v2-03112026) · [Next evaluation protocol](bench/plan_blind5.md)
 
 ### Method
 
-- Each test set is written before any run, and the configuration to score is committed before scoring.
-- A set is scored once. It is then marked as spent and locked by hash in [`bench/check.py`](bench/check.py), and no new result is drawn from it; the one exception is the correction above, which recounts the fourth set with the original configurations, rules and thresholds. Since 26/12/2026 the evaluation script refuses a spent set and never overwrites a results file. Later re-readings of a spent set are labelled "diagnostic only".
-- Rates come with 95 % intervals: Wilson intervals on the first sets, a cluster bootstrap by conversation (10,000 resamples) on the fourth. The planned comparison between two configurations is paired (exact McNemar test).
-- Results are reported as they came out, including the negative ones: the planned comparison on the fourth set found no measurable difference between the two masking configurations, and a second version of the classifier leaked more and was not kept.
+- The intended protocol freezes the configuration before scoring and retires each held-out set afterwards. The first four picks predate the public history. Published results and spent files are guarded by [hash checks](bench/check.py).
+- For future official runs, `eval_leak.py` requires an annotated pick tag, checks for reused data and creates output files exclusively. Diagnostics and legacy experiments have separate output paths. These measures cannot prove that a private run never happened.
+- The fourth set uses a 95% cluster bootstrap by conversation (10,000 resamples). Historical request-level McNemar p-values are nominal because turns share context. The new evaluator also pairs conversations on whether any turn had the outcome.
 
 ### Threats to validity
 
-- The data is synthetic and comes from one family of language models, which also resembles the models under test.
-- The first three sets were written by the person who wrote the code. For the fourth, that person briefed separate authors, who did not see the code, the rules or earlier sets.
+- One family of language models generated the synthetic conversations. Performance on real documents is unknown.
+- The first three sets were written by the person who wrote the code. For the fourth, that person briefed five author agents, who did not see the code, the rules or earlier sets.
 - Mentions cluster by conversation: one staff export carries 16 % of the mentions of the fourth set.
 - Rules were added after reading the fourth set, so their effect is unknown until a fifth blind set is scored.
 - Routing by complexity, the answer quality of the local model, latency under load and energy use have not been measured. German was a smoke test only.
@@ -95,13 +95,14 @@ Later versions: a small classifier model next to the rules, Dutch, buffered stre
 
 This repository starts from a snapshot of a private working repository. The commit hashes cited in the specification and in `bench/README.md` refer to that earlier history, so the order "configuration committed, then scored" cannot be checked here for the first four sets. The fifth set will be registered in this repository before it is scored.
 
-### Reproduce
+### Run the demo and check integrity
 
 ```sh
-python3 bench/check.py --light   # standard library only: spent-set hashes, data schema, self-checks of the rules
+python3 bench/demo.py
+python3 bench/check.py --light
 ```
 
-The full evaluation needs Python 3.12 and the locked packages in `bench/requirements.lock`; see [`bench/README.md`](bench/README.md). It has only been run on an Apple M1.
+Both commands use the standard library. The [full environment](bench/README.md) needs Python 3.12. The public clone supports new experiments and integrity checks. Reproducing the historical fourth-set score requires the earlier private code revision.
 
 ## Related work
 
@@ -111,12 +112,14 @@ The gateway is specified on top of two existing projects and does not replace th
 - [Presidio](https://github.com/data-privacy-stack/presidio) provides detection and replacement of identifiers. The prototype adds a recognizer for the Belgian national register number and detectors for labelled identifiers.
 - [LLM Guard](https://github.com/protectai/llm-guard) scans prompts and answers. [RouteLLM](https://github.com/lm-sys/RouteLLM) routes between a stronger and a cheaper model on cost and quality, without a sensitivity constraint. [EcoLogits](https://github.com/mlco2/ecologits) estimates the energy use of LLM inference.
 
+For evaluation methodology, see [Pilán et al. (2022)](https://aclanthology.org/2022.cl-4.19/) on measuring both privacy and utility, and [Dror et al. (2018)](https://aclanthology.org/P18-1128/) on significance tests in NLP. This project measures annotated text exposure. It does not evaluate re-identification risk.
+
 A longer survey, in French, is in [`docs/research/2026-11-03-projets-similaires.md`](docs/research/2026-11-03-projets-similaires.md).
 
 ## Limits
 
 - Single-author design, not peer reviewed and not used on real data.
-- The gateway reduces what a provider sees. It does not replace a legal basis, a data processing agreement with each external provider, the transfer rules for providers outside the EEA, or the assessment of whether a DPIA is required.
+- The proposed gateway aims to reduce what a provider sees. It does not replace a legal basis, a data processing agreement with each external provider, the transfer rules for providers outside the EEA, or the assessment of whether a DPIA is required.
 - The regulatory reading in the specification is marked "to verify" against the official texts.
 
 ## How to cite

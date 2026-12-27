@@ -1,6 +1,6 @@
 # Sensitivity-aware LLM gateway: specification (draft)
 
-- Status: draft, last updated 04/11/2026. The gateway is not implemented
+- Status: draft, last updated 27/12/2026. The gateway is not implemented
   yet; the classifier, the masking and a leak evaluation are prototyped in
   `bench/` on synthetic data. Versions: v2 after an external review; v2.1
   complexity and carbon; v2.2 sensitivity levels and regulatory frame; v2.3
@@ -659,6 +659,12 @@ cluster by person):
 
 ### Blind set 4: leaks, routing and classifier v2 (03/11/2026)
 
+**Historical simulation.** All routes in this section are simulated. Replies
+come from templates. Read the tables with the recount below and the
+[27 December measurement note](#measurement-changes-27122026). The
+request-level McNemar p-values are nominal because turns in a conversation
+share context. Only the paired bootstrap resampled whole conversations.
+
 Plan `bench/plan_blind4.md`. `bench/conv_blind4.json`: 70 synthetic
 conversations, 219 requests, 962 sent mentions (validator count, which leaves out mentions whose
 later requests are all expected Blocked; the eval instead leaves out
@@ -781,6 +787,39 @@ recount changes one, the recounted figure follows in square brackets.
   the person who briefed the authors wrote the code. No rate here supports
   "below 1 %". The set is spent.
 
+### Measurement changes (27/12/2026)
+
+A new two-turn fixture revealed a false negative. The template used a first
+name, restoration expanded it to the full name, and a partial mask could
+leave the surname visible. The counter looked only for the original first
+name. It now tracks the actual restored value for each annotated occurrence.
+Only person annotations and legacy untyped mentions can fall back to
+identity matching. A health fact linked to a person keeps its own text.
+Underscores delimit fields during replacement and counting. The counter
+ignores emitted placeholders to avoid counting their serial numbers. Literal
+placeholder tokens in simulated replies cause the evaluator to withhold
+the reply. This does not secure a live client's rendering of links.
+
+The impact on sets 3 and 4 is unknown. The published counts and the
+26 December recount remain historical. Token overlap is a proxy that can
+miss variants and match unrelated uses of the same word. M4's historical
+“identifier leaked” includes any annotated non-public mention, including
+a health fact. New reports label it accordingly. No detected mention in
+clear is not evidence that the payload contains no sensitive information.
+
+The prototype now takes the maximum predicted level over E5 windows, with
+64 overlapping SentencePiece tokens, a repeated query prefix and at most
+512 model inputs including boundary tokens. The rule floor and person
+gate see the whole message. This can raise false positives and compute
+cost. Training vectors and threshold selection still use short rows.
+Neither the new classifier nor the revised counter has a new blind score.
+
+New reports add an exact paired comparison of conversations with any
+event in each arm. The unit changes from request to conversation.
+Independence between conversations remains an assumption. The
+[next protocol](../bench/plan_blind5.md) separates exposure, over-routing
+and task utility.
+
 ### v0.3 detectors and checks (prototyped 04/11/2026, not yet measured blind)
 
 - **Secrets first** (`rules.SECRETS`): password prose in
@@ -818,7 +857,7 @@ recount changes one, the recounted figure follows in square brackets.
   a data scientist and a GDPR review): the classifier stays first, on raw
   text (its head is trained on raw text; masking would remove cues). Presidio
   is an extra signal: it can raise a level, and lower L3 to L2 only under the
-  bounded rule pre-registered for blind set 5 (no explicit cue, no detected
+  bounded rule proposed for future study (no explicit cue, no detected
   person or identifier, no first person or relation such as "j'ai", "ma
   mère", no earlier L3 in the conversation), never to OPEN. Health data about
   the user ("j'ai un diabète") is about an identifiable person with no name

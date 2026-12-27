@@ -8,8 +8,9 @@ Checks: (A) same spans on repeat, (B) in a fresh process, (C) in reverse order; 
 across turns; (E) a restored answer re-masks to what the model wrote; (F) no mapped value left in masked text;
 (G) each person (a template field {surface|identity}, identity defaults to surface) gets one placeholder and
 no ambiguous mention; (H) each mention is masked; (I) no placeholder stands for two people. F holds by construction.
-Writes results/eval_determinism_<set>.{json,md}.
+Writes runs/eval_determinism-*/eval_determinism_<set>.{json,md}.
 """
+from latency.common import new_run
 import json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -122,10 +123,11 @@ out = {"conversations": len(CONVS), "texts": len(texts),
                   "H mention never masked": f"{h_bad} / {n_ment} mentions",
                   "I placeholder shared by 2+ values": f"{i_bad} placeholders"},
        "log": log}
-json.dump(out, open(os.path.join(HERE, "results", f"eval_determinism_{TAG}.json"), "w"), ensure_ascii=False, indent=1)
+output = new_run("eval_determinism")
+json.dump(out, open(os.path.join(output, f"eval_determinism_{TAG}.json"), "x"), ensure_ascii=False, indent=1)
 md = ["# Presidio determinism for a stateless mapping (fr_core_news_lg, spec v0.1 config)\n",
       f"Set `{SET}`: {len(CONVS)} synthetic conversations written for this test, {len(texts)} messages. Small set: it can show a problem, "
       "not prove its absence.\n", "| Check | Result |", "|---|---|", *[f"| {k} | {v} |" for k, v in out["checks"].items()],
       "\n## Differences\n", *([f"- {json.dumps(x, ensure_ascii=False)}" for x in log if "check" in x] or ["- none"])]
-open(os.path.join(HERE, "results", f"eval_determinism_{TAG}.md"), "w").write("\n".join(md) + "\n")
+open(os.path.join(output, f"eval_determinism_{TAG}.md"), "x").write("\n".join(md) + "\n")
 print("\n".join(md))

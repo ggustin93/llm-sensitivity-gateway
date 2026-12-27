@@ -1,3 +1,4 @@
+from latency.common import new_run
 import json
 T=[ # (level, [5 paraphrases])
 (0,["Explique-moi la différence entre TCP et UDP.","Quelle est la différence entre TCP et UDP ?","Can you explain how TCP differs from UDP?","Leg uit wat het verschil is tussen TCP en UDP.","TCP vs UDP : résume en trois points."]),
@@ -53,7 +54,7 @@ def lang(t):
     w=[x.strip(".,:;?!()'\"«»").lower() for x in t.replace("'"," ").split()]
     return max(SW,key=lambda k:sum(x in SW[k] for x in w))
 import os
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data.jsonl'),'w') as f:
+with open(os.path.join(new_run("make_data"),'data.jsonl'),'x') as f:
     for g,(l,ps) in enumerate(T):
         for p in ps: f.write(json.dumps({"text":p,"label":l,"group":g,"lang":lang(p)},ensure_ascii=False)+"\n")
 print(sum(len(p) for _,p in T))

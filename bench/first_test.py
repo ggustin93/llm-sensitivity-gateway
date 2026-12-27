@@ -1,4 +1,5 @@
 """First quality test (27/10/2026): fp32 PyTorch e5-small + head, and Qwen3-0.6B zero-shot, on the first 155 rows (groups 0-30)."""
+from latency.common import new_run
 import json, os, sys, time, numpy as np
 B=os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault("HF_HOME",B+"/.cache/hf")
@@ -81,4 +82,5 @@ for nm,pr in [("A",PA.argmax(1)),("B",PB.argmax(1)),("C",PC)]:
     sc.sort(key=lambda s:s[0]); 
     errs[nm]=[(N[y[i]],N[pr[i]],X[i]) for _,i in sc[:5]]
     print(nm,"worst:"); [print("   ",e) for e in errs[nm]]
-json.dump(dict(model_b=name,threshold=float(best),results=out,worst=errs,PA=PA.tolist(),PB=PB.tolist()),open(B+"/results/first_test.json","w"),ensure_ascii=False,indent=1)
+output = new_run("first_test")
+json.dump(dict(model_b=name,threshold=float(best),results=out,worst=errs,PA=PA.tolist(),PB=PB.tolist()),open(os.path.join(output,"first_test.json"),"x"),ensure_ascii=False,indent=1)

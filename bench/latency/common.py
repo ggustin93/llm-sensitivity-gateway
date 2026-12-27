@@ -1,9 +1,9 @@
 """Shared test strings, timing loop and RSS reporting. One setup per process."""
-import json, os, resource, sys, time
+import json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)  # bench/
-RESULTS = os.path.join(ROOT, "results", "latency")
+
 MODELS = os.path.join(ROOT, ".cache", "models")
 os.environ.setdefault("HF_HOME", os.path.join(ROOT, ".cache", "hf"))
 HUB = os.environ.get("HF_HUB_CACHE") or os.path.join(os.environ["HF_HOME"], "hub")
@@ -35,6 +35,16 @@ _LONG = (
 )
 
 
+def new_run(label):
+    """Allocate separate, ignored output for each exploratory invocation."""
+    import tempfile
+    parent = os.path.join(ROOT, "runs")
+    os.makedirs(parent, exist_ok=True)
+    folder = tempfile.mkdtemp(prefix=label + "-", dir=parent)
+    print("Local output:", folder, file=sys.stderr)
+    return folder
+
+
 def texts():
     """20 fixed French strings, short to ~300 tokens."""
     out = ["Demande d'un collaborateur, merci de traiter : " + b for b in _BASE]
@@ -51,6 +61,7 @@ def pct(xs, p):
 
 
 def peak_rss_mb():
+    import resource
     # macOS ru_maxrss is in bytes (Linux: KiB)
     r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return r / 1e6 if sys.platform == "darwin" else r / 1e3
@@ -91,8 +102,7 @@ def bench(name, t_import, load_fn, call_fn, disk_bytes, extra=None):
     if extra:
         res.update(extra)
     print(json.dumps(res, ensure_ascii=False))
-    os.makedirs(RESULTS, exist_ok=True)
-    with open(os.path.join(RESULTS, name + ".json"), "w") as f:
+    with open(os.path.join(new_run("latency"), name + ".json"), "x") as f:
         json.dump({**res, "warm_ms": warm, "sustained_ms": sustained}, f, ensure_ascii=False)
     return res
 

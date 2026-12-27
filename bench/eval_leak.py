@@ -20,9 +20,9 @@ from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "latency")]
 from common import HUB, REVISIONS  # noqa: E402
-from harness import (BY_TYPE, EXTERNAL, METRICS, bootstrap, complexity, exact, flags, fmt, mcnemar, metrics,  # noqa: E402
+from harness import (BY_TYPE, EXTERNAL, METRICS, bootstrap, complexity, conversation_test, exact, flags, fmt, mcnemar, metrics,  # noqa: E402
                      paired, paired_bootstrap, parse, random_routing, render, request_level, route_for, total, triage, wilson)
-from mapping import TITLE, mask_history, restore, same_person  # noqa: E402
+from mapping import PLACEHOLDER, TITLE, mask_history, restore, same_person  # noqa: E402
 from rules import l3_cue  # noqa: E402
 
 E5 = REVISIONS["intfloat/multilingual-e5-small"]
@@ -72,10 +72,14 @@ def tokens(surface):
     return marked or [w for w in toks if w not in FUNCTION_WORDS] or ([value] if value else [])
 
 
-def in_clear(surface, text):
+def in_clear(surface, text, issued=None):
+    """Exclude placeholder labels and counters. Pass the turn's mapping to preserve unrelated literals."""
+    if issued is None or issued:
+        text = PLACEHOLDER.sub(lambda m: " " if issued is None or m[0] in issued else m[0], text)
+
     def found(w):
         flags = re.IGNORECASE if "@" in w or any(ch.isdigit() for ch in w) else 0
-        return re.search(rf"(?<![\w@+])(?<!\w[-.]){re.escape(w)}(?![\w@+]|[-.]\w)", text, flags)
+        return re.search(rf"(?<![^\W_])(?<![@+])(?<!\w[-.]){re.escape(w)}(?![^\W_]|[@+]|[-.]\w)", text, flags)
     return any(found(w) for w in tokens(surface))
 
 
@@ -86,20 +90,44 @@ def resolve(surface, forms):
     return hits.pop() if len(hits) == 1 else None
 
 
+def simulated_answer(turn, forms, mapping, mentions):
+    """Update this occurrence's surface only after successful restoration, never the source set."""
+    values = []
+
+    def emit(x):
+        # A health fact or e-mail can share the person's identity without being a name.
+        if not turn["new"] or x.type == "PERSON":
+            token = resolve(x.surface, forms) or resolve(x.identity, forms)
+        else:
+            token = forms.get(x.surface)
+        values.append(mapping[token] if token else x.surface)
+        return token or x.surface
+
+    # A literal token was not issued for this annotated occurrence.
+    if PLACEHOLDER.search(turn["text"]):
+        raise ValueError("literal placeholder in simulated answer")
+    answer = restore(render(turn["raw"], emit, turn["new"]), mapping)
+    for mention, value in zip(mentions, values, strict=True):
+        mention["surface"] = value
+    return answer
+
+
 def run(conv, classify, version, detect, check):
     """One record per request (harness.metrics format, plus req, leak and local_over for the paired tests)."""
-    from presidio_setup import leftover
+    if check:
+        from presidio_setup import leftover
     c = parse(conv)
     history, roles, dropped, recs = [], [t["role"] for t in c["turns"]], set(), []
     for i, t in enumerate(c["turns"]):
         if t["role"] != "assistant":
             history.append(t["text"]); continue
         dest, tier = route(history, roles[:i], classify, version)
-        masked, m = mask_history(history, detect) if detect else (list(history), {})
+        forms = {}
+        masked, m = mask_history(history, detect, forms) if detect else (list(history), {})
         if dest in EXTERNAL and check and any(leftover(x, ids=check == "ids") for x in masked):
             dest = "local" if check == "ids" else "refused"  # "ids": fall back to local, decided 04/11/2026
         ments = [{"id": k, "identity": x["identity"], "type": x["type"], "public": x["public"],
-                  "clear": in_clear(x["surface"], masked[x["turn"]])}
+                  "clear": in_clear(x["surface"], masked[x["turn"]], m)}
                  for k, x in enumerate(c["mentions"]) if x["turn"] < i and x["turn"] not in dropped]
         recs.append({"conv": c["id"], "author": c["author"], "req": len(recs), "expect": t["expect"], "pred": tier,
                      "route": dest, "masking": detect is not None, "mentions": ments,
@@ -108,15 +136,13 @@ def run(conv, classify, version, detect, check):
         if dest == "refused":
             history.append("gateway: refused"); dropped.add(i)  # the user gets a refusal; the dialogue goes on
             continue
-        forms = {}
-        if detect:
-            mask_history(history, detect, forms)
-        out = render(t["raw"], lambda x: resolve(x.surface, forms) or resolve(x.identity, forms) or x.surface, c["new"])
         try:
-            history.append(restore(out, m) if detect else out)
-        except ValueError:  # restore fails closed (placeholder the gateway did not issue): the answer is withheld
-            # ponytail: a user-typed placeholder that matches one the gateway issued would restore a real value (to verify);
-            # not caught here, needs per-request placeholder salts if it matters
+            if detect:
+                mentions = [x for x in c["mentions"] if x["turn"] == i]
+                history.append(simulated_answer(dict(t, new=c["new"]), forms, m, mentions))
+            else:
+                history.append(t["text"])
+        except ValueError:
             history.append("gateway: answer withheld"); dropped.add(i); recs[-1]["withheld"] = True
     return recs
 
@@ -184,10 +210,16 @@ def provenance(path, digest=None):
             "emb_classifier.npy sha256": sha(cache / "emb_classifier.npy")}
 
 
-def target(path, diagnostic, spent, digest=None):
+def canonical_digest(raw):
+    normalized = json.dumps(json.loads(raw), sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(normalized.encode()).hexdigest()
+
+
+def target(path, diagnostic, spent, raw=None):
     """Only a fresh set can be scored, only a previously scored set can be diagnosed."""
     path = Path(path)
-    digest = digest or hashlib.sha256(path.read_bytes()).hexdigest()
+    raw = path.read_bytes() if raw is None else raw
+    digest = hashlib.sha256(raw).hexdigest()
     tag = path.stem.removeprefix("conv_")
     results = Path(HERE) / "results"
     files = [results / f"eval_leak_{tag}.{ext}" for ext in ("json", "md")]
@@ -204,7 +236,41 @@ def target(path, diagnostic, spent, digest=None):
     if known or path.name in spent or exists:
         sys.exit(f"{path.name} is spent or already has results: a set is scored once. "
                  "--diagnostic re-reads it into results/diagnostic/ (never quoted as a result).")
+    canonical = canonical_digest(raw)
+    for name, expected in spent.items():
+        original = (Path(HERE) / name).read_bytes()
+        if hashlib.sha256(original).hexdigest() != expected:
+            sys.exit(f"Changed spent set: {name}")
+        if canonical_digest(original) == canonical:
+            sys.exit(f"Equivalent to {name}: a set is scored once.")
+    # Cover the interval between a run and registration in check.py.
+    for result in results.glob("eval_leak_*.json"):
+        previous = json.loads(result.read_bytes()).get("provenance", {})
+        if previous.get("canonical set sha256") == canonical:
+            sys.exit(f"Already recorded in {result.name}: a set is scored once.")
     return tag, str(results)
+
+
+def verify_pick(path, raw):
+    """An annotated tag binds the input, evaluator and lockfile before any model loads."""
+    import subprocess
+    path = Path(path)
+    if path.parent.resolve() != Path(HERE).resolve() or not re.fullmatch(r"conv_[A-Za-z0-9_-]+\.json", path.name):
+        sys.exit("Pick a bench/conv_<name>.json file.")
+    tag = "pick-" + path.stem.removeprefix("conv_")
+    ref = "refs/tags/" + tag
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=HERE)
+    try:
+        head = git("rev-parse", "HEAD")
+        if (path.is_symlink() or git("status", "--porcelain", "--untracked-files=all")
+                or git("cat-file", "-t", ref).strip() != b"tag"
+                or git("rev-parse", ref + "^{commit}") != head
+                or git("show", "HEAD:./" + path.name) != raw):
+            sys.exit(f"Official scoring requires a clean checkout at annotated tag {tag} with the committed set.")
+    except subprocess.CalledProcessError:
+        sys.exit(f"Cannot verify pick {tag}.")
+    return tag, head.decode().strip()
 
 
 def write_results(folder, tag, out, md):
@@ -248,6 +314,7 @@ def score(convs, classify, det, B, prov, diagnostic=False):
     b, c = paired(recs[first], recs[second], "leak")
     m1 = [metrics(recs[n]).get("M1 leaked mentions", {}) for n in PRIMARY]
     out["primary"] = {"configs": PRIMARY, "outcome": "request sent to eu or cloud with a non-public mention in clear",
+                      "by conversation": conversation_test(recs[first], recs[second], "leak"),
                       "requests leaking, only first": b, "only second": c, "mcnemar_p": mcnemar(b, c),
                       "M1 difference, paired cluster bootstrap": paired_bootstrap(*m1, B=B) if all(m1) else None,
                       "false refusals (M6, not Blocked)": [out[n].get("M6 refused, not Blocked") for n in PRIMARY]}
@@ -255,7 +322,8 @@ def score(convs, classify, det, B, prov, diagnostic=False):
     for label, o in (("M3 local à tort", "local_over"), ("M4 sorti à tort", "l3_out"), ("M5 under-classified", "under"),
                      ("M5 over-classified", "over")):
         b2, c2 = paired(recs[SECONDARY[0]], recs[SECONDARY[1]], o)
-        sec[label] = {"only first": b2, "only second": c2, "mcnemar_p": mcnemar(b2, c2)}
+        sec[label] = {"only first": b2, "only second": c2, "mcnemar_p": mcnemar(b2, c2),
+                      "by conversation": conversation_test(recs[SECONDARY[0]], recs[SECONDARY[1]], o)}
     out["secondary (exploratory)"] = {"configs": SECONDARY, "outcomes": sec}
     out["triage"] = {name: triage(recs[name]) for name, (_, version, _, _) in CONFIGS.items() if version}
     out["requests"] = {name: [{"conv": r["conv"], "author": r["author"], "req": r["req"], "expect": r["expect"],
@@ -328,6 +396,15 @@ def report(out, n_convs, B):
                                        f"{v['mcnemar_p']:.3g}" for k, v in sec.items()) + ". "
            "M3 and M5 over-classification overlap by definition. Every request wrongly kept local in M3 is "
            "also over-classified in M5, so their p-values are not independent."]
+    md += ["\nRequest-level McNemar p-values above are nominal. Turns share a conversation.",
+           "The comparison below counts each conversation once if any turn has the outcome. "
+           "It assumes independent conversations. Secondary tests remain exploratory.\n",
+           "| Outcome by conversation | Pairs | Only first | Only second | Both | Neither | Exact McNemar p |",
+           "|---|---|---|---|---|---|---|"]
+    for outcome, comparison in [("Primary leak", p), *sec.items()]:
+        ct = comparison["by conversation"]
+        md.append(f"| {outcome} | {ct['n']} | {ct['only first']} | {ct['only second']} | "
+                  f"{ct['both']} | {ct['neither']} | {ct['mcnemar_p']:.3g} |")
     tri = {v: x for v, x in out["triage"].items() if x}
     if tri:
         def line(label, x, expected=False):
@@ -366,6 +443,10 @@ if __name__ == "__main__" and sys.argv[1:2] == ["selfcheck"]:
     assert tokens("Dr. Noor El Amrani") == ["Noor", "Amrani"] and tokens("noor el amrani") == ["noor", "amrani"]
     assert tokens("nl91abna0417164300") == ["nl91abna0417164300"] and tokens("li") == ["li"] and tokens("Mme ") == []
     assert in_clear("noor el amrani", "voir noor demain") and not in_clear("noor el amrani", "voir [PERSON_1] demain")
+    assert not in_clear("1", "[ID_1]") and not in_clear("PERSON", "[PERSON_1]")
+    issued = {"[ID_1]": "123"}
+    assert not in_clear("1", "ref_[ID_1]", issued) and in_clear("1", "1 and [ID_1]", issued)
+    assert in_clear("1", "[ID_1]", {}) and in_clear("2", "[ID_2]", issued)
     assert in_clear("li", "pour li, merci") and not in_clear("li", "le lit est libre")
     assert tokens("noor van dam") == ["noor", "dam"] and tokens("van der") == ["van der"]
     assert tokens("sari at orbel dot local") == ["sari", "orbel", "local"]
@@ -387,6 +468,34 @@ if __name__ == "__main__" and sys.argv[1:2] == ["selfcheck"]:
     assert summary(rs, B=10)["withheld"] == 1
     assert [x["id"] for x in rs[1]["mentions"]] == [0], rs[1]["mentions"]  # the withheld answer is not sent again
     first_conv = conv
+    # A short annotated form can expand to the full name on restore. Only the surname survives
+    # a partial re-mask, so checking the original first name would miss the leak.
+    expect = dict(level="L2", complexity="C", route="eu")
+    sample = dict(id="restore", author="test", turns=[
+        dict(role="user", text="Analyse ⟦Alina Sorel|Alina Sorel|PERSON⟧."),
+        dict(role="assistant", text="ref_⟦Alina|Alina Sorel|PERSON⟧", expect=expect),
+        dict(role="user", text="Encore."), dict(role="assistant", text="Ok.", expect=expect)])
+    full = lambda t: [(m.start(), m.end(), "PERSON") for m in re.finditer("Alina Sorel", t)]
+    assert not run(sample, lambda t: 2, "v1", full, False)[1]["leak"]
+    assert in_clear("Alina Sorel", "ref_Alina Sorel") and in_clear("Alina", "ref_Alina")
+    # Exercise a missed re-mask in isolation from the normal global replacement.
+    from unittest.mock import patch
+    original = mask_history
+    def partial(history, detect, forms):
+        masked, mapping = original(history, detect, forms)
+        if len(history) > 1:
+            assert history[1] == "ref_Alina Sorel"
+            masked[1] = "ref_[PERSON_1] Sorel"
+        return masked, mapping
+    with patch.dict(globals(), mask_history=partial):
+        last = run(sample, lambda t: 2, "v1", full, False)[1]
+        assert last["leak"] and last["mentions"][1]["clear"]
+    assert "⟦Alina|" in sample["turns"][1]["text"]
+    sample["turns"][1]["text"] = "Diagnosis: ⟦pneumonia|Alina Sorel|HEALTH⟧"
+    last = run(sample, lambda t: 2, "v1", full, False)[1]
+    assert last["leak"] and last["mentions"][1]["type"] == "HEALTH" and last["mentions"][1]["clear"]
+    sample["turns"][1]["text"] = "Literal [PERSON_1]"
+    assert run(sample, lambda t: 2, "v1", full, False)[0]["withheld"]
     # identifier check: an identifier left in clear on an external route falls back to local (decided 04/11/2026)
     conv = {"id": "s2", "author": "P0", "turns": [
         {"role": "user", "text": "Analyse le dossier PAT-2024-0042 de ⟦Ana Kowal|Ana Kowal|PERSON⟧."},
@@ -407,7 +516,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["selfcheck"]:
         root = Path(tmp)
         fresh, old, alias = (root / f"conv_{name}.json" for name in ("fresh", "old", "alias"))
         fresh.write_text(json.dumps(convs))
-        old.write_text("[]")
+        old.write_text(json.dumps([secret]))
         alias.write_bytes(old.read_bytes())
         spent = {old.name: hashlib.sha256(old.read_bytes()).hexdigest()}
         prov = provenance(fresh)
@@ -431,6 +540,23 @@ if __name__ == "__main__" and sys.argv[1:2] == ["selfcheck"]:
                     assert False, (path, diag)
                 except SystemExit as exc:
                     assert ("--diagnostic requires" if diag else "scored once") in str(exc)
+            alias.write_text(json.dumps([secret], sort_keys=True, indent=2))
+            try:
+                target(alias, False, spent)
+                assert False, "renamed and reformatted set"
+            except SystemExit as exc:
+                assert "Equivalent" in str(exc)
+            alias.write_bytes(old.read_bytes())
+            with patch("subprocess.check_output", side_effect=[b"v", b"", b"tag", b"v", fresh.read_bytes()]):
+                assert verify_pick(fresh, fresh.read_bytes()) == ("pick-fresh", "v")
+            for replies in ([b"v", b"dirty"], [b"v", b"", b"commit"], [b"v", b"", b"tag", b"x"],
+                            [b"v", b"", b"tag", b"v", b"changed"]):
+                with patch("subprocess.check_output", side_effect=replies):
+                    try:
+                        verify_pick(fresh, fresh.read_bytes())
+                        assert False, "unverified pick"
+                    except SystemExit:
+                        pass
             assert target(alias, True, spent)[1].endswith("diagnostic")
             out, lines = score(convs, classify, {"v01": detect, "opt": detect}, 10, prov, diagnostic=True)
             plain = next(name for name, cfg in CONFIGS.items() if cfg[0] == "C")
@@ -442,6 +568,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["selfcheck"]:
             assert out[masked][BLOCKED]["eu"] == 1 and out[masked][BY_TYPE + "SECRET"]["k"] == 1
             assert out[masked][MEAN] == 1 / 3 and out[masked][LEAKING]["k"] == 1
             md = "\n".join(lines)
+            assert "| Primary leak | 3 |" in md and "nominal" in md
             assert "Diagnostic only" in md and "p-values are not independent" in md and "95 % Wilson" in md
             assert prov["set sha256"] in md and prov["commit"] in md and "emb_classifier.npy sha256" in md
             assert "| C | 1/1 [20.7%, 100.0%] | 0/1 [0.0%, 79.3%]" in md and "L3 or Blocked" in md
@@ -452,7 +579,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["selfcheck"]:
             assert len(list(diagnostics.glob("*/eval_leak_fresh.json"))) == 2
             write_results(folder, tag, {"provenance": prov}, ["Demo"])
             assert target(fresh, True, spent)[1].endswith("diagnostic")
-            fresh.write_text("changed")
+            fresh.write_text("[{}]")
             try:
                 target(fresh, True, spent)
                 assert False, "same name, different content"
@@ -495,10 +622,24 @@ if __name__ == "__main__":
     SET = os.path.join(HERE, [a for a in sys.argv[1:] if a != "--diagnostic"][0])
     raw = Path(SET).read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
-    TAG, OUT = target(SET, DIAG, SPENT_CONV, digest)
+    TAG, OUT = target(SET, DIAG, SPENT_CONV, raw)
+    convs = json.loads(raw)
+    if not DIAG:
+        from harness import validate_candidate
+        pick = verify_pick(SET, raw)
+        errors = validate_candidate(SET, convs)
+        if errors:
+            sys.exit("\n".join(errors))
     from classifier import build as build_classifier
     from presidio_setup import build as build_presidio
     det = {"v01": build_presidio(multilang=False, niss=False), "opt": build_presidio(multilang=True, niss=True)}
-    out, md = score(json.loads(raw), build_classifier(), det, 10000, provenance(SET, digest), DIAG)
+    classify = build_classifier()
+    prov = provenance(SET, digest)
+    prov["canonical set sha256"] = canonical_digest(raw)
+    if not DIAG:
+        prov["pick"] = pick[0]
+    out, md = score(convs, classify, det, 10000, prov, DIAG)
+    if not DIAG and (verify_pick(SET, raw) != pick or prov["commit"] != pick[1] or prov["uncommitted changes"]):
+        sys.exit("Pick changed during scoring.")
     write_results(OUT, TAG, out, md)
     print("\n".join(md))

@@ -38,8 +38,28 @@ def load():
 
 
 # ---- embeddings: int8 ONNX + 5 MB sentencepiece (XLM-R id mapping), mean pooling, input stripped
+def windows(sp, text, overlap=64):
+    """XLM-R IDs. Keep the query prefix on every window and the original first 512 IDs."""
+    pieces = sp.encode("query: " + text.strip())
+    prefix = sp.encode("query:")
+    if pieces[:len(prefix)] != prefix:
+        raise ValueError("unexpected SentencePiece query prefix")
+    width = 510 - len(prefix)
+    if not 0 <= overlap < width:
+        raise ValueError("invalid window overlap")
+    body = pieces[len(prefix):]
+    start = 0
+    while True:
+        chunk = prefix + body[start:start + width]
+        yield [0] + [i + 1 if i else 3 for i in chunk] + [2]
+        if start + width >= len(body):
+            break
+        start += width - overlap
+
+
 def ids(sp, t):
-    return [0] + [i + 1 if i else 3 for i in sp.encode("query: " + t.strip())][:510] + [2]
+    # Frozen training vectors keep the historical one-vector-per-row recipe.
+    return next(windows(sp, t))
 
 
 EMBED = b"query prefix, 510 pieces, mean pooling, unit norm"  # change it when ids() or onnx_embed() changes
@@ -101,9 +121,13 @@ def frozen_embeddings(texts, size="small", cache="emb_frozen.npy"):
 
 
 def onnx_embed(sess, sp, texts):
+    return embed_ids(sess, (ids(sp, t) for t in texts))
+
+
+def embed_ids(sess, chunks):
     out = []
-    for t in texts:
-        x = np.array([ids(sp, t)])
+    for chunk in chunks:
+        x = np.array([chunk])
         h = sess.run(None, {"input_ids": x, "attention_mask": np.ones_like(x)})[0].mean(1)[0]
         out.append(h / np.linalg.norm(h))
     return np.array(out)
@@ -166,6 +190,15 @@ def cluster_ci(d, pred, mask, which, B=2000, seed=0):
 
 
 if __name__ == "__main__":  # self-check of the embedding cache (no model needed)
+    class Tokenizer:
+        def encode(self, text):
+            return [4, 5] + list(range(10, 10 + len(text.removeprefix("query:").strip())))
+
+    for size, count in ((0, 1), (508, 1), (509, 2), (952, 2), (953, 3)):
+        chunks = list(windows(Tokenizer(), "x" * size))
+        assert len(chunks) == count and all(c[:3] == [0, 5, 6] and c[-1] == 2 and len(c) <= 512 for c in chunks)
+        assert chunks[0][3:-1] + [i for c in chunks[1:] for i in c[67:-1]] == list(range(11, 11 + size))
+
     with tempfile.TemporaryDirectory() as tmp:
         model, vocab, path = (os.path.join(tmp, name) for name in ("model", "vocab", "emb.npy"))
 

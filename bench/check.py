@@ -121,8 +121,8 @@ def main():
             groups.setdefault(r.get("group"), set()).add(f)
     errors += [f"group {g} appears in {sorted(fs)}" for g, fs in groups.items() if len(fs) > 1]
 
-    LIGHT = ("rules.py", "ids.py", "mapping.py", "harness.py")  # no spaCy, Presidio or ONNX needed
-    for script in LIGHT if "--light" in sys.argv else ("rules.py", "ids.py", "person.py", "lvl.py", "mapping.py", "presidio_setup.py", "harness.py", "eval_leak.py selfcheck"):
+    LIGHT = ("rules.py", "ids.py", "mapping.py", "harness.py", "demo.py")  # no spaCy, Presidio or ONNX needed
+    for script in LIGHT if "--light" in sys.argv else ("rules.py", "ids.py", "person.py", "lvl.py", "classifier.py", "mapping.py", "presidio_setup.py", "harness.py", "eval_leak.py selfcheck"):
         p = subprocess.run([sys.executable, *script.split()], cwd=HERE, capture_output=True, text=True)
         if p.returncode:
             errors.append(f"{script} self-check failed:\n{p.stderr.strip()[-800:]}")

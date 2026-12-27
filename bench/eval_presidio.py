@@ -4,8 +4,9 @@ Usage: nice -n 10 env OMP_NUM_THREADS=2 .venv/bin/python eval_presidio.py
 Config = spec v0.1: one French pipeline (fr_core_news_lg) for all text, default recognizers, phone regions BE/FR/NL.
 Masked entities: PERSON, LOCATION, EMAIL_ADDRESS, PHONE_NUMBER, IBAN_CODE. No span ground truth exists, so
 "covered" means at least one entity was masked (an upper bound on protection); read the samples.
-Writes results/eval_presidio.{json,md}.
+Writes runs/eval_presidio-*/eval_presidio.{json,md}.
 """
+from latency.common import new_run
 import json, os, resource, sys, time
 from presidio_analyzer import AnalyzerEngine
 from presidio_analyzer.nlp_engine import NlpEngineProvider
@@ -53,7 +54,8 @@ out = {"rows": len(rows), "load_s": round(load_s, 1), "p50_ms": round(pct(ms, 50
        "classifier_misses": [{"text": t, "masked": by_text.get(t)} for t in dict.fromkeys(missed)],
        "uncovered_L2L3": [r["text"] for r, f in zip(rows, found) if r["label"] >= 2 and not f][:25],
        "masked_L0L1": [f"{r['text']} {f}" for r, f in zip(rows, found) if r["label"] < 2 and f][:25]}
-json.dump(out, open(os.path.join(HERE, "results", "eval_presidio.json"), "w"), ensure_ascii=False, indent=1)
+output = new_run("eval_presidio")
+json.dump(out, open(os.path.join(output, "eval_presidio.json"), "x"), ensure_ascii=False, indent=1)
 
 md = ["# Presidio on every tier (fr_core_news_lg, spec v0.1 config)\n",
       f"{len(rows)} synthetic non-Blocked rows (data + data2 + data3). \"Covered\" = at least one of {', '.join(ENTITIES)} masked; "
@@ -63,5 +65,5 @@ md = ["# Presidio on every tier (fr_core_news_lg, spec v0.1 config)\n",
       "\n## Requests the classifier missed (gate xx)\n", *[f"- {m['text']} → {m['masked'] or 'nothing masked'}" for m in out["classifier_misses"]],
       "\n## L2/L3 with nothing masked (first 25)\n", *[f"- {t}" for t in out["uncovered_L2L3"]],
       "\n## L0/L1 with something masked (first 25)\n", *[f"- {t}" for t in out["masked_L0L1"]]]
-open(os.path.join(HERE, "results", "eval_presidio.md"), "w").write("\n".join(md) + "\n")
+open(os.path.join(output, "eval_presidio.md"), "x").write("\n".join(md) + "\n")
 print("\n".join(md))

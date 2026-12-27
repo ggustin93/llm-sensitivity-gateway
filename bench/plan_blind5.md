@@ -1,0 +1,55 @@
+# Blind set 5 · proposed protocol (27 December 2026)
+
+**Draft before authoring.** No new blind observations, human judgments or provider measurements are reported here.
+Freeze the final protocol, sample size, author instructions and runnable configurations in public before
+writing the test set. Any later change needs a dated explanation.
+
+## Questions and units
+
+1. Primary comparison between `C+Popt+R` and `C+P01` in `eval_leak.CONFIGS`. For each conversation,
+   did any request on a simulated external route contain an annotated sensitive mention detectable in clear?
+   Compare discordant conversations with a two-sided exact McNemar test at 0.05. Include conversations
+   with no external route in both arms. Report both counts, including the number with no exposure in either arm.
+   Conversations are assumed independent. Report author-level results to expose style effects.
+2. Report M1 overall and conditional on external routing, per-type counts, M2–M7, refusal rates,
+   over-classification and actual destinations of missed secrets. Give paired 95% cluster bootstrap intervals
+   for M1 differences (10,000 resamples, seed 0). Request-level p-values are nominal. All secondary tests
+   are exploratory. Failure to detect a difference cannot establish equivalence.
+3. Include the same requests with optimised Presidio alone, French Presidio alone and routing alone.
+   These isolate the trade-off between masking and routing. A separate stock LiteLLM + Presidio integration
+   comparison requires a working proxy, pinned versions and identical fixtures. Keep that result separate.
+4. Report L3 and secret recall separately against the 95% targets, with uncertainty, and count any true
+   L3 routed to cloud. Avoid claims of a sub-1% leak rate. Before freezing N, specify a minimum meaningful
+   effect, expected discordance, author mix and sensitivity of power to clustering. Validate the quotas
+   in `harness.validate` against the final design before creating a tag.
+
+## Authoring and review
+
+- Synthetic conversations only. Use separate authors, including at least two humans or agents from a
+  different model family. Archive prompts and model revisions where available. Keep a separately reported
+  adversarial slice. Do not expose ordinary authors to code, results or previous examples.
+- Include multilingual and mixed turns, pasted documents, tool outputs, late cues, ambiguous names,
+  public look-alikes and placeholder-like input. Cap eligible mentions at 15 per conversation.
+- Before the pick, have two human reviewers independently label a stratified sample of 30 conversations
+  without model predictions. Check spans, identity links, sensitivity and expected action. Record raw
+  agreement, disagreements and adjudication. Keep original labels. Report automated labels separately.
+- Judge the need for a larger model independently of the routing heuristic. Store those judgments separately
+  from the mechanical grid checks. Avoid inferring task quality from route agreement.
+
+## Freeze and run
+
+Commit the synthetic input, annotation records, code, lock and model revisions. Run
+`python harness.py validate conv_blind5.json`, `python eval_leak.py dryrun conv_blind5.json` and the checks.
+Publish an annotated `pick-blind5` tag on that clean commit before scoring. Record the public tag and
+input digest. Score once with `python eval_leak.py conv_blind5.json`. Publish the results and register the
+spent set together. Compare code and inputs with the tag. A public record cannot rule out unreported runs.
+
+## Separate utility study
+
+For the same eligible synthetic tasks compare local and approved external answers in random order,
+with routes hidden from the judges. Sample both simple tasks and unnecessary local routes. Record task
+success, unsupported statements and missing information with a fixed rubric. Record provider/model
+versions, prompt, decoding settings, input/output token counts, dated unit prices, and cold and warm
+latency (p50/p95). Include refusals and timeouts in the denominator. Report quality, exposure, cost
+and latency side by side. Do not send sensitive inputs to a prohibited route for this comparison.
+Simulated replies and demo timings cannot supply these measurements.

@@ -4,8 +4,9 @@ Usage: .venv/bin/python eval_fresh.py   (score once; the config was fixed before
 Pre-registered pick: gate with PERSON_NER=fr_core_news_lg,xx_ent_wiki_sm. Baseline and xx-only are reported, not chosen.
 Head trained on every non-Blocked row of data.jsonl + data2.jsonl (their held-out blocks are spent); t2/t3 tuned on
 5-fold GroupKFold out-of-fold predictions over those rows for 99 % recall with the rules floor.
-Writes results/eval_fresh.{json,md}.
+Writes runs/eval_fresh-*/eval_fresh.{json,md}.
 """
+from latency.common import new_run
 import json, os
 import numpy as np
 from sklearn.linear_model import LogisticRegression
@@ -61,7 +62,8 @@ out = {"t2": t2, "t3": t3, "rows": int(is3.sum()), "templates": int(len(set(g[is
        "blocked_rules_recall": lvl.rate((R[is3 & blk] == 4).sum(), (is3 & blk).sum()),
        "misses": {k: [f"L{y[i]}→L{v[i]}: {rows[i]['text']}" for i in np.where(test & pos & (v < y))[0]] for k, v in V.items()},
        "blocked_missed": [rows[i]["text"] for i in np.where(is3 & blk & (R < 4))[0]]}
-json.dump(out, open(os.path.join(lvl.HERE, "results", "eval_fresh.json"), "w"), ensure_ascii=False, indent=1, default=float)
+output = new_run("eval_fresh")
+json.dump(out, open(os.path.join(output, "eval_fresh.json"), "x"), ensure_ascii=False, indent=1, default=float)
 
 fmt = lvl.fmt
 hdr = ["| Config | Under (< L2) | Under (any) | Over | L0/L1 sent to ≥ L2 |", "|---|---|---|---|---|"]
@@ -78,5 +80,5 @@ for l, t in out["by_lang"].items():
 for k, ms in out["misses"].items():
     md += [f"\n## Misses (pred < true): {k}\n"] + [f"- {m}" for m in ms]
 md += ["\n## Blocked missed by rules\n"] + [f"- {t}" for t in out["blocked_missed"]]
-open(os.path.join(lvl.HERE, "results", "eval_fresh.md"), "w").write("\n".join(md) + "\n")
+open(os.path.join(output, "eval_fresh.md"), "x").write("\n".join(md) + "\n")
 print("\n".join(md))
