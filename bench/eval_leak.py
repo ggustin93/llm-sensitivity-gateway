@@ -22,7 +22,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "latency")]
 from common import HUB, REVISIONS  # noqa: E402
 from harness import (BY_TYPE, EXTERNAL, METRICS, bootstrap, complexity, conversation_test, exact, flags, fmt, mcnemar, metrics,  # noqa: E402
                      paired, paired_bootstrap, parse, random_routing, render, request_level, route_for, total, triage, wilson)
-from mapping import PLACEHOLDER, TITLE, mask_history, restore, same_person  # noqa: E402
+from mapping import PLACEHOLDER, TITLE, new_salt, mask_history, restore, same_person  # noqa: E402
 from rules import l3_cue  # noqa: E402
 
 E5 = REVISIONS["intfloat/multilingual-e5-small"]
@@ -31,7 +31,7 @@ CONFIGS = {  # name: (short label, classifier None/"v1"/"v2", presidio variant o
     "Presidio v0.1 alone (French model, no NISS)": ("P01", None, "v01", False),
     "Presidio optimised alone (per-language models + NISS)": ("Popt", None, "opt", False),
     "Classifier alone (routing, no masking)": ("C", "v1", None, False),
-    # named "... (spec v0.1)" in the results of sets 3 and 4; it is not the specified v0.1 (rules only, OPEN unmasked)
+    # named "... (spec v0.1)" in the results of sets 3 and 4; the v0.1 specified then had rules only and left OPEN unmasked
     "Classifier + Presidio v0.1": ("C+P01", "v1", "v01", False),
     "Classifier + Presidio optimised": ("C+Popt", "v1", "opt", False),
     "Classifier + Presidio optimised + rules check (fail closed)": ("C+Popt+R", "v1", "opt", True),
@@ -86,7 +86,7 @@ def in_clear(surface, text, issued=None):
 def resolve(surface, forms):
     if surface in forms:
         return forms[surface]
-    hits = {p for f, p in forms.items() if same_person(f, surface)}
+    hits = {p for f, p in forms.items() if p.startswith("[PERSON_") and same_person(f, surface)}
     return hits.pop() if len(hits) == 1 else None
 
 
@@ -117,13 +117,14 @@ def run(conv, classify, version, detect, check):
     if check:
         from presidio_setup import leftover
     c = parse(conv)
+    salt = new_salt()
     history, roles, dropped, recs = [], [t["role"] for t in c["turns"]], set(), []
     for i, t in enumerate(c["turns"]):
         if t["role"] != "assistant":
             history.append(t["text"]); continue
         dest, tier = route(history, roles[:i], classify, version)
         forms = {}
-        masked, m = mask_history(history, detect, forms) if detect else (list(history), {})
+        masked, m = mask_history(history, detect, forms, salt=salt) if detect else (list(history), {})
         if dest in EXTERNAL and check and any(leftover(x, ids=check == "ids") for x in masked):
             dest = "local" if check == "ids" else "refused"  # "ids": fall back to local, decided 04/11/2026
         ments = [{"id": k, "identity": x["identity"], "type": x["type"], "public": x["public"],
@@ -478,14 +479,20 @@ if __name__ == "__main__" and sys.argv[1:2] == ["selfcheck"]:
     full = lambda t: [(m.start(), m.end(), "PERSON") for m in re.finditer("Alina Sorel", t)]
     assert not run(sample, lambda t: 2, "v1", full, False)[1]["leak"]
     assert in_clear("Alina Sorel", "ref_Alina Sorel") and in_clear("Alina", "ref_Alina")
+    # a place named like the person must not stand in for that person
+    turn = parse({"id": "s3", "author": "P0", "turns": [{"role": "user", "text": "Bonjour"}, {"role": "assistant",
+                   "text": "⟦Paris Martin|Paris Martin|PERSON⟧", "expect": {"level": "OPEN", "complexity": "S", "route": "local"}}]})
+    city = "[LOCATION_1_0123456789abcdef]"
+    assert simulated_answer(dict(turn["turns"][1], new=turn["new"]), {"Paris": city}, {city: "Paris"},
+                            [{"surface": "Paris Martin"}]) == "Paris Martin"
     # Exercise a missed re-mask in isolation from the normal global replacement.
     from unittest.mock import patch
     original = mask_history
-    def partial(history, detect, forms):
-        masked, mapping = original(history, detect, forms)
+    def partial(history, detect, forms, *, salt):
+        masked, mapping = original(history, detect, forms, salt=salt)
         if len(history) > 1:
             assert history[1] == "ref_Alina Sorel"
-            masked[1] = "ref_[PERSON_1] Sorel"
+            masked[1] = f"ref_{next(iter(mapping))} Sorel"
         return masked, mapping
     with patch.dict(globals(), mask_history=partial):
         last = run(sample, lambda t: 2, "v1", full, False)[1]
@@ -496,6 +503,10 @@ if __name__ == "__main__" and sys.argv[1:2] == ["selfcheck"]:
     assert last["leak"] and last["mentions"][1]["type"] == "HEALTH" and last["mentions"][1]["clear"]
     sample["turns"][1]["text"] = "Literal [PERSON_1]"
     assert run(sample, lambda t: 2, "v1", full, False)[0]["withheld"]
+    sample["turns"][1]["text"] = "![note](https://example.org/?q=⟦Alina|Alina Sorel|PERSON⟧)"
+    replies = run(sample, lambda t: 2, "v1", full, False)
+    assert replies[0]["withheld"] and summary(replies, B=10)["withheld"] == 1
+    assert len(replies[1]["mentions"]) == 1
     # identifier check: an identifier left in clear on an external route falls back to local (decided 04/11/2026)
     conv = {"id": "s2", "author": "P0", "turns": [
         {"role": "user", "text": "Analyse le dossier PAT-2024-0042 de ⟦Ana Kowal|Ana Kowal|PERSON⟧."},

@@ -9,6 +9,7 @@ from collections import OrderedDict
 from presidio_analyzer import Pattern, PatternRecognizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mapping import ISSUED  # noqa: E402
 from ids import find as ids_find, leftover as ids_leftover  # noqa: E402
 from rules import DIGITS11, EMAIL, IBAN, NISS_FMT, PHONE, iban_ok, niss_ok, phone_ok  # noqa: E402
 
@@ -44,6 +45,7 @@ class NissRecognizer(PatternRecognizer):
 def leftover(masked, ids=False):
     """Kinds rules.py still finds in masked text; the gateway refuses the call when this is not empty.
     ids=True adds any identifier-like token left in clear (ids.leftover)."""
+    masked = ISSUED.sub(" ", masked)
     hits = ["ID"] if ids and ids_leftover(masked) else []
     if NISS_FMT.search(masked) or any(niss_ok(d) for d in DIGITS11.findall(masked)):
         hits.append("NISS")
@@ -114,6 +116,7 @@ if __name__ == "__main__":
     assert found("commande 85073003329 livrée") == []
 
     # fail-closed check on masked text: what rules.py still sees
+    assert leftover("[ID_1_0123456789012345]", ids=True) == []
     assert leftover("[PERSON_1] ([BE_NISS_1]) écrit à [EMAIL_1]") == []
     assert sorted(leftover("NISS 85.07.30-033.28, mail a@b.be, tel 0475 66 77 88")) == ["EMAIL", "NISS", "PHONE"]
     assert leftover("dossier PAT-2024-0042") == [] and leftover("dossier PAT-2024-0042", ids=True) == ["ID"]

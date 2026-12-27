@@ -20,12 +20,12 @@ Applications that send documents or questions to hosted LLMs send along whatever
 
 ## Proposed gateway design
 
-1. **Pseudonymization.** From level L2 up, direct identifiers (names, e-mail addresses, phone numbers, IBAN, national register numbers) are replaced by placeholders such as `[PERSON_1]` before a request leaves the machine, and restored in the response. The mapping is reversible and stays local. This is pseudonymization in the GDPR sense, not anonymization: identifiers the detector misses, dates, rare values and the structure of a document remain, so the text must still be treated as personal data.
+1. **Pseudonymization.** At every level, direct identifiers (names, e-mail addresses, phone numbers, IBAN, national register numbers) are replaced by placeholders such as `[PERSON_1_…]`, with a random suffix for each conversation, before a request leaves the machine, and restored in the response. The mapping is reversible and stays local. This is pseudonymization in the GDPR sense, not anonymization: identifiers the detector misses, dates, rare values and the structure of a document remain, so the text must still be treated as personal data.
 2. **Routing by sensitivity level, with refusal.** Each request is given a level, and each level has its own list of allowed providers. If no allowed provider can take the request, it is refused with a reason. A timeout, a rate limit or a classification error does not send it elsewhere.
 
 | Level | What it covers | Pseudonymized | May go to |
 |---|---|---|---|
-| **OPEN** (public, internal) | No personal data | Not in v0.1, as a safety net from v0.2 | Local model, or a cloud provider approved for internal content |
+| **OPEN** (public, internal) | No personal data | Yes, as a safety net if the level is wrong | Local model, or a cloud provider approved for internal content |
 | **L2** Confidential | Personal data outside the special categories | Yes | Local model, or EU-hosted model under a data processing agreement |
 | **L3** Restricted | Health and other special categories (GDPR art. 9), criminal convictions and offences (art. 10), national register number | Yes | Local model only, unless the configuration allows EU hosting (agreement with zero retention, logged) |
 | **Blocked** | Passwords, API keys, tokens | n/a | Nowhere: refused |
@@ -38,7 +38,7 @@ A request classified too low follows the list of the lower level, so the classif
 
 ## Results so far (synthetic data)
 
-The fourth held-out set contains **70 synthetic conversations and 219 requests**, mostly in French, Dutch and English. The historical combined configuration used rules and embeddings for classification and applied masking at every tier. The rules-only v0.1 in the specification has yet to be evaluated.
+The fourth held-out set contains **70 synthetic conversations and 219 requests**, mostly in French, Dutch and English. The historical combined configuration used rules and embeddings for classification and applied masking at every tier. On 27 December 2026 this combination was chosen for v0.1. The code has changed since that run, and the current version has no blind score yet.
 
 | Historical configuration | Mentions detected in clear on external routes / eligible mentions | Local | External | Refused |
 |---|---:|---:|---:|---:|
@@ -77,13 +77,13 @@ As specified in [`docs/spec.md`](docs/spec.md#final-routing-grid-and-v01-scope-v
 - An OpenAI-compatible proxy based on [LiteLLM](https://github.com/BerriAI/litellm), with one custom hook that classifies, pseudonymizes and routes, in that order.
 - Three routes: a local model (Ollama), an EU-hosted model and a cloud model.
 - Efficiency: inside a level's list, rules on the size and type of the task (simple, medium, complex) pick the smallest model. The sensitivity level always wins, so complexity never moves a request out of its list. v0.1 logs tokens per route. This routing has not been measured yet.
-- Levels set by auditable rules: Belgian national register number (NISS) with its checksum, e-mail, phone, IBAN, a health word list and secret patterns. A name alone matches no v0.1 rule.
-- Pseudonymization with [Presidio](https://github.com/data-privacy-stack/presidio) from L2 up, restored in the response. An answer with a leftover placeholder is withheld.
+- Levels set by auditable rules, then by a small embedding model that can only raise the level. The rules cover the Belgian national register number (NISS) with its checksum, e-mail, phone, IBAN, a health word list and secret patterns. A name alone matches no rule.
+- Pseudonymization with [Presidio](https://github.com/data-privacy-stack/presidio) at every level, restored in the response. An answer is withheld when a placeholder is unknown or damaged, or when a restored value could end up in a link.
 - On any classifier, masking or provider failure the request is refused. No fallback, and no cache on routes that carry placeholders.
 - Logs of the decision (level, route, versions) without message content.
-- French only, chat completions with plain text.
+- French only, chat completions with plain text. No streaming and no tool calls: an answer must be complete before it is checked and restored.
 
-Later versions: a small classifier model next to the rules, Dutch, buffered streaming, and energy and CO₂e estimates per request, labelled as estimates (v0.2); tool calls at L2 (v0.3). Out of scope: anonymization guarantees, a legal assessment of providers or of client applications (including under the AI Act), a user interface.
+Later versions: Dutch, buffered streaming, and energy and CO₂e estimates per request, labelled as estimates (v0.2); tool calls at L2 (v0.3). Out of scope: anonymization guarantees, a legal assessment of providers or of client applications (including under the AI Act), a user interface.
 
 ## Repository
 

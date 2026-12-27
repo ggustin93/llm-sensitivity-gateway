@@ -6,6 +6,7 @@ leftover(masked) -> identifier-like tokens still in clear; the gateway refuses a
 Usage: .venv/bin/python ids.py   (self-check, run by check.py)
 """
 import ipaddress, re
+from mapping import PLACEHOLDER
 
 
 def _ip_ok(v):
@@ -48,7 +49,6 @@ def find(text):
                    if ok is None or ok(m.group(g))})
 
 
-PLACEHOLDER = re.compile(r"\[[A-Z_]+_\d+\]")
 TOKEN = re.compile(r"(?<![\w])[A-Za-z0-9]+(?:[-/_.][A-Za-z0-9]+)*")
 NORM = re.compile(r"(?:ISO|RFC|CVE|ISBN|IEC|NBN|DIN)\W*$")  # "ISO 27001", "ISBN 978-…": a norm, not a person
 AMOUNT = re.compile(r"\s*(?:€|EUR\b|euros?\b|%|USD\b|\$)")  # "1250000 €": an amount, not an identifier
@@ -113,6 +113,7 @@ if __name__ == "__main__":
         assert spans(t) == want, (t, spans(t), want)
 
     clear = {  # identifiers left in clear in a masked text are refused ...
+        "Objet [ID_21_1234567890123456]": [],
         "Voir le dossier PAT-2024-0042 de [PERSON_1].": ["PAT-2024-0042"], "réf AB123456": ["AB123456"],
         "dossier 2024/00417": ["2024/00417"], "klant 778-2231": ["778-2231"], "numéro 4455667": ["4455667"],
         "plaque 1-ABC-234": ["1-ABC-234"], "bel 0475/66.77.88": ["0475/66.77.88"], "IP 10.20.30.40": ["10.20.30.40"],

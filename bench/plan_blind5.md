@@ -4,6 +4,11 @@
 Freeze the final protocol, sample size, author instructions and runnable configurations in public before
 writing the test set. Any later change needs a dated explanation.
 
+## Configuration under test
+
+Decided on 27 December 2026: v0.1 is `C+Popt+R`, rules plus embedding model, optimised Presidio
+on every tier including OPEN, then the final rules check. The other configurations are references.
+
 ## Questions and units
 
 1. Primary comparison between `C+Popt+R` and `C+P01` in `eval_leak.CONFIGS`. For each conversation,
@@ -23,6 +28,37 @@ writing the test set. Any later change needs a dated explanation.
    effect, expected discordance, author mix and sensitivity of power to clustering. Validate the quotas
    in `harness.validate` against the final design before creating a tag.
 
+## Size (calculations, not results)
+
+`python plan_power.py` prints these tables. The rates are assumptions chosen for the design. They do not
+come from an earlier set.
+
+Primary comparison, exact McNemar at 0.05, 10,000 simulations. A and B are the shares of conversations
+exposed in one arm only. The second figure assumes ten authors whose
+conversations are correlated: for discordant conversations, the direction (A only or B only) has an intraclass
+correlation of 0.1 within an author.
+
+| Conversations | A 2 %, B 8 % | A 3 %, B 7 % |
+|---:|---:|---:|
+| 100 | 36.0 % / 37.5 % | 15.2 % / 15.8 % |
+| 300 | 89.7 % / 88.0 % | 52.5 % / 52.9 % |
+| 600 | 99.8 % / 99.0 % | 85.9 % / 80.8 % |
+
+With no true difference, the correlated scenario at 600 conversations still rejects in 9.3 % of simulations
+instead of at most 5 %. The author effect must therefore be reported, and the p-value read with it.
+
+Recall above 95 % (one-sided, 95 % confidence), for L3 and for secrets separately, if true recall is 98 %:
+
+| Independent positives | Misses allowed | Power |
+|---:|---:|---:|
+| 59 | 0 | 30.4 % |
+| 100 | 1 | 40.3 % |
+| 300 | 8 | 84.9 % |
+
+One positive per conversation is counted. Several positives in one conversation are worth less.
+The final size is still open. About 100 conversations can only reveal a large difference, and 100 positives
+would more often than not fail to demonstrate the recall target even if it is met.
+
 ## Authoring and review
 
 - Synthetic conversations only. Use separate authors, including at least two humans or agents from a
@@ -31,7 +67,7 @@ writing the test set. Any later change needs a dated explanation.
 - Include multilingual and mixed turns, pasted documents, tool outputs, late cues, ambiguous names,
   public look-alikes and placeholder-like input. Cap eligible mentions at 15 per conversation.
 - Before the pick, have two human reviewers independently label a stratified sample of 30 conversations
-  without model predictions. Check spans, identity links, sensitivity and expected action. Record raw
+  without model predictions (`review_labels.py`). Check spans, identity links, sensitivity and expected action. Record raw
   agreement, disagreements and adjudication. Keep original labels. Report automated labels separately.
 - Judge the need for a larger model independently of the routing heuristic. Store those judgments separately
   from the mechanical grid checks. Avoid inferring task quality from route agreement.

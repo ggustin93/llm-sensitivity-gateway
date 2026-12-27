@@ -39,7 +39,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--spans"]:  # fresh-process wor
     sys.exit()
 
 sys.path.insert(0, HERE)
-from mapping import mask_history, restore, same_person  # noqa: E402
+from mapping import mask_history, new_salt, restore, same_person  # noqa: E402
 
 FIELD = re.compile(r"\{([^}|]+)(?:\|([^}]+))?\}")  # {surface} or {surface|identity}: who the mention really is
 
@@ -48,7 +48,7 @@ def resolve(surface, forms):
     """Placeholder a mention gets: its exact form, else the only placeholder with a compatible form, else None."""
     if surface in forms:
         return forms[surface]
-    hits = {p for f, p in forms.items() if same_person(f, surface)}
+    hits = {p for f, p in forms.items() if p.startswith("[PERSON_") and same_person(f, surface)}
     return hits.pop() if len(hits) == 1 else None
 
 
@@ -62,16 +62,17 @@ log, texts = [], []
 d_bad = e_bad = f_bad = g_bad = h_bad = i_bad = 0
 n_ment = n_ids = 0
 for ci, conv in enumerate(CONVS):
+    salt = new_salt()
     history, prev = [], {}
     for role, text in conv:
         if role == "assistant":
             forms = {}
-            _, m = mask_history(history, detect, forms)
+            _, m = mask_history(history, detect, forms, salt=salt)
             model_out = FIELD.sub(lambda x: speak(x, forms), text)
             history.append(restore(model_out, m))
         else:
             history.append(text)
-        masked, m = mask_history(history, detect)
+        masked, m = mask_history(history, detect, salt=salt)
         if role == "assistant" and masked[-1] != model_out:  # (E)
             e_bad += 1; log.append({"conv": ci, "check": "E", "model_wrote": model_out, "re_masked": masked[-1]})
         changed = {p: (prev[p], m.get(p)) for p in prev if m.get(p) != prev[p]}
@@ -82,7 +83,7 @@ for ci, conv in enumerate(CONVS):
             f_bad += 1; log.append({"conv": ci, "check": "F", "turn": len(history), "left": leaks})
         prev = m
     forms = {}
-    mask_history(history, detect, forms)
+    mask_history(history, detect, forms, salt=salt)
     mentions = dict.fromkeys((x[1], x[2] or x[1]) for r, t in conv if r == "assistant" for x in FIELD.finditer(t))
     by_id = {}
     for surface, ident in mentions:

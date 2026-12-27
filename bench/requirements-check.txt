@@ -1,5 +1,6 @@
 # What bench/check.py needs for its self-checks: no torch, no per-language model. Used by the pre-commit hook and by CI.
 # Install: uv venv --python 3.12 && uv pip install -r requirements-check.txt
+markdown-it-py==4.4.0
 presidio-analyzer==2.2.366
 spacy==3.8.18
 xx_ent_wiki_sm @ https://github.com/explosion/spacy-models/releases/download/xx_ent_wiki_sm-3.8.0/xx_ent_wiki_sm-3.8.0-py3-none-any.whl

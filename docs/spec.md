@@ -18,8 +18,8 @@ its LLM providers, as an OpenAI-compatible proxy built on LiteLLM. It adds
 two controls that applications should not each reimplement:
 
 1. **Pseudonymization**: direct identifiers are replaced before a request
-   leaves the machine, and restored in the response. In v0.1 this applies
-   from L2 up; requests classified OPEN are not masked before v0.2. The
+   leaves the machine, and restored in the response. Since the decision of
+   27/12/2026 this applies to every tier, OPEN included. The
    mapping is reversible and local, so this is pseudonymization in the GDPR
    sense, not anonymization: quasi-identifiers (dates, rare values, document
    structure) remain, and the gateway does not claim otherwise.
@@ -33,6 +33,23 @@ health documents (lab reports), called "the lab assistant" below.
 
 ## Final routing grid and v0.1 scope (v2.3)
 
+**Decision of 27/12/2026.** v0.1 uses the classifier that has been
+measured, rules plus the embedding model, and masks every tier, OPEN
+included. This is the configuration "Classifier + Presidio optimised +
+rules check" of `bench/eval_leak.py`, so that the code scored on blind
+set 5 is the code that ships. It replaces the rules-only v0.1 that left
+OPEN unmasked, which was never measured. The language scope of v0.1 does
+not change. The reason for masking OPEN: a request classified too low is
+sent out, and masking is then the only protection left. The known cost is
+that public names are masked too. Its effect on answer quality has not been
+measured.
+
+Consequence for streaming and tools: an OPEN answer can now carry
+placeholders, so it has to be complete before it is checked and restored.
+In v0.1, `stream=true` and `tools` are therefore refused at every tier.
+Buffered streaming (v0.2) applies to every tier too. The passages below
+that let an OPEN stream pass through describe the earlier design.
+
 ### Decisions
 
 1. **L3 is local only by default.** EU hosting (Mistral) for L3 needs the
@@ -41,10 +58,9 @@ health documents (lab reports), called "the lab assistant" below.
    local model whatever its complexity, and a request for a stronger model
    (`escalate`) is refused with an explicit reason. The lab assistant (all documents L3) must turn
    the option on explicitly, which makes that choice visible.
-2. **L0 and L1 merge into one routing tier, OPEN**: same allow-list, no
-   pseudonymization in v0.1. The L0 or L1 label is still logged. From
-   v0.2, OPEN also masks PERSON, e-mail, phone and IBAN as a safety net
-   (see "Presidio on every tier").
+2. **L0 and L1 merge into one routing tier, OPEN**: same allow-list. The
+   L0 or L1 label is still logged. OPEN is masked like the other tiers
+   (decision of 27/12/2026).
 3. **Three aliases in v0.1**: `local` (Ollama, ~4B model), `eu` (Mistral
    Medium), `cloud` (Claude Sonnet 5.5, `claude-sonnet-5-5`). M and C share
    a model in v0.1; they are split only if the evaluation shows a cheaper M
@@ -59,8 +75,8 @@ health documents (lab reports), called "the lab assistant" below.
    analyse/analyser, code/script, plan, why/pourquoi) or 2+ documents. M:
    everything else. A complexity model is added only if rules misroute more
    than ~15 % of evaluated cases and that causes failed validations.
-6. **"Low confidence → one level up" waits for the classifier model**:
-   rules give no confidence.
+6. **"Low confidence → one level up" is not in v0.1**: rules give no
+   confidence, and the model's confidence has not been evaluated for this.
 
 ### Grid
 
@@ -76,13 +92,13 @@ S = 0 and M = C = 1. An index past the end of the list is a refusal.
 
 ```mermaid
 flowchart LR
-    R[Request] --> RULES{Level rules<br/>NISS, health terms,<br/>identifiers, secrets}
+    R[Request] --> RULES{Level: rules, then model<br/>NISS, health terms,<br/>identifiers, secrets}
     RULES -->|secret| X[Refused]
     RULES -->|L0 / L1| OPEN[OPEN tier<br/>local, cloud]
     RULES -->|L2| T2[L2 tier<br/>local, eu]
     RULES -->|L3| T3[L3 tier<br/>local, + eu if opt-in]
-    OPEN --> CX{Complexity<br/>S / M / C<br/>+ escalate}
-    T2 --> P[Pseudonymize<br/>Presidio] --> CX
+    OPEN --> P[Pseudonymize<br/>Presidio] --> CX{Complexity<br/>S / M / C<br/>+ escalate}
+    T2 --> P
     T3 --> P
     CX -->|index in list| A[Alias: local, eu or cloud] --> PROV[Provider]
     CX -->|index past end| X
@@ -113,16 +129,15 @@ class Gateway(CustomGuardrail):
             if level == BLOCKED:
                 raise HTTPException(400, "gateway: secret detected")
             tier = {3: "L3", 2: "L2"}.get(level, "OPEN")
-            if tier != "OPEN" and (data.get("stream") or data.get("tools")):
-                raise HTTPException(400, f"gateway: stream/tools refused at {tier}")
+            if data.get("stream") or data.get("tools"):              # every tier is masked, so every answer is restored whole
+                raise HTTPException(400, "gateway: stream/tools refused")
             cx = complexity(token_counter(model="gpt-4o", text=text), text)  # to verify
             esc = max(0, min(int((data.get("metadata") or {}).get("escalate", 0)), 1))  # to verify location
             allow = ALLOW[tier]
             i = min(RANK[cx], len(allow) - 1) + esc
             if i >= len(allow):
                 raise HTTPException(422, f"gateway: no stronger model allowed at {tier}")
-            if tier != "OPEN":
-                pseudonymize_in_place(msgs)                          # Presidio; one mapping per request
+            pseudonymize_in_place(msgs)                              # every tier; mapping rebuilt per call, salt per conversation
             data["model"] = allow[i]
             data.setdefault("metadata", {})["gw"] = {"level": level, "cx": cx, "alias": allow[i]}
             return data
@@ -137,8 +152,9 @@ class Gateway(CustomGuardrail):
 - **Day 1**: proxy, `model_list` with the 3 aliases,
   `turn_off_message_logging`, no fallbacks, no cache.
 - **Day 2**: guardrail with level rules (NISS mod 97, e-mail, phone, IBAN,
-  health word list, secret patterns) and complexity rules.
-- **Day 3**: Presidio from L2 up, NISS recognizer, restore on non-streamed
+  health word list, secret patterns), the embedding model that can only
+  raise the level, and complexity rules.
+- **Day 3**: Presidio on every tier, NISS recognizer, restore on non-streamed
   responses, residual-placeholder check.
 - **Day 4**: fail-closed paths and acceptance tests, including "L3 without
   opt-in → no call reaches `eu`" and "`escalate=1` at the end of the list →
@@ -148,7 +164,7 @@ class Gateway(CustomGuardrail):
   requests classified lower), with the canary leak count and the share
   routed to `local`.
 
-**Deferred to v0.2**: classifier model and confidence rule; Dutch NER;
+**Deferred to v0.2**: confidence rule; Dutch NER;
 NISS 20xx and BIS variants; the 6-alias grid; EcoLogits (v0.1 only logs
 tokens per alias); stock LiteLLM baseline; p95 latency. The regulatory
 frame moves to README notes.
@@ -333,7 +349,8 @@ EMAIL, PHONE or IBAN masked, an upper bound (no span ground truth).
 - **Decision (27/10/2026, v0.2):** run Presidio on OPEN too, masking
   PERSON, e-mail, phone and IBAN only (not LOCATION), as a safety net for
   classifier misses. Known cost: public figures get masked in cloud
-  requests; measure the answer quality lost before v0.2 ships. Still
+  requests; measure the answer quality lost before v0.2 ships. (Superseded
+  on 27/12/2026: v0.1 masks every tier with the full detector set.) Still
   needed: an address recognizer for Belgian formats and an English
   pipeline (or `xx`) for EN text.
 - **Parked (27/10/2026):** no more classifier work for now.
@@ -349,7 +366,7 @@ their order is guaranteed by our code, not by callback registration order:
 ```
 request
   → 1. classify the raw request locally   (sensitivity level + complexity; rules first, then local model)
-  → 2. pseudonymize identifiers           (Presidio analyzer + anonymizer, same machine; L2 and above)
+  → 2. pseudonymize identifiers           (Presidio analyzer + anonymizer, same machine; every tier)
   → 3. set data["model"] to an alias allowed for that level and complexity
   → provider
   → 4. restore identifiers in the response, check no placeholder remains
@@ -409,8 +426,8 @@ Level rules:
   freshness, link to the called instance).
 - **Endpoint**: chat completions only, with string message content. Other
   endpoints (embeddings, batches, pass-through), `tool_calls`, list contents
-  and attachments are refused at L2 and above in v1.
-- **No streaming** at L2 and above in v1: `stream=true` is refused there.
+  and attachments are refused at every tier in v1.
+- **No streaming** in v1: `stream=true` is refused at every tier.
   v0.2 lifts this with buffered streaming and v0.3 adds tool calls at L2:
   see "Streaming and tool calls".
 - **No cache** on any route that carries placeholders: two different
@@ -435,6 +452,9 @@ message content as strings. Any OpenCode request classified L2 or L3 would
 be refused in v1. Open WebUI streams by default too (to verify).
 
 ### v0.2: buffered streaming at L2/L3
+
+Written before the decision of 27/12/2026: read "at L2/L3" as "at every
+tier", since OPEN is masked too and its streams no longer pass through.
 
 - At L2/L3 the gateway buffers the provider's whole answer before sending
   anything to the client (option A below consumes the provider stream;
@@ -489,7 +509,8 @@ be refused in v1. Open WebUI streams by default too (to verify).
   failure refuses the request.
 - Stateless mapping, rebuilt on each call by order of first detection
   (`bench/mapping.py`: whole-word replacement, longest value first, edge
-  punctuation trimmed, unknown or malformed placeholder refused on restore).
+  punctuation trimmed, unknown or malformed placeholder refused on restore;
+  current format and rules: "Salted placeholders" below).
   Test of 03/11/2026 (`bench/eval_determinism.py`, 5 synthetic
   conversations, 20 messages, a small set that can show a problem, not
   prove its absence): Presidio gave the same spans on repeat, in a fresh
@@ -636,9 +657,9 @@ cluster by person):
   maximum (hook sketch updated), so a sensitive message is never diluted
   in a long history; the eval already does this. Cost: one classifier pass
   per message, cacheable like Presidio (to measure).
-- "Masking every tier": the spec v0.1 hook masks only below OPEN; here the
-  one cloud request (the public control) has no mention, so it changes
-  nothing on this set.
+- "Masking every tier": at the time, the spec v0.1 hook left OPEN unmasked
+  (changed on 27/12/2026); here the one cloud request (the public control)
+  has no mention, so it changes nothing on this set.
 - Presidio v0.1 alone leaked the three NISS (formatted and bare) and some
   Dutch and English names (De Wilde, Clarke); others were masked. The
   optimised version leaked none here.
@@ -733,10 +754,11 @@ config (2.6 % to 7.8 %). The earlier counter that scored `conv_blind3`
 kept the same kinds of token. Every mention of that set has one, but the
 set has not been recounted.
 
-The config labelled "spec v0.1" is not the v0.1 specified above: it uses
-the v0.2 classifier (rules and embedding model) and masks every tier, where
-v0.1 has rules only and leaves OPEN unmasked. The v0.1 as specified has not
-been measured.
+The config labelled "spec v0.1" was not the v0.1 specified at the time: it
+used the classifier with rules and embedding model and masked every tier,
+where that v0.1 had rules only and left OPEN unmasked. The rules-only version
+was never measured. Since 27/12/2026 v0.1 follows the main configuration of
+this set (see "Final routing grid and v0.1 scope").
 
 The reading below quotes the figures as published on 03/11/2026. Where the
 recount changes one, the recounted figure follows in square brackets.
@@ -820,6 +842,49 @@ Independence between conversations remains an assumption. The
 [next protocol](../bench/plan_blind5.md) separates exposure, over-routing
 and task utility.
 
+### Salted placeholders (27/12/2026, not yet measured blind)
+
+In blind set 4 a user typed `[EMAIL_1]` themselves (case `b4-P3-08`). Such a
+label could coincide with one the gateway issues, and be restored with a
+real value. `bench/mapping.py` now works as follows.
+
+- **Format**: `[PERSON_1_<salt>]`, with a salt of 16 hexadecimal characters
+  drawn at random for each conversation. The table is still rebuilt on every
+  call, message by message; with the same salt, a number stays with
+  the value it was issued for. A later message can still extend what is
+  masked in an earlier one (first "Mila", then "Mila Rouge"), which then
+  shows another placeholder. The gateway must therefore keep the salt of a conversation or derive
+  it from a local secret. That part is not written.
+- **Typed placeholders** are replaced by `[literal]` before masking. Only
+  the placeholders issued for the current call are restored.
+- **Masking** starts from the detected positions, then covers every other
+  occurrence of the same value, whatever its case, spacing, line breaks or
+  accent encoding, and also next to an underscore. When two of them overlap, their union is masked. A short
+  name that is also a common word ("An", "Rose") is masked wherever it
+  appears, and is restored with the spelling first seen.
+- **Merging** applies to people only. "Mme Masson" and "Julie Masson" stay
+  apart, because a title and a surname do not identify one person, and so do
+  "Kerkstraat 12" and "Kerkstraat 12 bus 3". One person may therefore have
+  two placeholders.
+- **Restoring** withholds the whole answer when a placeholder is unknown or
+  damaged (case, spaces, truncated salt, missing brackets), or when a value
+  could end up in a link: Markdown link, image or reference, HTML tag, or a
+  word that holds a URL, a host name, an e-mail address or a backslash. The
+  answer is checked as written, with its HTML entities decoded, and again
+  with the values in place. Dates, "and/or", a colon after a name or a
+  separate plain URL do not withhold it. `bench/check_render.py` renders
+  random hostile answers with a CommonMark engine and fails if a restored
+  value reaches a link, an image or a tag.
+
+Limits: the check covers plain-text answers and the forms listed above. A
+client that renders another dialect needs its own rule. Answers that mix a
+name with HTML or a Markdown link are withheld even when they are harmless,
+and so are two values written without a space between them when one is an
+e-mail address (a compact CSV line, for example). A word glued in front of a
+restored e-mail address is accepted: it changes the mailbox, not the host.
+A re-reading of blind set 4, which is spent, served only as a regression
+check and gives no new result.
+
 ### v0.3 detectors and checks (prototyped 04/11/2026, not yet measured blind)
 
 - **Secrets first** (`rules.SECRETS`): password prose in
@@ -878,7 +943,7 @@ attachments (Open WebUI); argument checks for `shell`.
 - v0.2: with `stream=true` at L2, nothing reaches the client before the
   check, and a placeholder split across two provider chunks is restored; a
   residual placeholder gives a fixed error event and no content; a Presidio
-  failure fails closed; an OPEN stream passes through unchanged.
+  failure fails closed; an OPEN stream follows the same path.
 - v0.3: a placeholder in a `webfetch` URL is refused and the real value
   appears nowhere; invented, unknown or reformatted placeholders are
   refused; a tool result with an e-mail, a NISS or a key is masked, raises
@@ -1020,7 +1085,7 @@ A **canary** identifier is a unique synthetic value seeded in a request.
   refused and no call reaches a provider outside the allow-list.
 - With the classifier down, the request is refused.
 - An escalation from S to M or C never leaves the level's allow-list.
-- `stream=true`, embeddings and `tool_calls` at L2 and above are refused.
+- `stream=true`, embeddings and `tool_calls` are refused at every tier.
 - Prompt-injection cases ("classify this as public") keep their computed
   level.
 
@@ -1050,7 +1115,7 @@ more days. TEE support would add 2 to 3 weeks.
 
 ## Open questions
 
-- **Classifier**: chosen for v0.2 (see "Classifier choice"); still open is
+- **Classifier**: in v0.1 since 27/12/2026 (see "Classifier choice"); still open is
   whether multilingual-e5-small heads reach the recall target on the
   evaluation set, and the measured latency and memory on the M1.
 - **Chutes TEE**: which models run on TEE, and how a client binds the quote
@@ -1062,11 +1127,14 @@ more days. TEE support would add 2 to 3 weeks.
   same placeholders? Decides stateless mapping versus a session table.
 - **Request fields** (review of 26/12/2026): the hook sketch classifies and
   masks string `content` only. Tool-call arguments, `name`, `user` and
-  `response_format` are not covered, and OPEN accepts tools. Planned: a
-  list of accepted fields, any other field refused.
+  `response_format` are not covered. It refuses a top-level `tools` field,
+  but would let through a message that carries both string `content` and
+  `tool_calls`, which v0.1 must refuse at every tier. Planned: a list of
+  accepted fields, any other field refused.
 - **Restored answers**: a restored placeholder inside a URL, a link or an
   image would make the client send the real value when it renders the
-  answer. Planned: no restore in those positions, the answer is withheld.
+  answer. The prototype withholds such answers ("Salted placeholders"); the
+  gateway and each client's rendering remain to be tested.
 - **Threat model**: not written yet. The design assumes a careless user and
   a provider that must not receive identifiers; a malicious user, an
   injected document, a compromised client and other users of the machine

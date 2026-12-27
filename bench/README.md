@@ -53,8 +53,8 @@ For the checks only (pre-commit hook, no torch and no per-language model, about 
 ## Checks
 
 Enable the pre-commit hook once per clone with `git config core.hooksPath .githooks`.
-`bench/check.py` runs the self-checks (`rules.py`, `ids.py`, `person.py`, `lvl.py`, `classifier.py`, `mapping.py`, `presidio_setup.py`,
-`harness.py`, `eval_leak.py selfcheck`). It checks the structure of every `conv_*.json`, the hashes of spent data
+`bench/check.py` runs the self-checks (`rules.py`, `ids.py`, `person.py`, `lvl.py`, `classifier.py`, `mapping.py`, `check_render.py`, `presidio_setup.py`,
+`harness.py`, `eval_leak.py selfcheck`, `review_labels.py selfcheck`, `plan_power.py selfcheck`). It checks the structure of every `conv_*.json`, the hashes of spent data
 and the combined digest of `results/eval_*`. In CI, `--since <tag>` also rejects changes to existing files or
 spent-set hashes since the previous tag. The light check includes the offline demo. CI runs the full dry run separately.
 
@@ -76,7 +76,8 @@ Paths under `results/` below refer to historical artifacts. New exploratory runs
 | `eval_person.py` | Shipping stack + gate (no person → model capped at L1). Dev only; `--holdout` scores both held-out blocks once → `results/eval_person.*` |
 | `data3.jsonl`, `eval_fresh.py` | 200 rows written blind (groups 200-239, spent: scored once on 27/10/2026); trains on data + data2, compares baseline and gate → `results/eval_fresh.*` |
 | `eval_presidio.py` | Presidio (fr_core_news_lg) on every tier: coverage of L2/L3, collateral masking on L0/L1, classifier misses, latency → `results/eval_presidio.*` |
-| `mapping.py` | Stateless placeholder mapping for v0.3: re-mask the whole history, numbers by first detection, span merging (a form inside or around every form of one same-type placeholder joins it), whole-word replacement with underscore separators, edge punctuation trimmed, unknown or malformed placeholder refused on restore. `python mapping.py` runs its self-check |
+| `mapping.py` | Stateless placeholder mapping for v0.3: re-mask the whole history, numbers by first detection, a random salt per conversation, typed placeholders neutralised, every occurrence of a detected value masked, forms merged for people only, answer withheld on restore when a placeholder is unknown or damaged or when a value could end up in a link (rules and limits in `docs/spec.md`, "Salted placeholders"). `python mapping.py` runs its self-check |
+| `check_render.py` | Renders random hostile answers with a CommonMark engine and fails if a value restored by `mapping.py` reaches a link, an image or a tag. Run by the full check |
 | `eval_determinism.py`, `conv_dev.json`, `conv_blind.json`, `conv_blind2.json` | Is Presidio deterministic enough for that mapping, and does one real value keep one placeholder? 3-4 turn synthetic conversations with a fake model echoing placeholders → `results/eval_determinism_<set>.*`. `conv_dev.json` (5 conversations) is spent: span merging was tuned on it. `conv_blind.json` (8 conversations) and `conv_blind2.json` (10, mostly French medical), each written before any run and scored once with its pick below: both spent, hashed in `check.py` |
 | `clients/stream_spike/` | v0.2 option A spike: buffered streaming in LiteLLM 1.89.1's iterator hook with a fake provider (works; extra keys in `data` reach the provider) |
 | `presidio_setup.py` | Presidio as the gateway would configure it: one spaCy model per language (fr lg, nl md, en md, stopword language vote), a Belgian NISS recognizer (rules.py patterns, mod-97 check, context words), detection cached by text hash, and `leftover()` (rules.py on masked text, fail closed). `python presidio_setup.py` runs its self-check |
@@ -84,6 +85,8 @@ Paths under `results/` below refer to historical artifacts. New exploratory runs
 | `harness.py` | Pure pieces of the leak eval: `parse` (old `{…}` and new `⟦surface|identity|TYPE⟧` formats, `expect` per request), routing grid and complexity, metrics M1-M7 (plan_blind4.md), cluster bootstrap, exact McNemar, `validate` for a new set before its pick (`python harness.py validate <set.json>`). `python harness.py` runs its self-check |
 | `eval_leak.py`, `conv_blind3.json` | End to end: per config, leaks (M1, M2), routing errors (M3, M4), classification (M5), refusals (M6), over-masking (M7), with cluster bootstrap intervals and one paired primary comparison. `conv_blind3.json`: 12 conversations in the old format, scored once with the pick below (spent). An answer that fails restore is withheld and counted per config. Results carry one record per request and the provenance of the run (commit, set hash, package versions, hashes of the e5 model, SentencePiece vocabulary and embedding cache when available). Scoring refuses spent names and file hashes, and existing JSON or Markdown results. Use `--diagnostic` to re-read a spent set. Each diagnostic has its own folder under `results/diagnostic/` and is never quoted as a result. The report also gives M1 per mention type, among the mentions sent out, without the largest conversation and with the routes dealt at random, the route of secret requests that were not refused, and triage per configuration (L3 or higher for true L3, Blocked for secrets, both recalls at least 95 %, then as few requests classified too high as possible) with two naive references. `python eval_leak.py dryrun <set>` walks a set through every config with a fake detector and a fake triage and prints no figure; `python eval_leak.py selfcheck` runs its self-check |
 | `plan_blind4.md`, `conv_blind4.json` | Plan and set of blind set 4: 70 conversations, 219 requests in the new format, written by 5 author agents and labelled blind; scored once with the pick below (spent, hashed in `check.py`); results in `results/eval_leak_blind4.*`, read in `docs/spec.md` |
+| `plan_blind5.md`, `plan_power.py` | Protocol proposed for blind set 5, and the calculations behind its size (hypothetical rates, no benchmark input). `python plan_power.py` prints the tables |
+| `review_labels.py` | Double human review before a pick: `prepare <candidate.json> <new folder>` writes two identical sheets without labels, source IDs or authors, plus a key for the coordinator; `compare <A.json> <B.json> <coordinator.json>` refuses sheets with a missing or altered turn, counts agreements and lists the turns to adjudicate |
 | `clients/opencode_probe/` | Mock OpenAI-compatible server + OpenCode config: logs what a coding agent sends (03/11/2026: every request `stream: true`, agent turns with 13 tools) |
 | `latency/` | Latency and memory per runtime; `cd latency && ../.venv/bin/python e5_onnx.py int8-spm [small\|base]`; gate: `person_gate.py xx_ent_wiki_sm [e5]` (run it in a venv without torch: spaCy imports torch when present, +~250 MB); results in `results/latency/` |
 
@@ -153,8 +156,8 @@ in the pick above. Run once more, reported as is.
 
 Correction (26/12/2026, note only): `eval_leak.tokens` only counted tokens starting with a capital letter or a digit, or
 holding an "@", so a mention with no such token (a name typed in lower case) could not count as leaked: 49 of the
-1,009 sent mentions of this set, none of `conv_blind3`, which has not been recounted. The config labelled "spec v0.1" uses the v0.2 classifier and masks every tier, which the
-v0.1 specification does not.
+1,009 sent mentions of this set, none of `conv_blind3`, which has not been recounted. The config labelled "spec v0.1" used the classifier and masked every tier, which the
+v0.1 specified at the time did not (v0.1 has done both since 27/12/2026).
 
 Recount (26/12/2026): the configurations of the run were replayed on the spent set at its commit (`a151931`), in an
 environment rebuilt from `requirements.lock`. Code unchanged, both results files came out byte for byte as published.
