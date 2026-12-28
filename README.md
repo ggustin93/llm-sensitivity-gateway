@@ -1,131 +1,103 @@
 # Sensitivity-aware LLM gateway
 
-[![Status: design specification](https://img.shields.io/badge/status-design%20specification-blue)](docs/spec.md)
+[![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-blue)](docs/spec.md)
 [![Data: synthetic only](https://img.shields.io/badge/data-synthetic%20only-lightgrey)](bench/README.md)
 [![Checks](https://github.com/ggustin93/llm-sensitivity-gateway/actions/workflows/checks.yml/badge.svg)](https://github.com/ggustin93/llm-sensitivity-gateway/actions/workflows/checks.yml)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-green)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-green)](LICENSE-docs)
 
-**Research prototype · synthetic data only.** How much sensitive text would leave a machine if a local classifier could keep requests on-device or refuse them?
+*How much sensitive text would leave a machine if a small local classifier could keep a request on site, or refuse it?*
 
-The [evaluation code](bench/) combines multilingual E5 embeddings, a logistic classifier, rules and Presidio. It simulates routing and model replies. The [gateway](docs/spec.md) itself is a design specification. No deployed proxy or real provider traffic was evaluated.
+Applications that call hosted language models send along whatever their texts contain: names, national register numbers, health details, sometimes passwords. This project studies a gateway that would run on the organisation's own machine, estimate how sensitive each request is, replace the identifiers it detects, and choose where the request may go, or refuse it.
 
-Run `python3 bench/demo.py` for a deterministic, offline walkthrough using rules and a small example detector. [Use the real local models](bench/README.md#run-apple-silicon-python-312-uv) to compare the prototype with Presidio on the same three examples.
+**Status.** The [gateway](docs/spec.md) is a design specification and has not been built. The [evaluation prototype](bench/) runs the classification and masking steps on synthetic conversations and simulates routing and model replies. No real data were used, and no evaluation request was sent to a provider.
 
 ![Designed request flow: an application calls a LiteLLM proxy that runs with the local model on one machine. The proxy classifies, pseudonymizes and routes each request to a local model, an EU-hosted model, a cloud model, or a refusal.](docs/assets/architecture.svg)
 
-## The problem
+## Five example requests
 
-Applications that send documents or questions to hosted LLMs send along whatever those texts contain: names, national register numbers, health details, sometimes passwords and API keys. A team choosing a provider for model quality still needs to decide which data that provider may receive.
+![Five example requests with the level given by the prototype, the simulated outbound text and the destination. A question on solar energy goes to a cloud model. A reply to a named customer goes to an EU-hosted model with the name and e-mail address replaced. A question on a child's epilepsy stays on the local model. A request with a password is refused. The customer request written in French is rated too high and stays local.](docs/assets/examples.svg)
 
-## Proposed gateway design
+The last line is an error, shown on purpose: the English request would go to the EU model, while its French counterpart was rated L3 instead of L2 and would stay local. These five were chosen from nine tried, to show each outcome, and say nothing about how often the prototype is right. On blind set 4, the earlier classifier rated 44 of 55 OPEN requests too high. [View at full size](docs/assets/examples.svg)
 
-1. **Pseudonymization.** At every level, direct identifiers (names, e-mail addresses, phone numbers, IBAN, national register numbers) are replaced by placeholders such as `[PERSON_1_…]`, with a random suffix for each conversation, before a request leaves the machine, and restored in the response. The mapping is reversible and stays local. This is pseudonymization in the GDPR sense, not anonymization: identifiers the detector misses, dates, rare values and the structure of a document remain, so the text must still be treated as personal data.
-2. **Routing by sensitivity level, with refusal.** Each request is given a level, and each level has its own list of allowed providers. If no allowed provider can take the request, it is refused with a reason. A timeout, a rate limit or a classification error does not send it elsewhere.
+## Design
 
-| Level | What it covers | Pseudonymized | May go to |
-|---|---|---|---|
-| **OPEN** (public, internal) | No personal data | Yes, as a safety net if the level is wrong | Local model, or a cloud provider approved for internal content |
-| **L2** Confidential | Personal data outside the special categories | Yes | Local model, or EU-hosted model under a data processing agreement |
-| **L3** Restricted | Health and other special categories (GDPR art. 9), criminal convictions and offences (art. 10), national register number | Yes | Local model only, unless the configuration allows EU hosting (agreement with zero retention, logged) |
-| **Blocked** | Passwords, API keys, tokens | n/a | Nowhere: refused |
-
-Sensitivity decides which models a request may use. Inside that list, the size and type of the task pick the smallest one:
+**Routing by sensitivity.** Rules and a small embedding model (multilingual E5 with a logistic classifier) give each request a level. The model can raise the level set by the rules, never lower it. Each level has its own list of allowed destinations. If none is available, or if a step fails, the request is refused. A request rated too low can take a less restrictive route, and masking then matters most.
 
 ![Routing grid specified for v0.1. OPEN: local model for simple tasks, cloud model otherwise. L2: local model for simple tasks, EU-hosted model otherwise. L3: local model for every task, EU-hosted only by opt-in. Blocked: always refused.](docs/assets/routing-grid.svg)
 
-A request classified too low follows the list of the lower level, so the classifier is the part to measure first. "Local" means a machine the organisation runs itself. The mapping of GDPR categories to levels is a design choice, not a standard and not legal advice.
+L3 covers the special categories of personal data (GDPR art. 9), criminal convictions and offences (art. 10) and the national register number. OPEN is content without personal data, public or internal. External processing of personal data requires a data processing agreement. L3 stays local by default, and EU hosting for it requires a logged opt-in and zero retention. This mapping of legal categories to levels is a design choice. It is neither a standard nor legal advice.
 
-## Results so far (synthetic data)
+**Pseudonymization.** At every level, [Presidio](https://github.com/data-privacy-stack/presidio) and additional recognizers replace detected identifiers with placeholders, and the gateway would restore them in the reply. A reply is withheld if a placeholder is damaged or unknown, or if a restored value could end up in a link. The mapping stays on the machine. Missed identifiers, dates, rare facts and the structure of a document remain, so the text sent is still to be treated as personal data.
 
-The fourth held-out set contains **70 synthetic conversations and 219 requests**, mostly in French, Dutch and English. The historical combined configuration used rules and embeddings for classification and applied masking at every tier. On 27 December 2026 this combination was chosen for v0.1. The code has changed since that run, and the current version has no blind score yet.
+The first version of the gateway is planned for French, plain-text chat, without streaming or tool calls. The prototype also covers Dutch and English. The [specification](docs/spec.md#final-routing-grid-and-v01-scope-v23) gives the full scope and the open questions.
 
-| Historical configuration | Mentions detected in clear on external routes / eligible mentions | Local | External | Refused |
-|---|---:|---:|---:|---:|
-| Optimised Presidio alone | 415/1,009 (41.1%) | 0 | 219 | 0 |
-| Classifier, optimised Presidio and final rules check | 25/947 (2.6%, 95% interval 0.0–7.2%) | 180 | 14 | 25 |
+## Preliminary results
 
-The denominator counts each annotated sensitive mention once across non-refused requests, **including local routes**. A mention counts as exposed if the counter detects it in clear on any simulated external route. The 2.6% figure cannot tell us how well masking worked on the 14 external requests alone. Both routing and refusals affect the comparison.
+The latest blind evaluation, scored on 3 November 2026, used 70 synthetic conversations (219 requests), mostly in French, Dutch and English. The code has changed since, and **the current version has no blind score**.
 
-- Of 80 requests eligible for an external route under the reference grid, 61 stayed local because the classifier rated them too high. Local answer quality was unmeasured.
-- Two of 69 true L3 requests took a simulated external route. The classifier refused 17 of 24 requests containing secrets and rated the other seven too low.
-- The planned comparison between two **classifier-based** masking configurations was inconclusive. Only one request leaked exclusively in each arm. The paired 95% interval for the difference in mention rates was −4.8 to +0.4 percentage points.
+The planned comparison, between two masking configurations behind the same classifier, was inconclusive: only one request leaked exclusively in each arm. For context, the chart sets the combined configuration beside Presidio alone.
 
-**Measurement history.** The [26 December recount](bench/results/eval_leak_blind4_recount.md) corrected a token filter that missed some lower-case mentions. Presidio alone changed from 387 to 415 of 1,009. The main count stayed at 25/947. This was a correction on the same set. A separate synthetic regression test showed how the counter could miss a name restored in a different form. The current evaluator tracks that form. The effect on historical counts is unknown. No historical set was rescored for this change.
+![Results on blind set 4. Presidio alone: 41.1 % of eligible mentions sent out in clear, interval 31.2 to 49.6 %, all 219 requests sent out. Classifier, Presidio and final check: 2.6 %, interval 0.0 to 7.2 %, 180 requests kept local, 14 sent out, 25 refused.](docs/assets/results.svg)
 
-[Full results and limits](docs/spec.md#blind-set-4-leaks-routing-and-classifier-v2-03112026) · [Next evaluation protocol](bench/plan_blind5.md)
+<details>
+<summary>Figures and definitions</summary>
 
-### Method
+| Configuration | Mentions exposed / eligible | 95 % interval | Requests kept local / sent out / refused |
+|---|---:|---:|---:|
+| Presidio alone, optimised | 415/1,009 (41.1 %) | 31.2–49.6 % | 0 / 219 / 0 |
+| Classifier, Presidio and final check | 25/947 (2.6 %) | 0.0–7.2 % | 180 / 14 / 25 |
 
-- The intended protocol freezes the configuration before scoring and retires each held-out set afterwards. The first four picks predate the public history. Published results and spent files are guarded by [hash checks](bench/check.py).
-- For future official runs, `eval_leak.py` requires an annotated pick tag, checks for reused data and creates output files exclusively. Diagnostics and legacy experiments have separate output paths. These measures cannot prove that a private run never happened.
-- The fourth set uses a 95% cluster bootstrap by conversation (10,000 resamples). Historical request-level McNemar p-values are nominal because turns share context. The new evaluator also pairs conversations on whether any turn had the outcome.
+"Presidio alone" has no routing: it sends every request out. Both rows use the optimised setup: one spaCy model each for French, Dutch and English, and a recognizer for the Belgian national number. The final check refuses an external request if, after masking, it still detects a Belgian national number, an e-mail address, a phone number or an IBAN. It does not look for names.
 
-### Threats to validity
+The intervals are cluster bootstraps by conversation. The counts are those of the [recount of 26 December 2026](bench/results/eval_leak_blind4_recount.md), which corrected how lower-case mentions were counted.
 
-- One family of language models generated the synthetic conversations. Performance on real documents is unknown.
-- The first three sets were written by the person who wrote the code. For the fourth, that person briefed five author agents, who did not see the code, the rules or earlier sets.
-- Mentions cluster by conversation: one staff export carries 16 % of the mentions of the fourth set.
-- Rules were added after reading the fourth set, so their effect is unknown until a fifth blind set is scored.
-- Routing by complexity, the answer quality of the local model, latency under load and energy use have not been measured. German was a smoke test only.
-- Everything ran on one laptop (Apple M1). On 26/12/2026 the two published results files of the fourth set were reproduced byte for byte, again on an Apple M1, from the commit of the original run and a rebuilt environment, now locked with hashes in `bench/requirements.lock`. Other processor types are untested. That commit predates this repository, whose code holds rules added later and refuses to score that set again.
+</details>
 
-## Scope of v0.1
+[View at full size](docs/assets/results.svg). Each annotated sensitive mention counts once, across the requests that were not refused, so the denominators differ. It counts as exposed if it is detected in clear on any simulated external route. Mentions that stay local throughout still count in the denominator.
 
-As specified in [`docs/spec.md`](docs/spec.md#final-routing-grid-and-v01-scope-v23):
+- **Routing and refusals both lower the second rate, which says little about masking itself.** Of the 80 requests that could have been sent out, 61 stayed local because they were classified too high. The quality of the local answers was not measured.
+- Two of the 69 L3 requests were sent out. Seven of the 24 requests containing a secret were not refused; a later diagnostic shows that they were rated L3 and stayed local.
+- A second counting error, for names restored in another form, was found on 27 December and fixed for future runs. Its effect here is unknown: both exposure rates may be too low.
 
-- An OpenAI-compatible proxy based on [LiteLLM](https://github.com/BerriAI/litellm), with one custom hook that classifies, pseudonymizes and routes, in that order.
-- Three routes: a local model (Ollama), an EU-hosted model and a cloud model.
-- Efficiency: inside a level's list, rules on the size and type of the task (simple, medium, complex) pick the smallest model. The sensitivity level always wins, so complexity never moves a request out of its list. v0.1 logs tokens per route. This routing has not been measured yet.
-- Levels set by auditable rules, then by a small embedding model that can only raise the level. The rules cover the Belgian national register number (NISS) with its checksum, e-mail, phone, IBAN, a health word list and secret patterns. A name alone matches no rule.
-- Pseudonymization with [Presidio](https://github.com/data-privacy-stack/presidio) at every level, restored in the response. An answer is withheld when a placeholder is unknown or damaged, or when a restored value could end up in a link.
-- On any classifier, masking or provider failure the request is refused. No fallback, and no cache on routes that carry placeholders.
-- Logs of the decision (level, route, versions) without message content.
-- French only, chat completions with plain text. No streaming and no tool calls: an answer must be complete before it is checked and restored.
+A [development set](bench/plan_dev2.md) of 240 other synthetic conversations was then used to select an additional classification threshold for the next evaluation. Secret detection remains a design priority. A [fifth blind evaluation](bench/plan_blind5.md) is planned, with its protocol published beforehand.
 
-Later versions: Dutch, buffered streaming, and energy and CO₂e estimates per request, labelled as estimates (v0.2); tool calls at L2 (v0.3). Out of scope: anonymization guarantees, a legal assessment of providers or of client applications (including under the AI Act), a user interface.
+[Detailed results](docs/spec.md#blind-set-4-leaks-routing-and-classifier-v2-03112026)
 
-## Repository
+## Limitations
 
-| Path | Content |
-|---|---|
-| [`docs/spec.md`](docs/spec.md) | The specification: routing grid, v0.1 scope, classifier choice, measured results, open questions |
-| [`docs/research/`](docs/research/) | Research notes behind the decisions (partly in French) |
-| [`bench/`](bench/) | Evaluation prototype, run on an Apple M1: synthetic test sets, classifier, Presidio setup, leak evaluation, results |
+- **Synthetic data.** Every conversation was generated with language models, a single family for the blind sets. Performance on real documents is unknown.
+- **Limited independence.** The author of the code also produced the first three sets, and briefed the agents that wrote the fourth. Language models assigned the labels of the fourth set and of the development set, and no review by a person is recorded yet. The work has not been peer reviewed.
+- **Small, clustered samples.** In the fourth set, one staff export accounts for 156 of the 962 mentions counted by the validator (16 %).
+- **Unmeasured.** Local answer quality, latency under load, energy use, routing by task complexity, and re-identification risk. There are too few German examples to report a rate, and no separate result for French.
+- **Threat model.** Not written yet. The design assumes a careless user, not a malicious one, an injected document or a compromised client. Trade secrets are not detected.
+- **Legal scope.** The regulatory reading is still to be checked against the official texts. The gateway would not replace a legal basis, a data processing agreement, the rules on transfers outside the EEA, or an impact assessment, and does not assess client applications under the AI Act.
 
-This repository starts from a snapshot of a private working repository. The commit hashes cited in the specification and in `bench/README.md` refer to that earlier history, so the order "configuration committed, then scored" cannot be checked here for the first four sets. The fifth set will be registered in this repository before it is scored.
+## Reproducibility
 
-### Run the demo and check integrity
+Two commands need only Python 3.12 or later and its standard library. The first is a small offline demonstration with rules and an example detector. It has no embedding model, so its last example, a health fact, goes out in clear on purpose. The second checks the integrity of the data and results:
 
 ```sh
 python3 bench/demo.py
 python3 bench/check.py --light
 ```
 
-Both commands use the standard library. The [full environment](bench/README.md) needs Python 3.12. The public clone supports new experiments and integrity checks. Reproducing the historical fourth-set score requires the earlier private code revision.
+`python3 bench/figures.py` redraws the examples and results figures from the published results and the example requests. The [bench guide](bench/README.md) explains how to install the locked environment (Python 3.12, tested on an Apple M1) and run the local models.
+
+Each blind set is meant to be scored once with a frozen configuration, then retired. For the first four sets this order cannot be verified here, because the repository starts from a snapshot of a private one, and their scores cannot be regenerated from the public code. From the fifth set on, the configuration will be registered here before scoring. This still cannot rule out an unreported run.
+
+| Path | Content |
+|---|---|
+| [`docs/spec.md`](docs/spec.md) | Specification, detailed results, open questions |
+| [`docs/research/`](docs/research/) | Research notes, partly in French |
+| [`bench/`](bench/) | Prototype, synthetic sets, evaluation code and results |
 
 ## Related work
 
-The gateway is specified on top of two existing projects and does not replace them.
+The design builds on [LiteLLM](https://github.com/BerriAI/litellm) for the proxy and [Presidio](https://github.com/data-privacy-stack/presidio) for detection. LiteLLM already offers [masking with Presidio](https://docs.litellm.ai/docs/proxy/guardrails/pii_masking_v2) and a [guardrail that can block a sensitive request or reroute it](https://docs.litellm.ai/docs/proxy/guardrails/sensitive_data_routing) to a configured model group (documentation read on 7 December 2026). This project explores several levels, each with its own list of destinations, combined with pseudonymization and refusal.
 
-- [LiteLLM](https://github.com/BerriAI/litellm) provides the proxy, a [Presidio guardrail](https://docs.litellm.ai/docs/proxy/guardrails/pii_masking_v2) for masking, and a [sensitive data routing guardrail](https://docs.litellm.ai/docs/proxy/guardrails/sensitive_data_routing). As documented on 07/12/2026, that guardrail detects by regular expressions and keywords and reroutes to one on-premise model, without masking. This specification adds several levels with one list of allowed models each, pseudonymization, and refusal when no allowed model is reachable.
-- [Presidio](https://github.com/data-privacy-stack/presidio) provides detection and replacement of identifiers. The prototype adds a recognizer for the Belgian national register number and detectors for labelled identifiers.
-- [LLM Guard](https://github.com/protectai/llm-guard) scans prompts and answers. [RouteLLM](https://github.com/lm-sys/RouteLLM) routes between a stronger and a cheaper model on cost and quality, without a sensitivity constraint. [EcoLogits](https://github.com/mlco2/ecologits) estimates the energy use of LLM inference.
+[LLM Guard](https://github.com/protectai/llm-guard) scans prompts and answers. [RouteLLM](https://github.com/lm-sys/RouteLLM) routes on cost and quality. On method, see [Pilán et al. (2022)](https://aclanthology.org/2022.cl-4.19/) for the evaluation of text anonymization and [Dror et al. (2018)](https://aclanthology.org/P18-1128/) for significance testing in NLP. A [longer survey](docs/research/2026-11-03-projets-similaires.md) is available in French.
 
-For evaluation methodology, see [Pilán et al. (2022)](https://aclanthology.org/2022.cl-4.19/) on measuring both privacy and utility, and [Dror et al. (2018)](https://aclanthology.org/P18-1128/) on significance tests in NLP. This project measures annotated text exposure. It does not evaluate re-identification risk.
+## Citation and licence
 
-A longer survey, in French, is in [`docs/research/2026-11-03-projets-similaires.md`](docs/research/2026-11-03-projets-similaires.md).
-
-## Limits
-
-- Single-author design, not peer reviewed and not used on real data.
-- The proposed gateway aims to reduce what a provider sees. It does not replace a legal basis, a data processing agreement with each external provider, the transfer rules for providers outside the EEA, or the assessment of whether a DPIA is required.
-- The regulatory reading in the specification is marked "to verify" against the official texts.
-
-## How to cite
-
-Use the "Cite this repository" button, which reads [`CITATION.cff`](CITATION.cff).
-
-## License
-
-Code is under the [Apache License 2.0](LICENSE). The documents in `docs/` and this README are under [CC BY 4.0](LICENSE-docs).
+To cite this work, use [`CITATION.cff`](CITATION.cff). To report a vulnerability, see [`SECURITY.md`](SECURITY.md). Code is under the [Apache License 2.0](LICENSE). The documents in `docs/` and this README are under [CC BY 4.0](LICENSE-docs).

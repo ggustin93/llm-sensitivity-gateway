@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Results on blind set 4: exposure and destinations</title>
+  <desc id="d">Presidio alone, optimised: 415 of 1009 mentions exposed (41.1%, interval 31.2% to 49.6%), 0 requests kept local, 219 sent out, 0 refused. Classifier + Presidio + final check: 25 of 947 mentions exposed (2.6%, interval 0.0% to 7.2%), 180 requests kept local, 14 sent out, 25 refused.</desc>
+  <rect x="0.5" y="0.5" width="899" height="389" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="24" y="36" font-size="16" fill="#0f172a" font-weight="700" text-anchor="start">Sensitive mentions sent out in clear</text>
+  <text x="24" y="56" font-size="13" fill="#5b6472" font-weight="400" text-anchor="start">Share of eligible mentions, with 95 % interval. Presidio alone has no routing: every request is sent out.</text>
+  <path d="M300.0,72 V160" stroke="#e5e7eb"/>
+  <text x="300.0" y="178" font-size="12.5" fill="#5b6472" font-weight="400" text-anchor="middle">0 %</text>
+  <path d="M466.7,72 V160" stroke="#e5e7eb"/>
+  <text x="466.7" y="178" font-size="12.5" fill="#5b6472" font-weight="400" text-anchor="middle">20 %</text>
+  <path d="M633.3,72 V160" stroke="#e5e7eb"/>
+  <text x="633.3" y="178" font-size="12.5" fill="#5b6472" font-weight="400" text-anchor="middle">40 %</text>
+  <path d="M800.0,72 V160" stroke="#e5e7eb"/>
+  <text x="800.0" y="178" font-size="12.5" fill="#5b6472" font-weight="400" text-anchor="middle">60 %</text>
+  <text x="24" y="101" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start">Presidio alone, optimised</text>
+  <path d="M559.6,96 H713.5" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="642.7" cy="96" r="6" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+  <text x="725.5" y="101" font-size="14" fill="#0f172a" font-weight="700" text-anchor="start">41.1 %</text>
+  <text x="24" y="141" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start">Classifier + Presidio + final check</text>
+  <path d="M300.0,136 H359.9" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="322.0" cy="136" r="6" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+  <text x="371.9" y="141" font-size="14" fill="#0f172a" font-weight="700" text-anchor="start">2.6 %</text>
+  <text x="24" y="226" font-size="16" fill="#0f172a" font-weight="700" text-anchor="start">Where the 219 requests went (simulated)</text>
+  <rect x="500" y="215" width="12" height="12" rx="3" fill="#1f8034"/>
+  <text x="518" y="226" font-size="13" fill="#5b6472" font-weight="400" text-anchor="start">Kept local</text>
+  <rect x="610" y="215" width="12" height="12" rx="3" fill="#2f6fae"/>
+  <text x="628" y="226" font-size="13" fill="#5b6472" font-weight="400" text-anchor="start">Sent out</text>
+  <rect x="720" y="215" width="12" height="12" rx="3" fill="#8a3f55"/>
+  <text x="738" y="226" font-size="13" fill="#5b6472" font-weight="400" text-anchor="start">Refused</text>
+  <text x="24" y="265" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start">Presidio alone, optimised</text>
+  <rect x="300.0" y="246" width="574.0" height="28" rx="4" fill="#2f6fae"/>
+  <text x="310.0" y="265" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">219</text>
+  <text x="24" y="307" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start">Classifier + Presidio + final check</text>
+  <rect x="300.0" y="288" width="471.4" height="28" rx="4" fill="#1f8034"/>
+  <text x="310.0" y="307" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">180</text>
+  <rect x="773.4" y="288" width="34.8" height="28" rx="4" fill="#2f6fae"/>
+  <text x="783.4" y="307" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">14</text>
+  <rect x="810.2" y="288" width="63.8" height="28" rx="4" fill="#8a3f55"/>
+  <text x="820.2" y="307" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">25</text>
+  <text x="24" y="352" font-size="12.5" fill="#5b6472" font-weight="400" text-anchor="start">Routing and refusals both affect these rates: 61 of the 80 requests that could have been sent out stayed local because they were rated too high.</text>
+  <text x="24" y="371" font-size="12.5" fill="#5b6472" font-weight="400" text-anchor="start">Blind set 4, 70 synthetic conversations, scored on 3 November 2026, recounted on 26 December. The code has changed since.</text>
+</svg>

@@ -1,6 +1,6 @@
 # Sensitivity-aware LLM gateway: specification (draft)
 
-- Status: draft, last updated 27/12/2026. The gateway is not implemented
+- Status: draft, last updated 28/12/2026. The gateway is not implemented
   yet; the classifier, the masking and a leak evaluation are prototyped in
   `bench/` on synthetic data. Versions: v2 after an external review; v2.1
   complexity and carbon; v2.2 sensitivity levels and regulatory frame; v2.3
@@ -39,10 +39,10 @@ included. This is the configuration "Classifier + Presidio optimised +
 rules check" of `bench/eval_leak.py`, so that the code scored on blind
 set 5 is the code that ships. It replaces the rules-only v0.1 that left
 OPEN unmasked, which was never measured. The language scope of v0.1 does
-not change. The reason for masking OPEN: a request classified too low is
-sent out, and masking is then the only protection left. The known cost is
-that public names are masked too. Its effect on answer quality has not been
-measured.
+not change. The reason for masking OPEN: a request classified too low
+may be routed externally, and masking then matters most (the final check
+covers only a few structured identifiers). The known cost is that public
+names are masked too. Its effect on answer quality has not been measured.
 
 Consequence for streaming and tools: an OPEN answer can now carry
 placeholders, so it has to be complete before it is checked and restored.
@@ -192,7 +192,9 @@ Face API. Latency and memory were measured on the target M1 on 27/10/2026
   examples.
 - **Fallback 2**: the already-loaded `local` model as a JSON-schema judge
   through Ollama: no extra memory, ~300–800 ms, and it shares Ollama's queue
-  with generation.
+  with generation. *Tried on 28/12/2026 as a second opinion on the L3 of v1
+  (Qwen3-4B, 4 bits, one prompt, through MLX): 2.5 s per window and 11 of
+  113 L3 lost. Not kept in that form (see "Development set 2").*
 - **Rejected**: zero-shot NLI (one pass per label, poorly calibrated);
   small generative LLMs as the classifier (slow, shared queue with
   `local`); PyTorch in the gateway (~780 MB and 2–3× slower than int8
@@ -326,6 +328,13 @@ person. Words like "anonymous" or "fictional" never lower a level.
   maintained secret-scanning ruleset plus an entropy check (candidates:
   gitleaks or detect-secrets rules, licences to verify), and test it on
   fresh blind secrets.
+
+- **On whole requests the gate filters almost nothing** (development set 2,
+  28/12/2026): with assistant replies excluded, it opened on 189 of 191 OPEN
+  requests, 165 of which contain a pronoun it counts as a cue. First-person
+  cues may protect disclosures without a name ("j'ai un diabète"), so they
+  stay. The figures above came from single short sentences. The gate is kept
+  as a safeguard; no gain is expected from it.
 
 ### Presidio on every tier (measured 27/10/2026)
 
@@ -791,8 +800,9 @@ recount changes one, the recounted figure follows in square brackets.
   15/195.
   As built, v2 trades leaks for routing and is not an improvement.
 - Secrets: every classifier config refuses 17 of the 24 requests that
-  carry a secret (7 under-classified); where the other 7 went is not in
-  the summary (to verify). Without the classifier no request is refused.
+  carry a secret (7 under-classified). A later diagnostic
+  (`docs/research/2026-11-04-diagnostic-blind4.md`) shows that v1 rated the
+  other seven L3 and kept them local, while v2 rated four of them L2 and three L3. Without the classifier no request is refused.
 - Over-masking: Presidio optimised masks 64 [62] of 74 public look-alikes
   (public figures in their public role, brands, cities), v0.1 55 [51] of 74.
 - Per author (main config): P5, the support agent (its author prompt, not
@@ -896,6 +906,10 @@ check and gives no new result.
   letter and a digit; "=" counts only right after the keyword; a value never
   crosses a newline. Limits: no entropy test, so a digit-free passphrase
   passes; the gitleaks catalogue is not plugged in yet (licence to verify).
+  Development set 2 shows shapes still missed (4 of 35 requests, all kept
+  local): "wifi key is …", "pwd …", "mot de passe …" followed directly by the
+  value, "mis comme mdp admin …", and a command-line flag
+  (`--account-key …`).
 - **Identifiers** (`ids.py`, `presidio_setup.build(ids=True)`):
   `ID_NUMBER` (a label word such as patient, matricule, klantnummer,
   Kundennummer, mutuelle, ziekenfonds, then a value with 3+ digits within 25
@@ -917,7 +931,9 @@ check and gives no new result.
   `docs/research/2026-11-04-retest-a/`. The rules were written after reading
   that set, so it gives no number; the gain is judged on blind set 5. The
   identifier check trades leaks for local routes (counts in `out_ids.md`),
-  so its cost in needless local routes is a blind set 5 measure.
+  and measuring the extra local routes caused by this fallback would
+  require a separate arm. This optional fallback is outside the current primary configuration
+  (`C+Popt+R`), which refuses instead and checks fewer kinds.
 - **Order of triage and masking** (decided 04/11/2026 after an AI engineer,
   a data scientist and a GDPR review): the classifier stays first, on raw
   text (its head is trained on raw text; masking would remove cues). Presidio
@@ -934,6 +950,29 @@ check and gives no new result.
   with person cues firing on almost all of them: the lever is that head
   (hard negatives), not the order. A DPIA (art. 35) is probably required (to
   verify).
+
+### Development set 2 (28/12/2026, development figures, not a result)
+
+240 synthetic conversations, 488 requests, used to choose what blind set 5
+tests. Protocol, tables and limits: `bench/plan_dev2.md`. No person has
+reviewed the labels yet.
+
+- **Triage**: the second threshold is the exploratory choice. An L3 of v1
+  goes down to L2 when no explicit cue is present and P(L3) stays under a
+  second threshold. 286 of 488 requests are classified too high, against 309
+  for v1, with L3 recall 112/114. The threshold is not in `classifier.py`
+  yet. Most of the over-classification remains.
+- **None qualifies for release**: secrets are refused on 31 of 35 requests, under
+  the 95 % target.
+- **Dropped**: the bounded demotion, the separate questions (challenger A),
+  and a small language model as a second opinion. Fine-tuning
+  e5-small with its word embeddings frozen looked promising in one
+  exploratory run; to repeat with several seeds before any conclusion.
+- **Names**: the current detector masks 78 % of name mentions in the first
+  request that sends them, GLiNER2 with it 96 %. At a
+  threshold of 0.5, adding GLiNER2 raised the PERSON placeholders from 13.7 to
+  25.2 per 10,000 characters in messages without any annotation. It takes
+  about 0.4 s per 1,000 characters on the M1. Whether it joins v0.1 is open.
 
 ### Later, only if measured latency blocks use
 
@@ -1119,7 +1158,11 @@ more days. TEE support would add 2 to 3 weeks.
 
 - **Classifier**: in v0.1 since 27/12/2026 (see "Classifier choice"); still open is
   whether multilingual-e5-small heads reach the recall target on the
-  evaluation set, and the measured latency and memory on the M1.
+  evaluation set, and the measured latency and memory on the M1. On
+  development data, v1 exceeded 95 % observed L3 recall and kept 102 of the
+  115 externally eligible requests local.
+- **Name detection**: is GLiNER2 fast enough once quantised to join the
+  masking, and are its extra false alarms acceptable to users?
 - **Chutes TEE**: which models run on TEE, and how a client binds the quote
   to the instance it calls.
 - **Streaming hook point** (v0.2): the LiteLLM 1.89.1 source suggests the

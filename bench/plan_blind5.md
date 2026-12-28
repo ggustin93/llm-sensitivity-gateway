@@ -9,6 +9,10 @@ writing the test set. Any later change needs a dated explanation.
 Decided on 27 December 2026: v0.1 is `C+Popt+R`, rules plus embedding model, optimised Presidio
 on every tier including OPEN, then the final rules check. The other configurations are references.
 
+Added on 28 December 2026, after development set 2 (`plan_dev2.md`): one exploratory triage arm, v1 with a **second threshold**.
+It is not in `eval_leak.CONFIGS` yet. Before authoring, the threshold will be frozen in code, set on development set 2 only, with assistant replies included. The bounded demotion is dropped. Set 5 may not reuse the
+scenarios, names or wording of that set.
+
 ## Questions and units
 
 1. Primary comparison between `C+Popt+R` and `C+P01` in `eval_leak.CONFIGS`. For each conversation,
@@ -56,8 +60,23 @@ Recall above 95 % (one-sided, 95 % confidence), for L3 and for secrets separatel
 | 300 | 8 | 84.9 % |
 
 One positive per conversation is counted. Several positives in one conversation are worth less.
-The final size is still open. About 100 conversations can only reveal a large difference, and 100 positives
-would more often than not fail to demonstrate the recall target even if it is met.
+With the mix of development set 2 (70 L3 and 20 Blocked conversations of 240), 300 conversations would hold about 88 and 25. No miss would be allowed for L3
+(power 17 %), and 25 secrets cannot demonstrate 95 % at all. A size of 300 therefore serves the primary comparison, not the recall targets.
+
+**Size decided on 28 December 2026:** 300 conversations for the primary comparison, and a separate triage-only slice of short single-turn requests.
+
+- With 10 % of discordant conversations, 300 conversations give about 89 % power for a gap of six points (2 % against 8 %) and 53 % for four points
+  (3 % against 7 %). With the assumed author correlation and no true difference, the test rejects in 5.7 % of simulations. The smallest gap that
+  matters and the share of each author are still to be fixed before freezing.
+- The slice holds on its own 300 independent L3 positives, 300 independent secrets and a number of benign controls fixed in advance, so that
+  flagging everything is not rewarded.
+- For the slice only, each recall is tested separately with a one-sided exact binomial test at 5 %: at most eight misses in 300. False alarms are
+  reported on the benign controls.
+- The two groups are never pooled, and the slice never enters the leak rates. Short requests may differ in difficulty from whole conversations: a
+  target met on the slice is not a target met on conversations. Recall on conversations is descriptive, on one request per conversation chosen by
+  a rule fixed in advance.
+- The current report does not do this yet: it uses all requests, Wilson intervals and point estimates. The slice, its scoring command and its
+  independence assumptions are to be frozen with the main set.
 
 ## Authoring and review
 
