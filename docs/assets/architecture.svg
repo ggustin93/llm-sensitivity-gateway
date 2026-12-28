@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 596" width="900" height="596" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title id="t">Designed request flow of the sensitivity-aware LLM gateway</title>
-  <desc id="d">An application calls a LiteLLM proxy that runs with the local model on one machine. One pre-call hook classifies the request, pseudonymizes identifiers and routes it by sensitivity level: to a local model, to an EU-hosted model, to a cloud model, or to a refusal. Identifiers are restored in the response.</desc>
+  <title id="t">Proposed single-machine architecture for hybrid AI inference</title>
+  <desc id="d">An application calls a LiteLLM proxy that runs with the local model on one machine. One pre-call hook classifies the request, pseudonymizes identifiers and uses sensitivity and task complexity to select a local, EU-hosted or cloud model, or refuses the request. Identifiers are restored in the response.</desc>
   <defs><marker id="m-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/></marker><marker id="m-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e6b2c"/></marker><marker id="m-st" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d3f4f"/></marker><marker id="m-eu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6f5320"/></marker><marker id="m-cl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#33526f"/></marker></defs>
   <rect x="0.5" y="0.5" width="899" height="595" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
 
@@ -16,7 +16,7 @@
   <text x="64" y="186" font-size="13.5" fill="#5b6472"><tspan font-size="17" font-weight="700" fill="#0f172a">LiteLLM proxy</tspan>  ·  one pre-call hook, fixed order</text>
   <circle cx="77" cy="216" r="13" fill="#29A13F"/><text x="77" y="221" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text><text x="100" y="222" font-size="17" font-weight="700" fill="#0f172a">Classify</text><text x="64" y="252" font-size="13.5" fill="#374151">Auditable rules first,</text><text x="64" y="272" font-size="13.5" fill="#374151">plus a small local</text><text x="64" y="292" font-size="13.5" fill="#374151">model on top.</text>
   <circle cx="260" cy="216" r="13" fill="#29A13F"/><text x="260" y="221" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text><text x="283" y="222" font-size="17" font-weight="700" fill="#0f172a">Pseudonymize</text><text x="247" y="252" font-size="13.5" fill="#374151">Presidio, at every level:</text><text x="247" y="272" font-size="13.5" fill="#374151">names, e-mail, phone,</text><text x="247" y="292" font-size="13.5" fill="#374151">IBAN, national number.</text>
-  <circle cx="443" cy="216" r="13" fill="#29A13F"/><text x="443" y="221" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text><text x="466" y="222" font-size="17" font-weight="700" fill="#0f172a">Route</text><text x="430" y="252" font-size="13.5" fill="#374151">An allow-list per level;</text><text x="430" y="272" font-size="13.5" fill="#374151">never outside it, even</text><text x="430" y="292" font-size="13.5" fill="#374151">on a timeout or error.</text>
+  <circle cx="443" cy="216" r="13" fill="#29A13F"/><text x="443" y="221" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text><text x="466" y="222" font-size="17" font-weight="700" fill="#0f172a">Route</text><text x="430" y="252" font-size="13.5" fill="#374151">Task complexity guides</text><text x="430" y="272" font-size="13.5" fill="#374151">the choice among</text><text x="430" y="292" font-size="13.5" fill="#374151">permitted models.</text>
   <path d="M236,204 V294 M419,204 V294" stroke="#e5e7eb" stroke-width="1.5"/>
   <path d="M64,308 H584" stroke="#e5e7eb" stroke-width="1.5"/>
   <circle cx="77" cy="329" r="12" fill="#ffffff" stroke="#29A13F" stroke-width="1.5"/><text x="77" y="334" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e6b2c">4</text>
@@ -24,17 +24,17 @@
 
   <path d="M517,350 V386 H179 V416" stroke="#1e6b2c" stroke-width="1.5" fill="none" marker-end="url(#m-g)"/>
   <path d="M469,386 V416" stroke="#7d3f4f" stroke-width="1.5" fill="none" marker-end="url(#m-st)"/>
-  <text x="324" y="378" text-anchor="middle" font-size="13" fill="#1e6b2c">by sensitivity level</text>
+  <text x="324" y="378" text-anchor="middle" font-size="13" fill="#1e6b2c">Sensitivity and complexity</text>
 
   <rect x="44" y="420" width="270" height="92" rx="12" fill="#ffffff" stroke="#29A13F" stroke-width="1.8"/>
   <text x="64" y="451" font-size="17" font-weight="700" fill="#1e6b2c">Local model</text>
-  <text x="64" y="476" font-size="13.5" fill="#374151">Ollama, about 4B parameters.</text>
+  <text x="64" y="476" font-size="13.5" fill="#374151">Simple OPEN and L2 tasks.</text>
   <text x="64" y="496" font-size="13.5" fill="#374151">L3 stays here by default.</text>
 
   <rect x="334" y="420" width="270" height="92" rx="12" fill="#ffffff" stroke="#7d3f4f" stroke-width="1.8"/>
   <text x="354" y="451" font-size="17" font-weight="700" fill="#7d3f4f">Refused, with a reason</text>
-  <text x="354" y="476" font-size="13.5" fill="#374151">A secret, a failure, or no allowed</text>
-  <text x="354" y="496" font-size="13.5" fill="#374151">model: nothing is sent.</text>
+  <text x="354" y="476" font-size="13.5" fill="#374151">Secret, failed pre-call check</text>
+  <text x="354" y="496" font-size="13.5" fill="#374151">or no permitted model.</text>
 
   <text x="324" y="546" text-anchor="middle" font-size="13.5" fill="#1e6b2c">Fail closed: a classification or masking error refuses the request.</text>
 

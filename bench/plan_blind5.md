@@ -88,8 +88,12 @@ With the mix of development set 2 (70 L3 and 20 Blocked conversations of 240), 3
 - Before the pick, have two human reviewers independently label a stratified sample of 30 conversations
   without model predictions (`review_labels.py`). Check spans, identity links, sensitivity and expected action. Record raw
   agreement, disagreements and adjudication. Keep original labels. Report automated labels separately.
-- Judge the need for a larger model independently of the routing heuristic. Store those judgments separately
-  from the mechanical grid checks. Avoid inferring task quality from route agreement.
+- Before showing any rule output, record an independent judgment of whether a larger model is needed.
+  Keep it keyed by conversation and turn, separate from the mechanical `expect.complexity` and
+  `expect.route` fields used by the validator and M3. Compare simple versus non-simple predictions
+  with these judgments descriptively (confusion matrix, precision and recall for “larger needed”).
+  M3 combines a higher predicted tier and a local decision on an expected external OPEN/L2 request.
+  The rendered history can change complexity. Neither M3 nor grid agreement establishes answer quality.
 
 ## Freeze and run
 
@@ -101,10 +105,28 @@ spent set together. Compare code and inputs with the tag. A public record cannot
 
 ## Separate utility study
 
-For the same eligible synthetic tasks compare local and approved external answers in random order,
-with routes hidden from the judges. Sample both simple tasks and unnecessary local routes. Record task
-success, unsupported statements and missing information with a fixed rubric. Record provider/model
-versions, prompt, decoding settings, input/output token counts, dated unit prices, and cold and warm
-latency (p50/p95). Include refusals and timeouts in the denominator. Report quality, exposure, cost
-and latency side by side. Do not send sensitive inputs to a prohibited route for this comparison.
-Simulated replies and demo timings cannot supply these measurements.
+The following is a proposal for a separate experiment. It does not change the primary comparison,
+sample sizes or scoring of blind set 5. Design it now and pilot the procedure offline. Simulated
+replies and demo timings cannot establish the value of hybrid routing.
+
+1. Use a separate set of synthetic tasks approved for both local and external processing. Include
+   simple tasks, M3 cases and tasks selected for external routing. Use the final hybrid policy on
+   fixed input histories to define disjoint strata before generating answers. Give M3 cases their
+   own stratum, then group other tasks by simulated route and complexity. Freeze sampling, task mix,
+   models, success rubric, minimum useful gain and resource budgets before collecting answers.
+   Report each stratum separately. A deliberately enriched sample does not estimate the frequency of these cases in ordinary use.
+2. Run the same tasks under local-only and hybrid policies, in random order, with the same masking,
+   final checks and refusal rules. Only the hybrid arm can use an approved external route. Never
+   override a local decision to obtain a remote answer. Use fake providers for blocked and restricted
+   controls. Report any forbidden routing attempt as a safety failure.
+3. Score task completion, unsupported statements and omissions with routes hidden and answer order
+   randomised. Count refusals, timeouts and withheld answers as unsuccessful on eligible tasks.
+   Report the paired difference in success (hybrid minus local-only) with a 95% bootstrap interval
+   resampling whole task pairs, grouped by source conversation when tasks share a history.
+   Pairs routed locally in both arms measure local performance. They cannot estimate the benefit
+   of a remote answer. Report the actual routes alongside the assigned policies.
+4. Record machine and runtime, provider/model revisions, prompt, decoding settings, token counts,
+   dated prices and measurement boundaries. Report exposure, cold and warm end-to-end latency
+   (p50/p95), peak local memory and total measured cost divided by successful tasks per arm.
+   Include failed attempts in costs. If there are no successes, report the ratio as undefined.
+   Identify unpriced components. Report energy separately where comparable, with estimates labelled.

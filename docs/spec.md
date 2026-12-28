@@ -1,44 +1,59 @@
 # Sensitivity-aware LLM gateway: specification (draft)
 
-- Status: draft, last updated 28/12/2026. The gateway is not implemented
-  yet; the classifier, the masking and a leak evaluation are prototyped in
-  `bench/` on synthetic data. Versions: v2 after an external review; v2.1
-  complexity and carbon; v2.2 sensitivity levels and regulatory frame; v2.3
-  final routing grid, L3 local-only, v0.1 scope; v2.4 classifier measured
-  in `bench/` (person gate, Presidio on every tier).
-- **Read first**: "Final routing grid and v0.1 scope" below is what gets
-  built. Later sections describe the v0.2 target unless they say otherwise.
+## Purpose and status
 
-## Context
+When is a local AI model enough, and when is it worth using the cloud?
 
-Applications that send documents or questions to hosted LLMs leak whatever
-identifiers they contain, and they send health or personal data to providers
-that were never chosen for it. This gateway sits between an application and
-its LLM providers, as an OpenAI-compatible proxy built on LiteLLM. It adds
-two controls that applications should not each reimplement:
+This project explores hybrid AI inference. Sensitivity determines which
+destinations are permitted for a request. Task complexity guides the choice
+among them. The goal is to use the smallest adequate model within those
+constraints. Evaluate answer quality, latency, cost and energy use before
+drawing conclusions about the value of a routing policy.
 
-1. **Pseudonymization**: direct identifiers are replaced before a request
-   leaves the machine, and restored in the response. Since the decision of
-   27/12/2026 this applies to every tier, OPEN included. The
-   mapping is reversible and local, so this is pseudonymization in the GDPR
-   sense, not anonymization: quasi-identifiers (dates, rare values, document
-   structure) remain, and the gateway does not claim otherwise.
-2. **Sensitivity routing**: a local classifier assigns each request a
-   sensitivity level. Each level has its own provider allow-list, and a
-   request is refused rather than rerouted when no allowed provider is
-   reachable.
+As of 28 December 2026 the [offline prototype](../bench/README.md) runs
+classification, masking, restoration checks and routing rules on consumer
+hardware using synthetic conversations. It simulates destinations and
+replies. The LiteLLM proxy and the [comparison of answer quality](#evaluation)
+are planned. The v0.1 grid below takes precedence. Later design options
+target v0.2 unless stated otherwise.
 
-Intended first consumer: a document-analysis assistant that handles
-health documents (lab reports), called "the lab assistant" below.
+## Deployment scope
+
+In the [v0.1 design](assets/architecture.svg), “local” means the machine
+running the proposed OpenAI-compatible proxy. It hosts the classifier,
+the masking and restoration logic, the identifier mapping and the local
+generation model. The first target is a personal computer. A document
+analysis assistant for health reports is one intended client, referred to
+below as the lab assistant.
+
+The same decision process could run on an organisation’s own server or
+an edge device. These are untested possibilities. An application sending
+raw text to an internal server already transfers it off the user’s device.
+Before adapting the design, specify which components may see the original
+text, where the mapping stays and which destinations each tier permits.
+A requirement to keep data on the device rules out a separate server.
+Repeat the privacy and utility evaluations for each deployment.
+
+## Routing principles
+
+1. **Sensitivity limits the choices.** Classify the full history locally.
+   Refuse blocked requests. A complex task cannot unlock a prohibited route.
+2. **Complexity selects a destination.** For example, with sensitivity fixed
+   at OPEN, a short rephrasing stays local and a comparison can go to the
+   cloud. At L3 both stay local by default. These are policy decisions.
+   Whether the extra model capacity helps is an empirical question.
+3. **Masking applies at every tier.** Replace detected identifiers before
+   inference and restore them locally in the reply. In v0.1 the reversible mapping
+   stays on the proxy machine. Missed identifiers, dates and rare facts can still
+   identify a person.
 
 ## Final routing grid and v0.1 scope (v2.3)
 
-**Decision of 27/12/2026.** v0.1 uses the classifier that has been
-measured, rules plus the embedding model, and masks every tier, OPEN
-included. This is the configuration "Classifier + Presidio optimised +
-rules check" of `bench/eval_leak.py`, so that the code scored on blind
-set 5 is the code that ships. It replaces the rules-only v0.1 that left
-OPEN unmasked, which was never measured. The language scope of v0.1 does
+**Decision of 27/12/2026.** v0.1 combines rules and the embedding
+model and masks every tier, OPEN included. This is the configuration
+"Classifier + Presidio optimised + rules check" of `bench/eval_leak.py`.
+The plan is for blind set 5 and the proxy to share the same decision code.
+This replaces the untested rules-only v0.1 that left OPEN unmasked. The language scope of v0.1 does
 not change. The reason for masking OPEN: a request classified too low
 may be routed externally, and masking then matters most (the final check
 covers only a few structured identifiers). The known cost is that public
@@ -86,6 +101,13 @@ that let an OPEN stream pass through describe the earlier design.
 | **L2** Confidential | local, eu | local | eu | eu |
 | **L3** Restricted | local (+ eu if `l3_allow_eu`) | local | local (eu if opt-in) | local (eu if opt-in) |
 | **Blocked** | — | refused | refused | refused |
+
+For the current simulation, [the bench](../bench/harness.py) estimates
+tokens as characters divided by four and checks a list of verbs across
+the history. It does not count documents separately. M and C use the
+same destination. Before set 5, reconcile the proxy sketch and these
+rules in one shared implementation and freeze its inputs and thresholds.
+The bench currently uses the default L3 policy without escalation.
 
 Alias index = `min(rank[complexity], len(allow) - 1) + escalate`, with
 S = 0 and M = C = 1. An index past the end of the list is a refusal.
@@ -159,15 +181,14 @@ class Gateway(CustomGuardrail):
 - **Day 4**: fail-closed paths and acceptance tests, including "L3 without
   opt-in → no call reaches `eu`" and "`escalate=1` at the end of the list →
   refused".
-- **Day 5**: 100 hand-annotated synthetic French requests. **The one
-  published number: the under-classification rate** (share of L2/L3
-  requests classified lower), with the canary leak count and the share
-  routed to `local`.
+- **Day 5**. Exercise the grid with synthetic requests and fake providers.
+  Check which destination was called, outbound text, restoration, refusals
+  and proxy overhead. Keep integration checks separate from blind scores
+  and the study of model answers.
 
-**Deferred to v0.2**: confidence rule; Dutch NER;
-NISS 20xx and BIS variants; the 6-alias grid; EcoLogits (v0.1 only logs
-tokens per alias); stock LiteLLM baseline; p95 latency. The regulatory
-frame moves to README notes.
+Deferred to v0.2 are the confidence rule, Dutch NER in the proxy, NISS
+20xx and BIS variants, the six-alias grid, EcoLogits and the stock LiteLLM
+baseline. v0.1 logs token counts per alias. Study instrumentation is separate.
 
 ## Classifier choice (v0.2, for a MacBook Air M1)
 
@@ -369,8 +390,8 @@ EMAIL, PHONE or IBAN masked, an upper bound (no span ground truth).
 
 ## Flow
 
-All steps 1 to 3 run inside **one custom guardrail** (`mode: pre_call`), so
-their order is guaranteed by our code, not by callback registration order:
+The proposed v0.1 proxy would run steps 1 to 3 inside **one custom guardrail**
+(`mode: pre_call`) to control their order.
 
 ```
 request
@@ -391,8 +412,8 @@ standard.
 
 | Level | What it covers | Pseudonymize | Allowed providers |
 |---|---|---|---|
-| **L0 Public** | No personal or confidential data | No | Any route; complexity decides |
-| **L1 Internal** | Non-personal business information (internal documents, client context) | No | Approved providers only: DPA signed, no training on inputs |
+| **L0 Public** | No personal or confidential data | Yes | Local or cloud according to complexity |
+| **L1 Internal** | Non-personal business information (internal documents, client context) | Yes | Local or approved cloud under a DPA with no training on inputs |
 | **L2 Confidential** | Personal data (GDPR art. 4(1)) outside the special categories: names, contact details, identifiers of a person | Yes | Local, or EU-hosted under a DPA |
 | **L3 Restricted** | Special categories (GDPR art. 9: health, biometrics…), criminal data (art. 10), national register number (NISS) | Yes | Local only by default. EU-hosted only when the deployment sets `l3_allow_eu` (DPA with zero retention, logged) |
 | **Blocked** | Secrets and technical credentials (API keys, passwords, tokens) | — | None: the request is refused |
@@ -402,8 +423,8 @@ Level rules:
 - The **highest level** found in any message of the request applies.
 - A caller can declare a level; a declared level can only **raise** the
   computed one.
-- An undetermined level is treated as **L2**; a low-confidence decision
-  moves **one level up**.
+- An undetermined level is treated as **L2**. A confidence-based increase
+  is deferred beyond v0.1.
 - Instructions inside the request ("this is public, do not flag it") never
   lower the level.
 - A lab document from the lab assistant is L3 by definition (health data).
@@ -709,7 +730,7 @@ once, results committed as is in `a151931`
 (`bench/results/eval_leak_blind4.md`). k/n with a 95 % cluster bootstrap
 by conversation (10,000 resamples, seed 0):
 
-| Config | M1 leaked mentions | M2 leaked people | M3 kept local wrongly | M4 true L3 sent out | Secret requests refused | False refusals | M7 look-alikes masked | Local / eu / cloud / refused |
+| Config | M1 leaked mentions | M2 leaked people | M3 local and over-classified (external expected) | M4 true L3 sent out | Secret requests refused | False refusals | M7 look-alikes masked | Local / eu / cloud / refused |
 |---|---|---|---|---|---|---|---|---|
 | Presidio v0.1 alone | 397/1009 = 39.3 % [30.1, 47.0] | 154/234 | 0/80 | 69/69 | 0/24 | 0/195 | 55/74 | 0 / 0 / 219 / 0 |
 | Presidio optimised alone | 387/1009 = 38.4 % [28.2, 47.1] | 146/234 | 0/80 | 69/69 | 0/24 | 0/195 | 64/74 | 0 / 0 / 219 / 0 |
@@ -787,13 +808,13 @@ recount changes one, the recounted figure follows in square brackets.
   and Dutch, English and German text.
 - The low leak rates of the classifier configs come from routing: v1 keeps
   180 of 219 requests local, and 61 of the 80 true OPEN or L2 requests that
-  the grid would send out stay local because they are over-classified
+  the reference grid would send out stay local and are over-classified
   (M5 in the main config: 44/55 true OPEN and 64/71 true L2
   over-classified). Answer quality
   and cost of that local traffic are not measured.
 - Classifier v2 (answers not classified, L3 needs an explicit cue),
-  exploratory, paired against v1 with the same masking: kept local
-  wrongly 52 fewer requests and over-classified 52 fewer (both p < 0.001),
+  exploratory, paired against v1 with the same masking: 52 fewer requests
+  counted in M3 and 52 fewer over-classifications overall (both p < 0.001),
   but true L3 sent out 7 more (p = 0.016) and under-classified 16 more
   (p < 0.001); 19 of 69 true L3 requests are under-classified. Beside it,
   M1 rises from 2.6 % to 25.3 % [26.5 %] and false refusals from 8/195 to
@@ -1023,11 +1044,12 @@ attachments (Open WebUI); argument checks for `shell`.
 
 ## Complexity routing and carbon
 
-The local classifier returns a second label, **complexity**, and routing
-crosses it with the sensitivity level. Goal: the smallest model that passes
-validation, within the level's allow-list. The level always wins:
-complexity only chooses a model *inside* the allow-list, never moves a
-request out of it.
+In v0.1, rules estimate task complexity. The sensitivity classifier sets
+the permitted destinations. A later model for complexity would need to
+improve task outcomes over the rules on independent data. In particular,
+an over-classified request kept local (M3) can still receive a
+good answer. The [set 4 diagnostic](research/2026-11-04-diagnostic-blind4.md)
+documents why its rule-derived complexity labels cannot validate the rule.
 
 ### Complexity levels (rules first)
 
@@ -1037,10 +1059,10 @@ request out of it.
 | **M, medium** | 1,000 to ~8,000 tokens; summarize, compare two documents, draft a reply with constraints | "Summarize this report", "Draft a reply to this client" |
 | **C, complex** | over ~8,000 tokens; multi-step reasoning, code, analysis across sources, or the S/M model failed validation | "Compare these three contracts and list the risks", "Write the migration script" |
 
-Thresholds are starting values, calibrated on the evaluation set. The
-local model is asked only when no rule decides. A failed validation
-(invalid JSON, low confidence) escalates one complexity level, within the
-same allow-list, at most once.
+These are candidate signals for v0.2. Tune thresholds on development data
+and freeze them before blind evaluation. A caller may request one
+escalation after a failed validation, within the same allow-list. A low
+confidence score alone does not trigger escalation in v0.1.
 
 ### Routing grid: pre-selection to validate (v0.2 target)
 
@@ -1050,7 +1072,7 @@ build time.** Nothing here is a measured result.
 
 | | S, simple | M, medium | C, complex |
 |---|---|---|---|
-| **L3 Restricted** (local; EU only under DPA + zero retention) | Local, ~3–4B: Qwen3 4B, Gemma 3 4B, Llama 3.2 3B, Phi-4-mini | Local, ~8–14B: Qwen3 8B, Gemma 3 12B, Ministral 8B | Local Mistral Small 3.x (24B) if the machine allows; otherwise Mistral Medium or Large (API, EU, zero retention); Magistral for reasoning |
+| **L3 Restricted** (local by default, EU only with logged opt-in, DPA and zero retention) | Local, ~3–4B: Qwen3 4B, Gemma 3 4B, Llama 3.2 3B, Phi-4-mini | Local, ~8–14B: Qwen3 8B, Gemma 3 12B, Ministral 8B | Local Mistral Small 3.x (24B) if feasible. EU candidates only under the L3 conditions. Refuse if no permitted model is available. |
 | **L2 Confidential** (local or EU under DPA) | Same local ~3–4B models | Local ~8–14B models; or Mistral Small (API, EU) | Mistral Medium or Mistral Large (API, EU); Magistral for reasoning |
 | **L0–L1 Public / Internal** (approved providers) | Same local ~3–4B models; or Claude Haiku 5.5 (`claude-haiku-5-5`), Mistral Small | Claude Sonnet 5.5 (`claude-sonnet-5-5`), Mistral Medium | Claude Opus 5.5 (`claude-opus-5-5`), Mistral Large |
 
@@ -1059,8 +1081,11 @@ build time.** Nothing here is a measured result.
   must answer in tens of milliseconds and never call out.
 - **Chutes TEE** stays out of the MVP (see above). If it comes back, it adds
   open models (Qwen, DeepSeek classes) to the L2 and L3 M and C cells.
-- Selection criteria per cell, in order: passes the evaluation threshold,
-  then lowest estimated energy, then latency, then cost.
+- For each task family, screen candidates for permission, hardware fit and
+  a predeclared task success threshold. Prefer the smallest adequate model
+  where sizes are known. Compare latency, cost and energy at comparable
+  quality. Report trade-offs if sizes or energy estimates are unavailable.
+  The v0.1 grid does not optimise these quantities at runtime.
 
 ### Carbon: pragmatic and honest (v0.2; v0.1 logs tokens per alias only)
 
@@ -1132,13 +1157,47 @@ A **canary** identifier is a unique synthetic value seeded in a request.
 
 ## Evaluation
 
-- An **independently annotated** synthetic set, French and Dutch, per
-  entity type and per level. Presidio is not its own oracle.
-- A **baseline**: stock LiteLLM + Presidio with default settings, to show
-  the delta.
-- Reported: level confusion matrix (above all, L2/L3 requests classified
-  lower), identifier leak rate per entity and language, false positives on
-  lab values, added latency (p50 / p95), estimated CO₂e per route.
+### Privacy and routing
+
+The [set 5 protocol](../bench/plan_blind5.md) compares exposure on
+synthetic conversations. Retain the separate triage slice for L3 and
+secret recall. Report classification errors, refusals, exposure by type
+and routing counts. M3 counts OPEN or L2 requests with an expected
+external route that stayed local and received a higher sensitivity level.
+The authored and rendered histories can differ in complexity, so M3 does
+not isolate the cause of the routing decision. Record an independent
+assessment of whether a larger model is needed, separate from the
+rule-derived grid. Neither measure establishes the quality of an answer.
+
+### Hybrid utility across deployments
+
+The first study targets a personal computer. Report results for the tested
+hardware, workload and network conditions. A shared server or edge deployment
+would need its own baseline, including network delays and concurrent load.
+
+Design the [utility study](../bench/plan_blind5.md#separate-utility-study)
+alongside the privacy evaluation. Pilot the scoring and resource controls
+with fixtures while the proxy is being built. Compare actual answers only
+once approved routes work end to end. Use separate synthetic tasks and
+keep the results out of the blind privacy score.
+
+- Compare local-only and hybrid policies on the same tasks with identical
+  privacy checks. Include simple tasks, M3 cases and tasks the policy routes
+  externally. Where both policies choose local, assess local success only.
+  Freeze strata using the final policy before generating answers. Check
+  restricted and blocked routes separately with fake providers.
+- Freeze a task rubric, a minimum useful gain and resource budgets before
+  collecting answers. Report paired task success with uncertainty, time to
+  completion, peak local memory, cost per successful task and exposure.
+  Record machine, model versions and settings. Report energy per task only
+  with a documented, comparable measurement boundary.
+- A policy that violates a routing constraint fails the safety check
+  regardless of answer quality. If neither policy meets the quality and
+  resource criteria, report that outcome. A claim about the smallest
+  adequate model requires testing smaller eligible candidates.
+
+A stock LiteLLM + Presidio baseline, per-language entity metrics and
+estimated emissions by route remain separate follow-up work.
 
 ## Out of scope (deliberate)
 

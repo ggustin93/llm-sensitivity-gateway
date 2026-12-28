@@ -37,6 +37,6 @@
   <text x="783.4" y="307" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">14</text>
   <rect x="810.2" y="288" width="63.8" height="28" rx="4" fill="#8a3f55"/>
   <text x="820.2" y="307" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start">25</text>
-  <text x="24" y="352" font-size="12.5" fill="#5b6472" font-weight="400" text-anchor="start">Routing and refusals both affect these rates: 61 of the 80 requests that could have been sent out stayed local because they were rated too high.</text>
+  <text x="24" y="352" font-size="12.5" fill="#5b6472" font-weight="400" text-anchor="start">Of the 80 requests assigned an external route by the reference grid, 61 stayed local and were rated too sensitive.</text>
   <text x="24" y="371" font-size="12.5" fill="#5b6472" font-weight="400" text-anchor="start">Blind set 4, 70 synthetic conversations, scored on 3 November 2026, recounted on 26 December. The code has changed since.</text>
 </svg>

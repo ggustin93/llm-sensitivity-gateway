@@ -101,7 +101,7 @@ def results():
                 width = count / total * 576
                 out += [f'<rect x="{x:.1f}" y="{y}" width="{width - 2:.1f}" height="28" rx="4" fill="{colour}"/>', text(f"{x + 10:.1f}", y + 19, str(count), 14, "#ffffff", 700)]
                 x += width
-    out += [text(24, 352, "Routing and refusals both affect these rates: 61 of the 80 requests that could have been sent out stayed local because they were rated too high.", 12.5, SOFT),
+    out += [text(24, 352, "Of the 80 requests assigned an external route by the reference grid, 61 stayed local and were rated too sensitive.", 12.5, SOFT),
             text(24, 371, "Blind set 4, 70 synthetic conversations, scored on 3 November 2026, recounted on 26 December. The code has changed since.", 12.5, SOFT)]
     desc = " ".join(f"{label}: {k} of {n} mentions exposed ({k / n:.1%}, interval {lo:.1%} to {hi:.1%}), "
                     f"{local} requests kept local, {sent} sent out, {refused} refused." for label, k, n, lo, hi, (local, sent, refused) in rows)
