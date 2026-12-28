@@ -54,7 +54,7 @@ For the checks only (pre-commit hook, no torch and no per-language model, about 
 
 Enable the pre-commit hook once per clone with `git config core.hooksPath .githooks`.
 `bench/check.py` runs the self-checks (`rules.py`, `ids.py`, `person.py`, `lvl.py`, `classifier.py`, `mapping.py`, `check_render.py`, `presidio_setup.py`,
-`harness.py`, `eval_leak.py selfcheck`, `review_labels.py selfcheck`, `plan_power.py selfcheck`). It checks the structure of every `conv_*.json`, the hashes of spent data
+`harness.py`, `eval_leak.py selfcheck`, `review_labels.py selfcheck`, `plan_power.py selfcheck`, `make_dev2.py selfcheck`, and in full mode `eval_dev2.py selfcheck`). It checks the structure of every `conv_*.json`, the hashes of spent data
 and the combined digest of `results/eval_*`. In CI, `--since <tag>` also rejects changes to existing files or
 spent-set hashes since the previous tag. The light check includes the offline demo. CI runs the full dry run separately.
 
@@ -87,6 +87,10 @@ Paths under `results/` below refer to historical artifacts. New exploratory runs
 | `plan_blind4.md`, `conv_blind4.json` | Plan and set of blind set 4: 70 conversations, 219 requests in the new format, written by 5 author agents and labelled blind; scored once with the pick below (spent, hashed in `check.py`); results in `results/eval_leak_blind4.*`, read in `docs/spec.md` |
 | `plan_blind5.md`, `plan_power.py` | Protocol proposed for blind set 5, and the calculations behind its size (hypothetical rates, no benchmark input). `python plan_power.py` prints the tables |
 | `review_labels.py` | Double human review before a pick: `prepare <candidate.json> <new folder>` writes two identical sheets without labels, source IDs or authors, plus a key for the coordinator; `compare <A.json> <B.json> <coordinator.json>` refuses sheets with a missing or altered turn, counts agreements and lists the turns to adjudicate |
+| `plan_dev2.md`, `conv_dev2.json`, `dev2_scenarios.txt`, `dev2_adjudication.json` | Development set 2: 240 synthetic conversations, 488 requests, a level per message, long documents and agent-shaped chats. To choose a triage and its thresholds, never to publish a figure. Protocol, how it was labelled and what it showed are in the plan. Registered as spent in `check.py` |
+| `make_dev2.py` | Grid, author briefs, blind sheets for the labellers and assembly of that set. `python make_dev2.py selfcheck` |
+| `eval_dev2.py`, `eval_ner_dev2.py`, `finetune_dev2.py` | On that set only: triages compared with nested folds, name detectors compared through `mapping.py` (GLiNER2 runs in its own environment, outside the lock), and e5-small with all its layers trained. Reports go to `runs/dev2/` |
+| `llm_dev2.py` | On that set only: a small local language model (Qwen3-4B, through MLX, in its own environment) as a second opinion on what v1 calls L3; `requirements-mlx.txt`, MLX memory limit of 3.5 GB, stops above 4 GB |
 | `clients/opencode_probe/` | Mock OpenAI-compatible server + OpenCode config: logs what a coding agent sends (03/11/2026: every request `stream: true`, agent turns with 13 tools) |
 | `latency/` | Latency and memory per runtime; `cd latency && ../.venv/bin/python e5_onnx.py int8-spm [small\|base]`; gate: `person_gate.py xx_ent_wiki_sm [e5]` (run it in a venv without torch: spaCy imports torch when present, +~250 MB); results in `results/latency/` |
 

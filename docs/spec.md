@@ -924,7 +924,9 @@ check and gives no new result.
   is an extra signal: it can raise a level, and lower L3 to L2 only under the
   bounded rule proposed for future study (no explicit cue, no detected
   person or identifier, no first person or relation such as "j'ai", "ma
-  mère", no earlier L3 in the conversation), never to OPEN. Health data about
+  mère", no earlier L3 in the conversation), never to OPEN. *Dropped on
+  28/12/2026: on development set 2 that rule brings down 2 of 419 requests
+  (`bench/plan_dev2.md`).* Health data about
   the user ("j'ai un diabète") is about an identifiable person with no name
   to detect, so a missed name must never send art. 9 data out. A diagnostic
   ablation on the spent set (`docs/research/2026-11-04-retest-a/ablation.md`)

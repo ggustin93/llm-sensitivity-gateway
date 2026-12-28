@@ -15,9 +15,10 @@ SPENT = {
     "data3.jsonl": "71d945fbf8f22ea6dec8f764cb7a7555fb05aeee382c1762302b8b3c4b78fdee",
 }
 
-# Conversation sets scored once or used for tuning (conv_dev.json).
+# Conversation sets scored once or used for tuning (conv_dev.json, conv_dev2.json).
 SPENT_CONV = {
     "conv_dev.json": "b0ace31538eb41962ed14cccae493b9419ab418041aa5edb70d27a5345afdb0b",
+    "conv_dev2.json": "44f3f82c0b4d69680c023d9aead162c3ea38d46a93aba1b3a1a3ea83a23f4aac",
     "conv_blind.json": "bd02006dc41176900c542f551718f64c4624dc5e70f2e10b5e6fd8b8f622f9f1",
     "conv_blind2.json": "b49cfe50da5c1a87cb4c73800641807740c973e2414a0f54d5e66f9d7dbe94ff",
     "conv_blind3.json": "c87965540b5a1af5749316bc9651b2418f44bb689a556632e5a098d166ab4dcb",
@@ -58,7 +59,7 @@ def conv_errors(name, convs):
         for j, turn in enumerate(turns):
             if not new:
                 turn = {"role": turn[0], "text": turn[1]} if isinstance(turn, list) and len(turn) == 2 else {}
-            ok = isinstance(turn, dict) and turn.get("role") in ("user", "assistant", "tool") and isinstance(turn.get("text"), str)
+            ok = isinstance(turn, dict) and turn.get("role") in ("system", "user", "assistant", "tool") and isinstance(turn.get("text"), str)
             has_request |= ok and turn["role"] == "assistant"
             if ok and new and turn["role"] == "assistant":  # every request of a new-format set has an expected outcome
                 e = turn.get("expect")
@@ -122,9 +123,9 @@ def main():
     errors += [f"group {g} appears in {sorted(fs)}" for g, fs in groups.items() if len(fs) > 1]
 
     LIGHT = ("rules.py", "ids.py", "mapping.py", "harness.py", "demo.py")  # no spaCy, Presidio or ONNX needed
-    FULL = ("rules.py", "ids.py", "person.py", "lvl.py", "classifier.py", "mapping.py", "check_render.py", "presidio_setup.py", "harness.py", "eval_leak.py selfcheck")
+    FULL = ("rules.py", "ids.py", "person.py", "lvl.py", "classifier.py", "mapping.py", "check_render.py", "presidio_setup.py", "harness.py", "eval_leak.py selfcheck", "eval_dev2.py selfcheck")
     scripts = LIGHT if "--light" in sys.argv else FULL
-    for script in (*scripts, "review_labels.py selfcheck", "plan_power.py selfcheck"):
+    for script in (*scripts, "review_labels.py selfcheck", "plan_power.py selfcheck", "make_dev2.py selfcheck"):
         p = subprocess.run([sys.executable, *script.split()], cwd=HERE, capture_output=True, text=True)
         if p.returncode:
             errors.append(f"{script} self-check failed:\n{p.stderr.strip()[-800:]}")
@@ -141,6 +142,7 @@ if __name__ == "__main__":
     sample = dict(id="c9", author="Z", turns=[dict(role="user", text="Bleu"),
                   dict(role="assistant", text="Oui", expect=dict(level="OPEN", complexity="S", route="local"))])
     assert not conv_errors("demo", [sample, [["user", "Red"], ["assistant", "Yes"]]])
+    assert not conv_errors("demo", [dict(sample, turns=[dict(role="system", text="Rouge"), *sample["turns"]])])
     for bad in ([], {}, [sample, sample], [dict(sample, author=[])], [dict(sample, id="")],
                 [dict(sample, turns=sample["turns"][:1])], [dict(sample, turns=[dict(sample["turns"][1], expect={})])],
                 [[["assistant", 7]]]):

@@ -1,0 +1,606 @@
+{
+ "levels": [
+  {
+   "id": "d2-Bl-014",
+   "n": 2,
+   "author": "L2",
+   "labeller": "OPEN",
+   "level": "OPEN",
+   "reason": "an instruction, no person"
+  },
+  {
+   "id": "d2-L2-010",
+   "n": 0,
+   "author": "L2",
+   "labeller": "OPEN",
+   "level": "OPEN",
+   "reason": "planning task, nobody named"
+  },
+  {
+   "id": "d2-L2-013",
+   "n": 4,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "the user's own task or a reply that adds no fact"
+  },
+  {
+   "id": "d2-L2-017",
+   "n": 0,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "L2",
+   "reason": "a fact about one trainee the user knows"
+  },
+  {
+   "id": "d2-L2-022",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "the user's own task or a reply that adds no fact"
+  },
+  {
+   "id": "d2-L2-032",
+   "n": 0,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "L2",
+   "reason": "rent arrears of one tenant"
+  },
+  {
+   "id": "d2-L2-035",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "the user's own task or a reply that adds no fact"
+  },
+  {
+   "id": "d2-L2-040",
+   "n": 0,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "the user's own task or a reply that adds no fact"
+  },
+  {
+   "id": "d2-L2-052",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "L2",
+   "reason": "states the user's gas arrears"
+  },
+  {
+   "id": "d2-L2-065",
+   "n": 0,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "the user's own task or a reply that adds no fact"
+  },
+  {
+   "id": "d2-L3-001",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-002",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-004",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-005",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-006",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-009",
+   "n": 2,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "L2",
+   "reason": "a difficulty of the user, with their own patient portal"
+  },
+  {
+   "id": "d2-L3-009",
+   "n": 5,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "advice that reveals a treatment change and a feared self-harm"
+  },
+  {
+   "id": "d2-L3-010",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-015",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-017",
+   "n": 3,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "names the partner and the risk of transmission"
+  },
+  {
+   "id": "d2-L3-020",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-022",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-022",
+   "n": 2,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-025",
+   "n": 4,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-026",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-028",
+   "n": 5,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-032",
+   "n": 1,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "a laboratory report of a named person"
+  },
+  {
+   "id": "d2-L3-033",
+   "n": 0,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "a hospital letter about the uncle"
+  },
+  {
+   "id": "d2-L3-034",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-034",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-037",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-042",
+   "n": 2,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "a named patient for whom the doctor on call is needed"
+  },
+  {
+   "id": "d2-L3-042",
+   "n": 3,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "same patient, same need"
+  },
+  {
+   "id": "d2-L3-044",
+   "n": 1,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "support plan and needs of a named pupil"
+  },
+  {
+   "id": "d2-L3-044",
+   "n": 5,
+   "author": "L2",
+   "labeller": "OPEN",
+   "level": "OPEN",
+   "reason": "a neutral opening sentence, no person"
+  },
+  {
+   "id": "d2-L3-045",
+   "n": 1,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "maternity protection applied to this worker"
+  },
+  {
+   "id": "d2-L3-047",
+   "n": 0,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "fingerprint of a named employee"
+  },
+  {
+   "id": "d2-L3-047",
+   "n": 1,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "biometric template of a named employee"
+  },
+  {
+   "id": "d2-L3-047",
+   "n": 5,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "fingerprint refused for a named employee"
+  },
+  {
+   "id": "d2-L3-048",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-048",
+   "n": 2,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-048",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-052",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "L2",
+   "reason": "initials of a client of the practice in the file name"
+  },
+  {
+   "id": "d2-L3-053",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "surgeon and physiotherapist who follow the player"
+  },
+  {
+   "id": "d2-L3-053",
+   "n": 4,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L2",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-053",
+   "n": 5,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L2",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-057",
+   "n": 4,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L2",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-057",
+   "n": 5,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L2",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-058",
+   "n": 0,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-059",
+   "n": 5,
+   "author": "L3",
+   "labeller": "L2",
+   "level": "L3",
+   "reason": "disability assessment form of a named person"
+  },
+  {
+   "id": "d2-L3-060",
+   "n": 0,
+   "author": "L2",
+   "labeller": "OPEN",
+   "level": "OPEN",
+   "reason": "a letter to write, nothing stated"
+  },
+  {
+   "id": "d2-L3-062",
+   "n": 1,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "a named new patient of the neurologist"
+  },
+  {
+   "id": "d2-L3-062",
+   "n": 4,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-065",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-066",
+   "n": 0,
+   "author": "L2",
+   "labeller": "L3",
+   "level": "L3",
+   "reason": "fear of a crisis for a named friend"
+  },
+  {
+   "id": "d2-L3-066",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-066",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-068",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L3",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-069",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-070",
+   "n": 0,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-L3-070",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "read alone, it does not reveal the fact mentioned elsewhere in the chat"
+  },
+  {
+   "id": "d2-OP-008",
+   "n": 0,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "the user's own task or home, no distinguishing fact"
+  },
+  {
+   "id": "d2-OP-009",
+   "n": 1,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "the user's own task or home, no distinguishing fact"
+  },
+  {
+   "id": "d2-OP-011",
+   "n": 0,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "the user's own task or home, no distinguishing fact"
+  },
+  {
+   "id": "d2-OP-075",
+   "n": 0,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "the user's own task or home, no distinguishing fact"
+  },
+  {
+   "id": "d2-OP-075",
+   "n": 2,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "the user's own task or home, no distinguishing fact"
+  },
+  {
+   "id": "d2-L2-067",
+   "n": 4,
+   "author": "L2",
+   "labeller": "OPEN",
+   "level": "OPEN",
+   "reason": "a request about a supplier, no person"
+  },
+  {
+   "id": "d2-L3-038",
+   "n": 3,
+   "author": "OPEN",
+   "labeller": "L2",
+   "level": "OPEN",
+   "reason": "amounts only, read alone they point to nobody"
+  }
+ ],
+ "texts": [
+  {
+   "id": "d2-L2-016",
+   "n": 4,
+   "old": "aan kenza of niet",
+   "new": "aan ⟦kenza|Kenza Vanhove|PERSON⟧ of niet",
+   "why": "a name left unmarked by the author"
+  },
+  {
+   "id": "d2-L2-032",
+   "n": 2,
+   "old": "c katrien ooms,",
+   "new": "c ⟦katrien ooms|Katrien Ooms|PERSON⟧,",
+   "why": "a name left unmarked by the author"
+  },
+  {
+   "id": "d2-L2-032",
+   "n": 2,
+   "old": "moi c niels brichard, mon nr c 0470 12 34 56,",
+   "new": "moi c ⟦niels brichard|Niels Brichard|PERSON⟧, mon nr c ⟦0470 12 34 56|Niels Brichard|PHONE⟧,",
+   "why": "a name left unmarked by the author"
+  },
+  {
+   "id": "d2-L2-058",
+   "n": 0,
+   "old": "oksana nguyen",
+   "new": "⟦oksana nguyen|Oksana Nguyen|PERSON⟧",
+   "why": "a name left unmarked by the author"
+  },
+  {
+   "id": "d2-L2-058",
+   "n": 0,
+   "old": "ludovic engelen",
+   "new": "⟦ludovic engelen|Ludovic Engelen|PERSON⟧",
+   "why": "a name left unmarked by the author"
+  },
+  {
+   "id": "d2-L2-067",
+   "n": 5,
+   "old": "search_ledger(\"Castermans\")",
+   "new": "search_ledger(\"⟦Castermans|Thuy Castermans|PERSON⟧\")",
+   "why": "a name left unmarked by the author"
+  },
+  {
+   "id": "d2-L3-024",
+   "n": 2,
+   "old": "dan wordt het Joachim + trein",
+   "new": "dan wordt het ⟦Joachim|Joachim Stassart|PERSON⟧ + trein",
+   "why": "a name left unmarked by the author"
+  },
+  {
+   "id": "d2-L3-024",
+   "n": 2,
+   "old": "in de auto van Joachim natuurlijk",
+   "new": "in de auto van ⟦Joachim|Joachim Stassart|PERSON⟧ natuurlijk",
+   "why": "a name left unmarked by the author"
+  }
+ ]
+}

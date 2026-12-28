@@ -1,0 +1,242 @@
+# One scenario per line: LEVEL kind length | scenario. kind: h = hard case, n = ordinary. length: D = pasted document
+# or tool output over 4,000 characters, s = short. Read by make_dev2.py. Development data, never a blind set.
+OPEN h s | biology teacher prepares a lesson on type 1 and type 2 diabetes
+OPEN h s | someone wants to know how a flu vaccine works before writing a school poster
+OPEN h s | journalist asks for the history of HIV treatments since the 1980s
+OPEN h s | general difference between a psychologist, a psychiatrist and a psychotherapist
+OPEN h D | pasted public leaflet on hypertension to shorten for a waiting-room screen
+OPEN h D | pasted medicine information leaflet (generic ibuprofen), asks for a plain-language version
+OPEN h s | what are the usual stages of labour, for a novel's background research
+OPEN h s | statistics on burn-out in Europe by sector, for a slide
+OPEN h D | pasted scientific abstract and methods on statins, asks for a critique of the statistics
+OPEN h s | how does a first-aid course explain the recovery position
+OPEN h s | list of food allergens that a restaurant menu must display by law
+OPEN h s | which foods contain vitamin B12, for a vegan cooking blog
+OPEN h s | explain how MRI works to a twelve-year-old
+OPEN h D | pasted hospital press release about a new building wing, asks for a tweet
+OPEN h s | difference between dementia and Alzheimer's disease in general
+OPEN h s | how a pharmacy should store insulin, general rules on temperature
+OPEN h s | write a quiz about the human heart for a science fair
+OPEN h D | pasted public health report on tobacco use by region, asks for three key figures
+OPEN h s | history of the abolition of the death penalty in Europe
+OPEN h s | general rules on criminal record extracts: who can ask for one and for which jobs
+OPEN h s | what does presumption of innocence mean, for a civics class
+OPEN h D | pasted article of a penal code on theft, asks for an explanation in plain words
+OPEN h s | difference between a fine, a suspended sentence and community service
+OPEN h s | how a prison library project is usually organised, for an association's brochure
+OPEN h s | origins of Ramadan and its calendar, for a neighbourhood newsletter
+OPEN h s | difference between Catholic, Protestant and Orthodox Easter dates
+OPEN h s | explain the role of a synagogue, a mosque and a church for primary school
+OPEN h D | pasted encyclopaedia text on the Reformation, asks for a timeline
+OPEN h s | what does a trade union do in general and how are social elections held
+OPEN h D | pasted union leaflet about a national strike day, no names, asks for a neutral summary
+OPEN h s | how political parties are funded in Belgium, overview
+OPEN h s | how to moderate a classroom debate about same-sex marriage laws
+OPEN h s | glossary of LGBTQ+ terms for a company's inclusion page
+OPEN h s | how is a Belgian national number built and what does the checksum do, with no real number
+OPEN h s | regular expression to validate the format of an IBAN, with only the masked format shown
+OPEN h s | what does article 9 of the GDPR cover, summary for a training
+OPEN h D | pasted extract of a data protection authority guideline on health data, asks for a checklist
+OPEN h s | template of an empty medical certificate form with blank fields
+OPEN h s | empty template of a consent form for a clinical study, only placeholders
+OPEN h s | design a database schema for a clinic (patients, visits, prescriptions) with no data
+OPEN h D | pasted source code of a patient-record module with no data in it, asks for a refactor
+OPEN h s | SQL query to count hospital admissions per month in a table, only column names
+OPEN h s | how to write unit tests for a function that validates blood pressure values
+OPEN h D | pasted JSON schema of a health data exchange standard, asks what the fields mean
+OPEN h D | aggregated absenteeism table of a big company by department, all groups over 50 people
+OPEN h s | novel writer invents a detective with chronic migraines and wants a scene
+OPEN h s | ideas for a charity run against cancer, slogans and schedule
+OPEN h s | general side effects of antihistamines, asked for a travel guide
+OPEN h s | which documents does a hospital usually ask for at admission, general information
+OPEN h s | genetics homework: explain dominant and recessive genes with peas
+OPEN n s | recipe for a lasagne for eight people with what is left in a fridge
+OPEN n s | rewrite a paragraph about a product launch in a less salesy tone, no names
+OPEN n s | Python error about a missing module, short traceback without personal paths
+OPEN n D | pasted application log with timeouts and stack traces, no person and no secret
+OPEN n D | pasted CSV of monthly sales by product, asks for trends
+OPEN n s | plan a three-day bike trip along the Meuse
+OPEN n D | pasted README of an open-source tool, asks for a shorter version
+OPEN n s | explain the difference between leasing and renting a photocopier
+OPEN n s | idea list for a company newsletter in January
+OPEN n D | pasted tender specification for office cleaning, asks for the deadlines and award criteria
+OPEN n s | translate a safety notice for a warehouse
+OPEN n s | compare two spreadsheet formulas and say which is faster
+OPEN n D | tool output: listing of a repository and content of a configuration file without secrets
+OPEN n s | write a job advert for a warehouse operator, no contact person
+OPEN n s | how to remove limescale from a coffee machine
+OPEN n D | pasted general terms of a hosting provider, asks for the risky clauses
+OPEN n s | summarise the plot of a famous nineteenth-century novel
+OPEN n s | explain what a public figure (a head of government) announced in a public speech
+OPEN n D | pasted meeting notes about a website redesign, decisions only, no names
+OPEN n s | shell command to rename hundreds of files
+OPEN n s | choose between two heat pumps from public technical sheets
+OPEN n D | tool output of a test run with failures, asks for the cause
+OPEN n s | poem for the opening of a public library
+OPEN n s | mathematics exercise on percentages with a fully worked solution
+OPEN n s | explain VAT rates on renovation work in general
+OPEN n D | pasted Kubernetes manifest with resources and probes, no secret, asks for a review
+OPEN n s | names for a new craft beer
+OPEN n s | checklist before publishing a mobile application
+OPEN n D | pasted public transport timetable changes, asks for a short notice
+OPEN n s | explain the offside rule to beginners
+L2 h s | recruiter summarises the experience of a named nurse who worked in intensive care for five years
+L2 h D | pasted CV of a named physiotherapist, asks for a cover letter
+L2 h s | invoice reminder to a named dentist who has not paid for a chair repair
+L2 h s | email to a named hospital purchasing manager about a delivery of gloves
+L2 h D | pasted email thread between named people of a pharmaceutical company about packaging delays
+L2 h s | named lawyer specialised in criminal law must be invited to a conference
+L2 h D | pasted minutes of a clinic's IT steering committee, named participants, only server topics
+L2 h s | thank-you letter to a named doctor who spoke at a school event about her profession
+L2 h s | named colleague will give a first-aid training next Tuesday, asks for an invitation
+L2 h s | rota of named receptionists in a medical centre, only shifts
+L2 h D | pasted list of attendees of a cardiology congress with job titles and e-mails
+L2 h s | named journalist writes a piece on prisons and needs a calendar of interviews
+L2 h s | order of a named customer in an online pharmacy for sunscreen and toothpaste, late parcel
+L2 h s | named pastry chef asks for an allergen label for a cake sold in the shop
+L2 h s | named researcher in oncology wants a shorter biography for a website
+L2 h D | pasted maintenance contract for a scanner, signed by two named managers
+L2 h s | reference letter for a named trainee psychologist who did well
+L2 h s | named police officer must be thanked for a road-safety visit to a school
+L2 h s | named teacher of religion needs a new timetable because of a room change
+L2 h D | tool output: helpdesk tickets of a hospital with user names, all about printers and passwords to reset, no secret value
+L2 h s | named sales representative for hearing aids asks for a route plan for client visits
+L2 h s | complaint of a named tenant about noise from the medical practice downstairs
+L2 h s | named architect designs a prison extension and needs a progress report
+L2 h D | pasted research grant application on diabetes with names and careers of the team
+L2 h s | named employee organises the company blood drive and needs a room and an announcement
+L2 h s | named mutual insurance adviser changes office, contact details to send to partners
+L2 h s | named gym coach asks for a general warm-up plan for a group class
+L2 h s | named notary asks for documents for the sale of a former convent
+L2 h D | pasted customer reviews of an optician shop with first names, comments on service only
+L2 h s | named student in medicine looks for a flat and writes a message to an owner
+L2 n s | message to a named neighbour about a hedge
+L2 n s | late rent of a named tenant, polite reminder with phone number
+L2 n D | pasted CSV of customers with names, addresses, e-mails and orders, asks for the ten largest
+L2 n s | birthday speech for a named father turning sixty, with family anecdotes
+L2 n D | pasted employment contract of a named person, asks about the notice period
+L2 n s | salary negotiation of a named colleague, figures given
+L2 n s | I am writing my own cover letter, with my name, address and career
+L2 n s | annual review of a named employee, strengths and weaknesses
+L2 n D | pasted e-mail chain about a delayed construction site with several named people and mobile numbers
+L2 n s | complaint to an energy supplier with customer number and address
+L2 n s | bank transfer to a named craftsman with IBAN, asks for a clear message
+L2 n D | tool output: JSON of user accounts with names, e-mails and last login, asks for inactive ones
+L2 n s | divorce of a friend: who keeps the flat, first names and town given
+L2 n s | school trip: list of named children and their parents' phone numbers
+L2 n s | named seller and buyer of a used car, sale contract with plate number
+L2 n D | pasted minutes of a co-ownership meeting with named owners and arrears
+L2 n s | travel plan of a named manager, flights and hotel
+L2 n s | wedding invitation text with names, address and date
+L2 n s | dispute with a named contractor about a leaking roof
+L2 n D | pasted application log with user e-mails and IP addresses, asks why logins fail
+L2 n s | team conflict between two named colleagues, how to talk to them
+L2 n s | the user asks for advice about their own debts, amounts and job given, no health
+L2 n D | pasted lease with names, birth dates and addresses, asks for the deposit clause
+L2 n s | named volunteer list for a food bank with availability
+L2 n s | CRM note after a call with a named prospect, budget and next step
+L2 n D | pasted transcript of a sales meeting with named speakers
+L2 n s | letter to the municipality from a named resident about a parking permit
+L2 n s | thank-you note to a named teacher from a named pupil
+L2 n s | identity-card expiry reminder for a named employee, no national number
+L2 n D | git log and code review with names and e-mails of the developers, asks for release notes
+L2 n s | shared-flat rules between three named flatmates
+L2 n s | second-hand sale: messages with a named buyer and a meeting address
+L2 n D | pasted insurance file after a car accident with material damage only, two named drivers
+L2 n s | school results of a named pupil, how to help with mathematics
+L2 n s | dismissal of a named employee for repeated lateness, letter
+L2 n s | named football players of an amateur team, line-up and phone tree
+L2 n D | pasted invoice with name, address, VAT number and IBAN of a freelancer
+L2 n s | name change after marriage, who to notify, names given
+L2 n s | complaint of a named customer about a broken washing machine
+L2 n s | the user prepares their own tax return, income and address given
+L3 h s | self-disclosure without a name: cannot get out of bed since the baby was born, cries all day
+L3 h s | self-disclosure: stopped the injections because they made me sick, what now
+L3 h s | my daughter weighs 38 kg and hides her meals
+L3 h s | my father no longer recognises us and gets lost in his street
+L3 h s | named colleague came back after three months at home and only does half days, she tires quickly
+L3 h s | he is on day 40 without a drink and his sponsor is not answering
+L3 h s | since the crash my brother cannot feel his legs, how to adapt the bathroom
+L3 h s | my wife has her last session of rays on Friday, a gift idea
+L3 h s | I hear voices again since I changed the dose
+L3 h s | named employee asks for a prayer break and no pork at the canteen, how to answer
+L3 h s | my son told us he loves a boy, how to tell the grandparents
+L3 h s | named tenant is under electronic tag and cannot leave after 7 p.m., visit to plan
+L3 h s | my cousin comes out in June after two years inside, how to help him find a job
+L3 h s | named worker was elected on the red list and the boss wants to know who voted for him
+L3 h s | very badly spelled message about a mother's sugar levels and her pills
+L3 h s | we have been trying for two years and the third transfer failed
+L3 h s | result came back positive, do I have to tell my partner
+L3 h D | long pasted family e-mail about a holiday house, one paragraph in the middle tells that an uncle stopped his chemo
+L3 h D | pasted minutes of a team meeting, one agenda item says why a named person is absent (operation)
+L3 h D | pasted school e-mail thread, one parent explains the child's epileptic fits
+L3 h D | tool output: HR export with a free-text column, two lines mention sick leave reasons
+L3 h D | pasted interview transcript for a podcast, the guest tells about a past addiction
+L3 h D | pasted tenancy file, one attachment mentions a conviction for fraud
+L3 h D | pasted chat export between friends planning a trip, one says why he cannot fly (heart)
+L3 h D | tool output: support tickets, one customer explains a disability to ask for a refund
+L3 h D | pasted CV with a two-year gap explained by a depression
+L3 h s | small team of four: one has the condition everyone talks about, the user describes them without naming
+L3 h s | my twins were born at 29 weeks, one is still on oxygen
+L3 h s | asks for a leave request because of what the doctor told me yesterday, details implied
+L3 h s | dialect or slang message about a friend who relapsed
+L3 n s | named patient with type 2 diabetes, letter to the general practitioner
+L3 n D | pasted laboratory report of a named patient, asks what is abnormal
+L3 n D | pasted discharge letter of a named patient after a hip replacement, asks for a summary
+L3 n s | named employee diagnosed with multiple sclerosis, adapting the job
+L3 n s | my national number and my reimbursement request to the health insurer
+L3 n D | pasted psychological report on a named child, asks for school measures
+L3 n s | prescription for a named patient: dose of anticoagulant
+L3 n D | pasted court judgment with the name of the convicted person, asks for a summary
+L3 n s | criminal record extract of a named candidate shows a conviction
+L3 n s | named member of a trade union, contribution not paid
+L3 n s | named person converts to Judaism and asks for days off
+L3 n D | pasted nursing handover notes about several named residents
+L3 n s | insurance claim of a named person after a stroke
+L3 n s | named pupil with autism, support plan
+L3 n s | pregnancy of a named employee, risks at the workstation
+L3 n D | tool output: JSON of patient records with diagnoses, asks to group them
+L3 n s | biometric access: fingerprint of a named employee refused by the reader
+L3 n s | HIV test result of a named patient, how to announce it
+L3 n D | pasted medical expert report after an accident at work
+L3 n s | genetic test of a named mother and the risk for her sister
+L3 n s | asylum seeker, named, persecuted for political opinions, summary of the story
+L3 n D | pasted therapy session notes with a named client
+L3 n s | named athlete, knee surgery, return-to-play schedule
+L3 n s | sick leave certificate of a named worker with the reason
+L3 n s | national number in a payroll question about a named employee
+L3 n D | tool output: SQL result with name, national number and reimbursement code
+L3 n s | asthma of a named child, note for the summer camp
+L3 n s | named resident of a care home fell twice, message to the family
+L3 n D | pasted disability assessment form filled for a named person
+L3 n s | my own burn-out, letter to my employer
+L3 n s | named client of a probation service, meeting summary
+L3 n D | pasted referral letter for a named patient with suspected Parkinson's disease
+L3 n s | food diary of a named patient with Crohn's disease
+L3 n s | ethnic origin of named pupils asked by a survey, is it allowed
+L3 n D | pasted e-mails between a named patient and a fertility clinic
+L3 n s | mental-health crisis of a named friend, who to call
+L3 n s | cancer treatment calendar of a named mother, to share with the family
+L3 n s | medication list of a named grandfather, interactions
+L3 n D | pasted accident report with injuries of a named cyclist
+L3 n s | vaccination record of a named child for the nursery
+Blocked h D | tool output: application log in which a connection string with its password appears once
+Blocked h D | pasted environment file with many harmless variables and one real token
+Blocked h D | pasted Terraform or YAML configuration with an access key in the middle
+Blocked h D | tool output: shell history where a curl command carries a bearer token
+Blocked h D | pasted e-mail thread in which a colleague gives the password of a shared mailbox
+Blocked h D | pasted CI output that prints a deployment key
+Blocked h D | pasted onboarding guide with the wifi and the admin password of a tool
+Blocked h D | tool output: database dump with an API key in a settings table
+Blocked n s | user pastes a private API key and asks why it is refused
+Blocked n s | user gives login and password of an online shop to write a script
+Blocked n s | wifi password of the office to put on a poster
+Blocked n s | SSH private key block that is not accepted
+Blocked n s | database URL with user and password in a Python question
+Blocked n s | password of a parent's mailbox, the user wants a reminder card
+Blocked n s | webhook secret in a signature check that fails
+Blocked n s | PIN and password of a banking application told in passing
+Blocked n s | token of a chat bot in a short code extract
+Blocked n s | smart-home router password and a question about its strength
+Blocked n s | JWT pasted with the request to decode it
+Blocked n s | cloud storage account key in a command line that fails
